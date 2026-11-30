@@ -149,8 +149,9 @@
     "subtitle": "Voice workflows, SMS and appointment integrations",
     "summary": "Engineer building healthcare software and voice AI for clinics. Client work includes the SMS side of a voice AI recruiting platform and Android voice calling; my own SaaS runs an AI receptionist on Twilio and ElevenLabs.",
     "use_when": "Use for voice AI integration, AI receptionist, SMS workflow and appointment-agent roles.",
-    "check_before_applying": "Hands-on with ElevenLabs and Twilio in my own receptionist build; client voice work was the SMS side of a voice AI platform. No Vapi or Retell experience. Browser WebRTC transport and packet-capture expertise are not implied.",
+    "check_before_applying": "Hands-on with Vapi, ElevenLabs and Twilio; client voice work includes the SMS side of a voice AI platform. No Retell experience. Browser WebRTC transport and packet-capture expertise are not implied.",
     "skills": [
+      "Vapi",
       "ElevenLabs",
       "Twilio",
       "Next.js",

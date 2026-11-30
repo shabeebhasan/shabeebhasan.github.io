@@ -7,7 +7,7 @@ Karachi, Pakistan (UTC+5) | shabeebhasan@gmail.com | +92 335 1330495
 Engineer building healthcare software and voice AI for clinics. Client work includes the SMS side of a voice AI recruiting platform and Android voice calling; my own SaaS runs an AI receptionist on Twilio and ElevenLabs.
 
 ## Skills
-ElevenLabs, Twilio, Next.js, TypeScript, Supabase, BullMQ, Webhooks, SMS status handling, API integration
+Vapi, ElevenLabs, Twilio, Next.js, TypeScript, Supabase, BullMQ, Webhooks, SMS status handling, API integration
 
 ## Selected projects
 
