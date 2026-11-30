@@ -136,14 +136,13 @@
   },
   {
     "id": "voice-ai",
-    "title": "Voice AI and Messaging Integration Engineer",
+    "title": "Healthcare and Voice AI Engineer",
     "band": "Specialist AI",
     "subtitle": "Voice workflows, SMS and appointment integrations",
-    "summary": "Engineer delivering voice-agent booking flows and messaging integrations around existing products. Experience includes a team contract on a voice AI recruiting platform, queued SMS delivery, synchronization and race-condition fixes, plus Android voice calling.",
+    "summary": "Engineer building healthcare software and voice AI for clinics. Client work includes the SMS side of a voice AI recruiting platform and Android voice calling; my own SaaS runs an AI receptionist on Twilio and ElevenLabs.",
     "use_when": "Use for voice AI integration, AI receptionist, SMS workflow and appointment-agent roles.",
-    "check_before_applying": "Direct vendor experience: Vapi, ElevenLabs and Twilio. Browser WebRTC transport and packet-capture expertise are not implied.",
+    "check_before_applying": "Hands-on with ElevenLabs and Twilio in my own receptionist build; client voice work was the SMS side of a voice AI platform. No Vapi or Retell experience. Browser WebRTC transport and packet-capture expertise are not implied.",
     "skills": [
-      "Vapi",
       "ElevenLabs",
       "Twilio",
       "Next.js",
@@ -163,8 +162,8 @@
       },
       {
         "title": "AI receptionist and appointment booking",
-        "kind": "Portfolio implementation",
-        "text": "Built inbound voice-agent booking and receptionist flows using Vapi, ElevenLabs and Twilio telephony.",
+        "kind": "Own product, not client work",
+        "text": "Built an AI receptionist in my own SaaS: Twilio phone calls, ElevenLabs speech, four routed agents and appointment booking tools.",
         "url": "/portfolio/ai-receptionist-for-appointment-booking/"
       },
       {
@@ -184,16 +183,18 @@
       "voice ai",
       "voice agent",
       "receptionist",
-      "vapi",
       "elevenlabs",
       "twilio",
       "sms",
       "telephony",
-      "call routing"
+      "call routing",
+      "healthcare",
+      "clinic",
+      "patient intake"
     ],
     "proof": [
       "Voice recruiting platform contribution under NDA",
-      "Inbound receptionist and booking flows"
+      "AI receptionist in own SaaS (Twilio, ElevenLabs)"
     ],
     "public_pdf": "/resumes/files/voice-ai-resume.pdf",
     "marketplace_pdf": "/resumes/files/voice-ai-marketplace-resume.pdf",

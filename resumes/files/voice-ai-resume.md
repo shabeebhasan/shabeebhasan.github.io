@@ -1,13 +1,13 @@
 # Shabeeb Hasan
 
-Voice AI and Messaging Integration Engineer
+Healthcare and Voice AI Engineer
 
 Karachi, Pakistan (UTC+5) | shabeebhasan@gmail.com | +92 335 1330495
 
-Engineer delivering voice-agent booking flows and messaging integrations around existing products. Experience includes a team contract on a voice AI recruiting platform, queued SMS delivery, synchronization and race-condition fixes, plus Android voice calling.
+Engineer building healthcare software and voice AI for clinics. Client work includes the SMS side of a voice AI recruiting platform and Android voice calling; my own SaaS runs an AI receptionist on Twilio and ElevenLabs.
 
 ## Skills
-Vapi, ElevenLabs, Twilio, Next.js, TypeScript, Supabase, BullMQ, Webhooks, SMS status handling, API integration
+ElevenLabs, Twilio, Next.js, TypeScript, Supabase, BullMQ, Webhooks, SMS status handling, API integration
 
 ## Selected projects
 
@@ -15,8 +15,8 @@ Vapi, ElevenLabs, Twilio, Next.js, TypeScript, Supabase, BullMQ, Webhooks, SMS s
 Built two-way SMS features, BullMQ queued delivery and status history; fixed duplicate sends and voice-session race conditions, and added applicant synchronization. Next.js and Supabase; client under NDA.
 https://shabeeb.baydot.net/work/voice-sms/
 
-### AI receptionist and appointment booking (Portfolio implementation)
-Built inbound voice-agent booking and receptionist flows using Vapi, ElevenLabs and Twilio telephony.
+### AI receptionist and appointment booking (Own product, not client work)
+Built an AI receptionist in my own SaaS: Twilio phone calls, ElevenLabs speech, four routed agents and appointment booking tools.
 https://shabeeb.baydot.net/portfolio/ai-receptionist-for-appointment-booking/
 
 ### Android chat and voice calling (Client work)

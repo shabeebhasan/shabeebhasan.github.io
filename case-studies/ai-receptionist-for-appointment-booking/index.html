@@ -47,22 +47,19 @@
     <div class="cs-note" style="border-left:4px solid #2563eb;background:#eff6ff;padding:14px 16px;margin:16px 0 22px;"><strong>Part of my own product, not a client engagement.</strong> This is one slice of Job-Hunting AI, a SaaS I built for finding work. The full write-up, with what it does and does not claim, is <a href="/case-studies/job-hunting-ai-lead-engine-proposal-saas/">here</a>.</div>
     <img width="1600" height="900" src="/assets/imgs/generated/job-case-studies/ai-receptionist-for-appointment-booking.svg" alt="AI Receptionist for Appointment Booking" class="hero-image">
     <div class="case-points">
-      <p><strong>Problem:</strong> Businesses were missing calls and after-hours booking opportunities.</p>
-      <p><strong>Solution:</strong> Built receptionist modules with booking flows, availability checks, and conversation endpoints.</p>
-      <p><strong>Outcome:</strong> 24/7 appointment capture workflow and reduced front-desk load.</p>
+      <p><strong>Problem:</strong> I wanted a receptionist that could answer calls and book appointments when no one is at the front desk.</p>
+      <p><strong>Solution:</strong> Built a Twilio phone flow and a browser voice widget. ElevenLabs handles speech, and four AI agents (booking, sales, support, spam) work through eight tools: availability, booking, rescheduling, lead qualification and escalation to a person.</p>
+      <p><strong>Outcome:</strong> Working in my own product with tests on the agent routing. Not deployed for a client yet.</p>
     </div>
-    <div class="tag-row"><span>ai lead generation</span><span>multi-tenant saas</span><span>sales workflow automation</span><span>crm integration</span><span>cold email automation</span><span>appointment booking ai</span></div>
+    <div class="tag-row"><span>voice ai</span><span>ai receptionist</span><span>appointment booking</span><span>twilio</span><span>elevenlabs</span></div>
     <article class="content-article">
-      <h2>Business Context</h2>
-      <p>This project focused on improving outbound and inbound pipeline velocity for growth-focused teams. The objective was measurable sales efficiency, not just feature delivery.</p>
-      <h2>System Design</h2>
-      <p>The implementation emphasized modular services, queue-first reliability, tenant-safe data boundaries, and automation checkpoints for quality control.</p>
-      <h2>Operational Impact</h2>
-      <p>By converting manual lead operations into structured pipelines, the team achieved better prioritization, faster execution cycles, and cleaner reporting.</p>
-      <h2>What This Means for Buyers</h2>
-      <p>If you run an agency, outbound team, or SaaS operation, this architecture can reduce prospecting waste and increase qualified conversation volume.</p>      <p class="next-step" style="margin:26px 0 0;padding:14px 16px;background:#f1f5f9;border-radius:8px;"><strong>Need this built?</strong> See <a href="/automation-consultant/">automation consulting</a>, or browse the <a href="/case-studies/">case studies</a>.</p>
+      <h2>How it works</h2>
+      <p>A call reaches a Twilio number. The system finds the business by the dialled number, greets the caller, and turns speech into text with Twilio or ElevenLabs. A router picks the right agent. The booking agent checks real open slots before it offers a time, and anything it cannot handle goes to a person.</p>
+      <h2>For clinics</h2>
+      <p>The same design fits patient intake and booking. For a clinic I would add a BAA with each vendor, keep as little PHI in the transcript as possible, and log every access.</p>
+      <p class="next-step" style="margin:26px 0 0;padding:14px 16px;background:#f1f5f9;border-radius:8px;"><strong>Need this built?</strong> See <a href="/automation-consultant/">automation consulting</a>, or browse the <a href="/case-studies/">case studies</a>.</p>
     </article>
-    <section class="lead-box"><h2>Need This Build?</h2><p>I can implement a similar lead engine for your business with clear KPI targets.</p><div class="lead-actions"><a class="btn btn-primary btn-rounded" href="/contact/" target="_blank" rel="noopener noreferrer">Book Free Strategy Call</a><a class="btn btn-outline-primary btn-rounded" href="/contact/">Send a Message</a></div></section>
+    <section class="lead-box"><h2>Need This Build?</h2><p>I can build a similar receptionist for your clinic or business.</p><div class="lead-actions"><a class="btn btn-primary btn-rounded" href="/contact/" target="_blank" rel="noopener noreferrer">Book Free Strategy Call</a><a class="btn btn-outline-primary btn-rounded" href="/contact/">Send a Message</a></div></section>
   </div></section>
 <!--site-foot--><footer class="site-foot"><div class="container"><div class="row-f">
 <div><strong style="color:#0f172a">Shabeeb Hasan</strong><br>Senior AI and full-stack engineer. 133 Upwork projects, 100% Job Success.</div>

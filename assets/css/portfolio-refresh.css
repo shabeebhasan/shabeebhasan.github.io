@@ -1520,3 +1520,14 @@ i.text-danger,
 /* whole card opens its case study */
 .portfolio .portfolio-container .portfolio-item { position: relative; cursor: pointer; }
 .portfolio .portfolio-container .portfolio-item .pf-live { display: inline-block; margin-top: 8px; }
+
+/* Free audit section (purple cow positioning, 2026-11-29) */
+.audit-section{background:linear-gradient(135deg,rgba(79,70,229,.06),rgba(6,182,212,.06))}
+.audit-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:start}
+.audit-steps{padding-left:20px;margin:16px 0}
+.audit-steps li{margin-bottom:10px}
+.audit-note{font-size:.95rem;color:#555}
+.audit-form{background:#fff;border-radius:16px;padding:28px;box-shadow:0 10px 30px rgba(17,24,39,.08);display:flex;flex-direction:column;gap:14px}
+.audit-form label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:.9rem;margin:0}
+.audit-form input,.audit-form textarea{border:1px solid #d1d5db;border-radius:10px;padding:10px 12px;font-weight:400;font:inherit}
+@media (max-width:991px){.audit-grid{grid-template-columns:minmax(0,1fr)}}
