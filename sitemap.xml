@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://shabeeb.baydot.net/</loc><lastmod>2026-11-04</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://shabeeb.baydot.net/</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
   <url><loc>https://shabeeb.baydot.net/ai-agent-developer/</loc><lastmod>2026-11-04</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://shabeeb.baydot.net/ai-app-developer/</loc><lastmod>2026-09-27</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://shabeeb.baydot.net/ai-integration-developer/</loc><lastmod>2026-09-27</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
@@ -12,15 +12,15 @@
   <url><loc>https://shabeeb.baydot.net/yii2-modernization/</loc><lastmod>2026-09-27</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://shabeeb.baydot.net/blog/</loc><lastmod>2026-09-27</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://shabeeb.baydot.net/case-studies/</loc><lastmod>2026-09-27</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://shabeeb.baydot.net/resumes/</loc><lastmod>2026-10-16</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://shabeeb.baydot.net/resumes/</loc><lastmod>2026-12-01</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://shabeeb.baydot.net/case-studies/ai-agents-mcp-multi-agent-systems/</loc><lastmod>2026-11-04</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://shabeeb.baydot.net/case-studies/ai-lead-generation-system-for-local-service-businesses/</loc><lastmod>2026-09-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://shabeeb.baydot.net/case-studies/ai-lead-scoring-and-qualification-for-better-sales-targeting/</loc><lastmod>2026-09-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://shabeeb.baydot.net/case-studies/ai-proposal-generation-workflow-for-freelancers-and-agencies/</loc><lastmod>2026-09-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://shabeeb.baydot.net/case-studies/ai-receptionist-for-appointment-booking/</loc><lastmod>2026-09-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://shabeeb.baydot.net/case-studies/ai-receptionist-for-appointment-booking/</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://shabeeb.baydot.net/case-studies/applymail-go-job-post-to-tailored-application/</loc><lastmod>2026-10-05</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://shabeeb.baydot.net/case-studies/automated-b2b-prospecting-pipeline-with-bullmq/</loc><lastmod>2026-09-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://shabeeb.baydot.net/case-studies/behavioral-ai-authentication-mobile-sensor-signals/</loc><lastmod>2026-09-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://shabeeb.baydot.net/case-studies/behavioral-ai-authentication-mobile-sensor-signals/</loc><lastmod>2026-11-18</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://shabeeb.baydot.net/case-studies/chat-voice-calling-android-app-sinch/</loc><lastmod>2026-09-28</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://shabeeb.baydot.net/case-studies/claude-mythos-5-1-security-audits-red-teaming/</loc><lastmod>2026-10-21</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://shabeeb.baydot.net/case-studies/cold-email-campaign-automation-platform/</loc><lastmod>2026-09-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -55,8 +55,10 @@
   <url><loc>https://shabeeb.baydot.net/case-studies/php2shell-cve-2026-109618-patch-php-laravel-upgrade/</loc><lastmod>2026-10-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://shabeeb.baydot.net/case-studies/policy-change-monitor-aws-lambda/</loc><lastmod>2026-09-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://shabeeb.baydot.net/case-studies/portfolio-ledger-odoo-zoho-sap/</loc><lastmod>2026-09-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://shabeeb.baydot.net/case-studies/post-quantum-tls-switchover-aws-governed-kms/</loc><lastmod>2026-11-18</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://shabeeb.baydot.net/case-studies/queue-first-outreach-architecture-with-failure-recovery/</loc><lastmod>2026-09-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://shabeeb.baydot.net/case-studies/serverless-video-pipeline-ffmpeg-aws-lambda/</loc><lastmod>2026-09-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://shabeeb.baydot.net/case-studies/signed-security-testbed-stripe-aws-kms/</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://shabeeb.baydot.net/case-studies/stripe-mailerlite-subscription-flow-audit-and-fix/</loc><lastmod>2026-09-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://shabeeb.baydot.net/case-studies/supabase-powered-saas-backend-with-tenant-isolation/</loc><lastmod>2026-09-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://shabeeb.baydot.net/case-studies/supaquery-go-natural-language-claims-queries/</loc><lastmod>2026-10-05</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -101,5 +103,4 @@
   <url><loc>https://shabeeb.baydot.net/blog/why-71-percent-of-my-clients-come-back-freelance-delivery-system/</loc><lastmod>2026-09-27</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://shabeeb.baydot.net/blog/why-most-ai-apps-fail-after-the-demo/</loc><lastmod>2026-09-27</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://shabeeb.baydot.net/contact/</loc><lastmod>2026-10-20</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://shabeeb.baydot.net/case-studies/post-quantum-tls-switchover-aws-governed-kms/</loc><lastmod>2026-11-18</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>

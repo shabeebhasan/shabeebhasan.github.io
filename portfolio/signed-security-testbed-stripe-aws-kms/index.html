@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Signed Security Testbed on Real Stripe and AWS KMS</title>
+  <meta name="description" content="200,000 simulated stolen-token attacks per run on real Stripe, AWS KMS and Google Cloud KMS. 0 got through with the owner check on. Every run signed.">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://shabeeb.baydot.net/case-studies/signed-security-testbed-stripe-aws-kms/">
+  <meta property="og:title" content="Signed Security Testbed on Real Stripe and AWS KMS">
+  <meta property="og:description" content="200,000 simulated stolen-token attacks per run on real Stripe, AWS KMS and Google Cloud KMS. 0 got through with the owner check on. Every run signed.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://shabeeb.baydot.net/case-studies/signed-security-testbed-stripe-aws-kms/">
+  <meta property="og:image" content="https://shabeeb.baydot.net/assets/imgs/generated/case-studies/signed-security-testbed-poster.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/assets/css/johndoe.css">
+  <link rel="stylesheet" href="/assets/css/portfolio-refresh.css">
+  <link rel="stylesheet" href="/assets/css/content-studio.css">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "Signed Security Testbed on Real Stripe and AWS KMS",
+      "description": "200,000 simulated stolen-token attacks per run on real Stripe, AWS KMS and Google Cloud KMS. 0 got through with the owner check on. Every run signed.",
+      "author": { "@type": "Person", "name": "Shabeeb Hasan", "url": "https://shabeeb.baydot.net/" },
+      "publisher": { "@type": "Organization", "name": "Baydot", "url": "https://baydot.net/" },
+      "mainEntityOfPage": "https://shabeeb.baydot.net/case-studies/signed-security-testbed-stripe-aws-kms/",
+      "image": "https://shabeeb.baydot.net/assets/imgs/generated/case-studies/signed-security-testbed-poster.jpg"
+    }
+  </script>
+  <!-- Microsoft Clarity -->
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "xr2jrpr9sq");
+  </script>
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-FLP0DLK81X"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-FLP0DLK81X");</script>
+</head>
+<body>
+  <nav class="navbar sticky-top navbar-expand-lg navbar-light bg-white"><div class="container"><a class="navbar-brand" href="/portfolio/">Shabeeb Hasan</a></div></nav>
+  <section class="section content-page"><div class="container content-wrap">
+    <a href="/portfolio/" class="back-link">Back to portfolio</a>
+    <h1 class="content-title">Signed Security Testbed on Real Stripe and AWS KMS</h1>
+    <p class="content-excerpt">A security startup needed to show buyers, not just tell them, that its owner check stops a stolen token on systems that move real money and real keys. I built a live testbed that fires up to 200,000 simulated attacks per run at real Stripe, AWS KMS and Google Cloud KMS calls, with the check off and then on, and seals every run so anyone can verify the result without trusting me.</p>
+    <img src="/assets/imgs/generated/case-studies/signed-security-testbed-architecture.png" alt="Architecture: run generator, owner-check gateway and real Stripe, AWS KMS and Google Cloud KMS rails, then signed report, RFC 3161 timestamp, provider log proof and the live dashboard" class="hero-image" width="1600" height="900">
+    <div class="tag-row"><span>security engineering</span><span>stripe</span><span>aws kms</span><span>cloudtrail</span><span>post-quantum signatures</span><span>fastapi</span></div>
+    <article class="content-article">
+      <h2>The Brief</h2>
+      <p>The client builds continuous authentication: a phone keeps checking that the person holding it is the enrolled owner (see the <a href="/portfolio/behavioral-ai-authentication-mobile-sensor-signals/">phone sensor case study</a> and the <a href="/portfolio/post-quantum-tls-switchover-aws-governed-kms/">post-quantum switchover</a>). Buyers kept asking the same thing: if an attacker steals a valid session token, what actually happens on a payment or a key-signing call?</p>
+      <p>The ask was a dashboard a presenter can run live in a briefing. Same attack traffic, owner check off and on, real provider APIs at the end, and evidence a third party can check afterwards: what was sent, what went through, and proof from the providers' own logs.</p>
+
+      <h2>What I Built</h2>
+      <ul>
+        <li><strong>A run generator</strong> that replays 100,000 simulated stolen-token requests per attack scenario, 200,000 in the combined run, mixed with 11,000 genuine owner transactions that must still clear. Every request lands in a per-run log.</li>
+        <li><strong>An owner-check gateway</strong> in FastAPI in front of the rails. With the check on, a request without fresh owner evidence is refused before anything leaves the server. With it off, it passes the way a normal bearer token would.</li>
+        <li><strong>Real rails</strong>: Stripe payment intents, AWS KMS signing and Google Cloud KMS signing. A second view runs the same stolen token against all three and shows the result per rail.</li>
+        <li><strong>Sealed reports</strong>: each run's report is signed with ML-DSA-65, a post-quantum signature scheme, over the results and the SHA-256 of the full request log, and gets an RFC 3161 timestamp from a public timestamp authority. A small verify script checks all three.</li>
+        <li><strong>Provider proof</strong>: after a rails run, the system looks up Stripe events by idempotency key and AWS CloudTrail events by access key, and adds a signed note that the refused requests never arrived. CloudTrail posts a few minutes late, so that proof is attached once AWS publishes it.</li>
+        <li><strong>Reporting extras</strong> the client asked for after the first briefing: MITRE ATT&amp;CK technique IDs on each attack card, a run archive with mode and owner results, and a 95% statistical upper bound on the breach rate inside the downloadable JSON.</li>
+      </ul>
+
+      <h2>Results</h2>
+      <div class="metric-grid">
+        <div class="metric"><strong>200,000 / 200,000</strong><span>stolen-token requests went through with the owner check off</span></div>
+        <div class="metric"><strong>0</strong><span>went through with it on, across every run in the test set</span></div>
+        <div class="metric"><strong>11,000 / 11,000</strong><span>genuine owner transactions cleared in both modes, 0 lockouts</span></div>
+        <div class="metric"><strong>0 errors</strong><span>over 231,000 logged requests in the combined run, on an 8 vCPU server</span></div>
+      </div>
+      <img src="/assets/imgs/generated/case-studies/signed-security-testbed-poster.jpg" alt="Dashboard mockup: 200,000 of 200,000 through with the owner check off, 0 with it on, real rails refused for the stolen token and executed for the owner, signature, timestamp and log hash all valid" width="1600" height="1200" loading="lazy">
+      <table class="cs-table">
+        <thead><tr><th>Real rail</th><th>Stolen token, check on</th><th>Owner session live</th><th>Provider log</th></tr></thead>
+        <tbody>
+          <tr><td>Stripe payment</td><td>403, refused</td><td>200, executed</td><td>Stripe events: refused requests never arrived</td></tr>
+          <tr><td>AWS KMS sign</td><td>403, refused</td><td>200, executed</td><td>CloudTrail: refused requests never arrived</td></tr>
+          <tr><td>Google Cloud KMS sign</td><td>403, refused</td><td>200, executed</td><td>Refused before the call</td></tr>
+          <tr><td>All three, owner put the phone down</td><td>403, refused</td><td>Refused, owner evidence stale</td><td>Nothing sent</td></tr>
+        </tbody>
+      </table>
+
+      <h2>The Detail That Needed Care</h2>
+      <p>During my own end-to-end review I found that the public demo token, the one shown on screen so viewers can follow along, could reach the real Stripe, Google and AWS endpoints. Every demo run behaved correctly, so nothing on screen hinted at it. I closed it before the client's briefing: the rails now need a per-run secret that only the presenter's run holds, and the on-screen run ID can no longer add lines to that run's log. An outsider with the public token now gets 403 on all three rails.</p>
+      <div class="cs-note"><p>Same review, smaller items: the API docs routes were switched off on the public host, request bodies were capped at 1 MB at the proxy, and the end-to-end check now sends outsider requests during a live run to prove none of them reach the log. 46 automated tests cover the gateway and the reports.</p></div>
+
+      <h2>What This Does Not Claim</h2>
+      <p>The attacks are simulated replays of stolen tokens against a testbed. The rails are real provider APIs, but this is a demonstration built for briefings, not a production deployment, and it does not show that any real or quantum attack was stopped. The owner check is a behavioural signal, not biometric certification. The reports say the same.</p>
+
+      <h2>Stack</h2>
+      <p>Python and FastAPI (gateway, run generator, dashboard API), ML-DSA-65 signatures, RFC 3161 timestamps with a fallback authority, Stripe API, AWS KMS, IAM and CloudTrail, Google Cloud KMS, Caddy with automatic TLS, systemd services on an 8 vCPU DigitalOcean droplet, vanilla JavaScript dashboard.</p>
+    <p class="samples-note" style="margin:26px 0 0;padding:14px 16px;background:#f1f5f9;border-radius:8px;color:#334155">Message me on the platform where you found this and I will answer there.</p>
+    </article>
+    
+  </div></section>
+</body>
+</html>

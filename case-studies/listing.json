@@ -2,6 +2,13 @@
   "items": [
     {
       "category": "ai",
+      "excerpt": "Up to 200,000 simulated stolen-token attacks per run against real Stripe, AWS KMS and Google Cloud KMS: all through with the owner check off, 0 with it on, every run signed and timestamped.",
+      "image": "/assets/imgs/generated/case-studies/signed-security-testbed-poster.jpg",
+      "title": "Signed Security Testbed on Real Stripe and AWS KMS",
+      "url": "/case-studies/signed-security-testbed-stripe-aws-kms/"
+    },
+    {
+      "category": "ai",
       "excerpt": "Live switch from X25519 to hybrid X25519MLKEM768 on AWS with 0 failed of 3,596 requests, and KMS key changes that only go through while the owner holds their phone.",
       "image": "/assets/imgs/generated/case-studies/pqc-switchover-results.png?v=2",
       "title": "Post-Quantum TLS Switchover on AWS with Owner-Gated KMS",

@@ -41,6 +41,7 @@ SLUGS = [
     "medicine-donation-marketplace-privacy-by-design",
     "zoho-aws-lambda-to-odoo-migration",
     "behavioral-ai-authentication-mobile-sensor-signals",
+    "signed-security-testbed-stripe-aws-kms",
     "post-quantum-tls-switchover-aws-governed-kms",
     "ishara-psx-portfolio-rsi-alerts",
     "laravel-platform-three-year-engagement",
