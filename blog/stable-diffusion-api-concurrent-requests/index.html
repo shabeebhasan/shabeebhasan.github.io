@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>How to Handle Concurrent Requests in a Stable Diffusion API</title>
+  <meta name="description" content="Build a small Python request scheduler for Stable Diffusion APIs that limits active jobs, queues overflow, and handles cancellation safely.">
+  <link rel="canonical" href="https://shabeeb.baydot.net/blog/stable-diffusion-api-concurrent-requests/">
+  <meta property="og:title" content="How to Handle Concurrent Requests in a Stable Diffusion API">
+  <meta property="og:description" content="Build a small Python request scheduler for Stable Diffusion APIs that limits active jobs, queues overflow, and handles cancellation safely.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://shabeeb.baydot.net/blog/stable-diffusion-api-concurrent-requests/">
+  <meta property="og:image" content="https://shabeeb.baydot.net/assets/imgs/generated/blogs/stable-diffusion-api-concurrent-requests.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/assets/css/johndoe.css">
+  <link rel="stylesheet" href="/assets/css/portfolio-refresh.css">
+  <link rel="stylesheet" href="/assets/css/content-studio.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "How to Handle Concurrent Requests in a Stable Diffusion API",
+  "description": "Build a small Python request scheduler for Stable Diffusion APIs that limits active jobs, queues overflow, and handles cancellation safely.",
+  "datePublished": "2026-12-06",
+  "author": {
+    "@type": "Person",
+    "name": "Shabeeb Hasan",
+    "url": "https://shabeeb.baydot.net"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Shabeeb Hasan"
+  },
+  "mainEntityOfPage": "https://shabeeb.baydot.net/blog/stable-diffusion-api-concurrent-requests/",
+  "keywords": "stable-diffusion, python, api, concurrency",
+  "isBasedOn": "https://github.com/shabeebhasan/engineering-notes/tree/main/stable-diffusion-api-concurrent-requests"
+}
+  </script>
+  <!-- Microsoft Clarity -->
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "xr2jrpr9sq");
+  </script>
+  <link href="/assets/css/assistant.css" rel="stylesheet"><script src="/js/lead-events.js" defer></script>
+  <script src="/js/assistant.js" defer></script>
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-FLP0DLK81X"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-FLP0DLK81X");</script>
+  <style>.content-article pre{background:#0f172a;color:#e2e8f0;padding:16px 18px;border-radius:10px;overflow-x:auto;font-size:14px;line-height:1.55}.content-article code{font-family:ui-monospace,Menlo,monospace}.content-article :not(pre)>code{background:#eef2ff;color:#3730a3;padding:1px 5px;border-radius:4px}</style>
+</head>
+<body>
+  <nav class="navbar sticky-top navbar-expand-lg navbar-light bg-white"><div class="container"><a class="navbar-brand" href="/">Shabeeb Hasan</a><!--site-nav--><style>
+.site-nav-links{display:flex;gap:22px;align-items:center;margin-left:auto;flex-wrap:wrap}
+.site-nav-links a{color:#334155;font-weight:600;font-size:15px;text-decoration:none}
+.site-nav-links a:hover,.site-nav-links a.on{color:#4338ca}
+.site-nav-links a.cta{background:linear-gradient(90deg,#4f46e5,#0ea5e9);color:#fff;padding:7px 16px;border-radius:999px}
+@media(max-width:640px){.site-nav-links{gap:14px;width:100%;margin:6px 0 2px}.site-nav-links a{font-size:14px}.site-nav-links a.hide-sm{display:none}}
+.site-foot{border-top:1px solid #e2e8f0;background:#f8fafc;padding:34px 0 26px;margin-top:40px;font-size:14px;color:#64748b}
+.site-foot .row-f{display:flex;flex-wrap:wrap;gap:28px;justify-content:space-between}
+.site-foot a{color:#334155;text-decoration:none;margin-right:16px;line-height:2}
+.site-foot a:hover{color:#4338ca}
+</style><div class="site-nav-links"><a href="/" class="hide-sm">Home</a><a href="/case-studies/">Case Studies</a><a href="/blog/" class="on">Blog</a><a href="/resumes/" class="hide-sm">CVs</a><a href="/contact/" class="cta">Contact</a></div><!--/site-nav--></div></nav>
+  <section class="section content-page"><div class="container content-wrap">
+    <a href="/blog/" class="back-link">Back to Blog</a>
+    <h1 class="content-title">How to Handle Concurrent Requests in a Stable Diffusion API</h1>
+    <p class="content-excerpt">A Stable Diffusion API can accept requests faster than its GPU can generate images. This guide shows a small, testable scheduler that bounds active work and queues the rest.</p>
+    <img width="1600" height="900" src="/assets/imgs/generated/blogs/stable-diffusion-api-concurrent-requests.svg" alt="How to Handle Concurrent Requests in a Stable Diffusion API" class="hero-image">
+    <div class="tag-row"><span>stable-diffusion</span><span>python</span><span>api</span><span>concurrency</span></div>
+    <article class="content-article">
+      <p class="next-step" style="margin:0 0 22px;padding:12px 16px;background:#f1f5f9;border-radius:8px;"><strong>Code:</strong> the full solution and its tests are on <a href="https://github.com/shabeebhasan/engineering-notes/tree/main/stable-diffusion-api-concurrent-requests" rel="noopener">GitHub</a>.</p>
+<h2>The problem</h2>
+<p>A Stable Diffusion image generation call is not like a quick database lookup. It can occupy a GPU for long enough that several incoming API requests compete for the same limited resource. If the API starts every generation immediately, requests may pile up in memory, contend for the GPU, or fail unpredictably.</p>
+<p>On a client project, I built a Linux backend that generated images using the client’s LoRAs and Stable Diffusion settings, exposed through an API that handled concurrent requests. A useful way to reason about this kind of service is to put a small admission layer in front of the expensive generation call. It should cap active work, queue a bounded amount of additional work, and reject new work when the queue is full.</p>
+<p>This post focuses on that admission layer. The example is deliberately independent of a particular web framework or Stable Diffusion library, so it can be tested with Python’s standard library.</p>
+<h2>Why it happens</h2>
+<p>An HTTP server can accept more requests than a single GPU can usefully process at once. Request concurrency and generation concurrency are different limits. The server may handle many open connections, while the model should run only a small number of generations at a time.</p>
+<p>A common mistake is to treat a request handler as the scheduler. If each handler directly invokes generation, every request effectively gets permission to compete for the model. Another mistake is to add an unbounded queue. That avoids immediate rejection, but turns overload into growing latency and memory use.</p>
+<p>The service needs an explicit policy. This example uses a fixed maximum for active jobs and a separate maximum for waiting jobs. It does not perform image generation itself. The worker that consumes the admitted job can call the installed pipeline with the requested prompt, LoRA, and settings.</p>
+<h2>The fix</h2>
+<p>Represent admission as a small state machine. Track active job IDs and queued job IDs. When a request arrives, reject duplicate IDs, admit immediately if there is capacity, otherwise queue if there is room, and reject if neither option is available.</p>
+<p>When active work finishes, promote the next queued job. Cancellation removes a queued job without affecting active work. If an active job is cancelled, the scheduler releases its slot and promotes the next job. The actual generation worker must honor that cancellation separately if the underlying pipeline supports interruption.</p>
+<p>The implementation uses a list for a readable queue. For very large queues, a deque would make removing a queued item more efficient, but a bounded queue should generally stay small.</p>
+<h2>Walk through the code</h2>
+<p>The reusable core is in <code>solution.py</code>. The constructor validates limits and initializes the scheduler state:</p>
+<pre><code class="language-python">class Scheduler:
+    def __init__(self, max_active, max_queued):
+        self.max_active = max_active
+        self.max_queued = max_queued
+        self.active = set()
+        self.waiting = []
+</code></pre>
+<p>A submit operation returns a simple status string. That makes the core easy to connect to an HTTP response: accepted active work can receive a job identifier, queued work can receive a queued response, and saturated work can map to a service-busy response.</p>
+<pre><code class="language-python">if len(self.active) &lt; self.max_active:
+    self.active.add(job_id)
+    return &quot;started&quot;
+</code></pre>
+<p>If active capacity is occupied, the scheduler checks the waiting limit before appending. The queue is bounded, so the API can apply backpressure instead of accumulating arbitrary work.</p>
+<p>Completion releases the slot and promotes one waiting job:</p>
+<pre><code class="language-python">self.active.remove(job_id)
+return self._promote()
+</code></pre>
+<p>This core purposely leaves HTTP details, authentication, GPU setup, model loading, and prompt validation to the application. In a real API, validate inputs before submitting, associate each job with its request or owner, and keep generation execution in the worker layer.</p>
+<h2>How to check it works</h2>
+<p>Save the code blocks as <code>solution.py</code> and <code>test_solution.py</code>, then run:</p>
+<pre><code class="language-text">python -m unittest -v
+</code></pre>
+<p>The tests cover immediate admission, queue promotion, queue saturation, duplicate identifiers, and cancellation. They use no GPU, network access, sleeps, or external packages. This checks the scheduling rules, not whether a particular Stable Diffusion installation or LoRA loads correctly.</p>
+<p>When wiring this into an API, also check the boundary behavior in the web framework: map a full queue to a clear retryable response, return job IDs consistently, and ensure exceptions from generation always trigger completion or failure cleanup. A <code>try/finally</code> around the worker call is a simple way to guarantee slot release.</p>
+<h2>When this approach is the wrong choice</h2>
+<p>This in-memory scheduler is suitable only when one process owns the model and losing queued jobs during a process restart is acceptable. It does not coordinate multiple API processes, persist jobs, or recover work after a crash. If multiple servers share a GPU pool, use a shared queue or a dedicated job system with explicit worker ownership.</p>
+<p>It is also the wrong tool when users need durable job history, priorities, retries, or cancellation acknowledgements from the generation engine. Those requirements call for a fuller job system. The small scheduler is useful when the concrete problem is controlling how much work reaches one model process.</p>
+<p>I write about engineering systems at <a href="https://shabeeb.baydot.net">Shabeeb Hasan’s site</a>. The runnable example belongs with the code notes at <a href="https://github.com/shabeebhasan/engineering-notes">engineering-notes</a>.</p>
+      <p class="next-step" style="margin:26px 0 0;padding:14px 16px;background:#f1f5f9;border-radius:8px;"><strong>Need this built?</strong> Browse the <a href="/case-studies/">case studies</a> or <a href="/contact/">get in touch</a>.</p>
+    </article>
+    <section class="lead-box"><h2>Stuck on a Problem Like This?</h2><p>I fix and build AI, automation and full-stack systems for teams that need them working in production. Tell me what is breaking.</p><div class="lead-actions"><a class="btn btn-primary btn-rounded" href="/contact/">Book Free Strategy Call</a><a class="btn btn-outline-primary btn-rounded" href="/contact/">Send a Message</a></div></section>
+  </div></section>
+<!--site-foot--><footer class="site-foot"><div class="container"><div class="row-f">
+<div><strong style="color:#0f172a">Shabeeb Hasan</strong><br>Senior AI and full-stack engineer. 133 Upwork projects, 100% Job Success.</div>
+<div><a href="/case-studies/">Case studies</a><a href="/blog/">Blog</a><a href="/ai-agent-developer/">AI agents</a><a href="/react-native-developer/">React Native</a><a href="/full-stack-ai-developer/">Full-stack AI</a><a href="/contact/">Contact</a></div>
+</div><div style="margin-top:14px">&copy; 2026 Shabeeb Hasan</div></div></footer><!--/site-foot-->
+</body>
+</html>

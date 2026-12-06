@@ -1,5 +1,12 @@
-{
+﻿{
  "items": [
+  {
+   "title": "How to Handle Concurrent Requests in a Stable Diffusion API",
+   "excerpt": "A Stable Diffusion API can accept requests faster than its GPU can generate images. This guide shows a small, testable scheduler that bounds active work and queues the rest.",
+   "image": "/assets/imgs/generated/blogs/stable-diffusion-api-concurrent-requests.svg",
+   "url": "/blog/stable-diffusion-api-concurrent-requests/",
+   "category": "ai"
+  },
   {
    "title": "Why 71% of My Clients Come Back: A Freelance Delivery System",
    "excerpt": "Across 133 completed Upwork contracts, 71% came from repeat clients \u2014 one hired me 21 times. The delivery habits behind that number, spelled out.",
