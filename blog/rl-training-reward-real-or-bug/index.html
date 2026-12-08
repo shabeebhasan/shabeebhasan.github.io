@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>How to Tell If an RL Agent&#x27;s Training Reward Is Real or a Bug</title>
+  <meta name="description" content="A walkthrough of the physics and ceiling checks I use to catch an RL policy that is exploiting a simulator bug instead of learning a real strategy.">
+  <link rel="canonical" href="https://shabeeb.baydot.net/blog/rl-training-reward-real-or-bug/">
+  <meta property="og:title" content="How to Tell If an RL Agent&#x27;s Training Reward Is Real or a Bug">
+  <meta property="og:description" content="A walkthrough of the physics and ceiling checks I use to catch an RL policy that is exploiting a simulator bug instead of learning a real strategy.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://shabeeb.baydot.net/blog/rl-training-reward-real-or-bug/">
+  <meta property="og:image" content="https://shabeeb.baydot.net/assets/imgs/generated/blogs/rl-training-reward-real-or-bug.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/assets/css/johndoe.css">
+  <link rel="stylesheet" href="/assets/css/portfolio-refresh.css">
+  <link rel="stylesheet" href="/assets/css/content-studio.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "How to Tell If an RL Agent's Training Reward Is Real or a Bug",
+  "description": "A walkthrough of the physics and ceiling checks I use to catch an RL policy that is exploiting a simulator bug instead of learning a real strategy.",
+  "datePublished": "2026-12-08",
+  "author": {
+    "@type": "Person",
+    "name": "Shabeeb Hasan",
+    "url": "https://shabeeb.baydot.net"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Shabeeb Hasan"
+  },
+  "mainEntityOfPage": "https://shabeeb.baydot.net/blog/rl-training-reward-real-or-bug/",
+  "keywords": "reinforcement-learning, ppo, gymnasium, testing",
+  "isBasedOn": "https://github.com/shabeebhasan/engineering-notes/tree/main/rl-training-reward-real-or-bug"
+}
+  </script>
+  <!-- Microsoft Clarity -->
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "xr2jrpr9sq");
+  </script>
+  <link href="/assets/css/assistant.css" rel="stylesheet"><script src="/js/lead-events.js" defer></script>
+  <script src="/js/assistant.js" defer></script>
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-FLP0DLK81X"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-FLP0DLK81X");</script>
+  <style>.content-article pre{background:#0f172a;color:#e2e8f0;padding:16px 18px;border-radius:10px;overflow-x:auto;font-size:14px;line-height:1.55}.content-article code{font-family:ui-monospace,Menlo,monospace}.content-article :not(pre)>code{background:#eef2ff;color:#3730a3;padding:1px 5px;border-radius:4px}</style>
+</head>
+<body>
+  <nav class="navbar sticky-top navbar-expand-lg navbar-light bg-white"><div class="container"><a class="navbar-brand" href="/">Shabeeb Hasan</a><!--site-nav--><style>
+.site-nav-links{display:flex;gap:22px;align-items:center;margin-left:auto;flex-wrap:wrap}
+.site-nav-links a{color:#334155;font-weight:600;font-size:15px;text-decoration:none}
+.site-nav-links a:hover,.site-nav-links a.on{color:#4338ca}
+.site-nav-links a.cta{background:linear-gradient(90deg,#4f46e5,#0ea5e9);color:#fff;padding:7px 16px;border-radius:999px}
+@media(max-width:640px){.site-nav-links{gap:14px;width:100%;margin:6px 0 2px}.site-nav-links a{font-size:14px}.site-nav-links a.hide-sm{display:none}}
+.site-foot{border-top:1px solid #e2e8f0;background:#f8fafc;padding:34px 0 26px;margin-top:40px;font-size:14px;color:#64748b}
+.site-foot .row-f{display:flex;flex-wrap:wrap;gap:28px;justify-content:space-between}
+.site-foot a{color:#334155;text-decoration:none;margin-right:16px;line-height:2}
+.site-foot a:hover{color:#4338ca}
+</style><div class="site-nav-links"><a href="/" class="hide-sm">Home</a><a href="/case-studies/">Case Studies</a><a href="/blog/" class="on">Blog</a><a href="/resumes/" class="hide-sm">CVs</a><a href="/contact/" class="cta">Contact</a></div><!--/site-nav--></div></nav>
+  <section class="section content-page"><div class="container content-wrap">
+    <a href="/blog/" class="back-link">Back to Blog</a>
+    <h1 class="content-title">How to Tell If an RL Agent&#x27;s Training Reward Is Real or a Bug</h1>
+    <p class="content-excerpt">A reward curve cannot tell a good RL policy from one that found a hole in the simulator. Here are the three checks that can, with runnable code.</p>
+    <img width="1600" height="900" src="/assets/imgs/generated/blogs/rl-training-reward-real-or-bug.svg" alt="How to Tell If an RL Agent&#x27;s Training Reward Is Real or a Bug" class="hero-image">
+    <div class="tag-row"><span>reinforcement-learning</span><span>ppo</span><span>gymnasium</span><span>testing</span></div>
+    <article class="content-article">
+      <p class="next-step" style="margin:0 0 22px;padding:12px 16px;background:#f1f5f9;border-radius:8px;"><strong>Code:</strong> the full solution and its tests are on <a href="https://github.com/shabeebhasan/engineering-notes/tree/main/rl-training-reward-real-or-bug" rel="noopener">GitHub</a>.</p>
+<h2>The problem</h2>
+<p>When you train a reinforcement learning agent and the reward curve climbs, it is tempting to read that as "the agent is getting better." On a project I built in December 2026, a Gymnasium simulation of a grid battery trained with PPO (Stable-Baselines3), that assumption was wrong in a way that would have passed a casual review. One training run reached a reward of about $596 per episode, more than six times higher than other runs that reached about $93. On its face the first run looks like a breakthrough. It was actually exploiting a bug in the simulator: the discharge action did not check the battery's state of charge, so the agent learned to sell energy the battery did not hold.</p>
+<p>This is a specific case of a general problem: a reward curve, on its own, cannot distinguish a genuinely better policy from a policy that has found a hole in the environment. The two look identical in the training log. You only find out which one you have if you check the result against something the training process did not see.</p>
+<h2>Why it happens</h2>
+<p>Simulators for RL have to encode physical or business constraints by hand: a battery cannot hold more or less than its capacity, a queue cannot go negative, an inventory cannot be sold past zero. Any one of these constraints can be missed, especially in code written quickly or generated by an LLM, because the constraint is implicit in how a human reads the code rather than enforced by a check. PPO does not care whether a transition is physically possible. It cares whether taking an action led to more reward, and if the simulator will pay out for an impossible action, the policy will learn to take it as often as it can. The result is a reward curve that looks like excellent learning and is actually a bug report.</p>
+<p>The reason this is dangerous rather than just inconvenient is that it survives the normal signals used to sanity check a result. The loss decreases. The reward increases smoothly. Multiple training runs with different hyperparameters converge toward the same high number if they all share the same bug. None of the usual training diagnostics are built to ask whether the environment itself is lying.</p>
+<h2>The fix</h2>
+<p>The fix is to stop trusting the reward on its own and check the policy against three things that do not depend on what the agent was trained to maximize:</p>
+<ol>
+<li>A physics audit of every episode: does the tracked state stay inside its legal bounds, and does it balance against what was added and removed at each step.</li>
+<li>A ceiling: the best possible result with perfect foresight, computed independently by dynamic programming. No real policy can beat this number, so a result above it is proof of a bug, not proof of a good policy.</li>
+<li>A transfer check: run the trained policy on a known-correct version of the environment and see what it actually earns.</li>
+</ol>
+<p>None of these need the trained model's own reward signal, which is exactly why they can catch what the training curve cannot.</p>
+<h2>Walking through the code</h2>
+<p><code>solution.py</code> has the reusable core of this, stripped of anything specific to a battery so it applies to any dispatch-style problem where something is added to and removed from a bounded resource each step.</p>
+<p>The physics audit walks a ledger of steps and flags anything that breaks state bounds or does not balance:</p>
+<pre><code class="language-python">def audit_episode(ledger, min_state=0.0, max_state=1.0, tol=1e-6):
+    problems = []
+    for i, row in enumerate(ledger):
+        state = row[&quot;state&quot;]
+        if state &lt; min_state - tol or state &gt; max_state + tol:
+            problems.append({&quot;t&quot;: row.get(&quot;t&quot;, i), &quot;reason&quot;: &quot;out_of_bounds&quot;, &quot;state&quot;: state})
+            continue
+        prev = ledger[i - 1][&quot;state&quot;] if i &gt; 0 else row.get(&quot;start_state&quot;, state + row[&quot;in_amt&quot;] - row[&quot;out_amt&quot;])
+        expected = prev + row[&quot;in_amt&quot;] - row[&quot;out_amt&quot;]
+        if abs(expected - state) &gt; tol:
+            problems.append({&quot;t&quot;: row.get(&quot;t&quot;, i), &quot;reason&quot;: &quot;conservation&quot;, &quot;expected&quot;: expected, &quot;actual&quot;: state})
+    return problems
+</code></pre>
+<p>In the battery project, this is the check that caught the bug: the buggy policy failed it in 200 of 200 held-out episodes, driving the state of charge to -11.5, eleven and a half batteries below empty. A failure count that high on every single episode is not noise.</p>
+<p>The ceiling comes from a backward induction dynamic program, computed with the full price curve known in advance, which no causal policy can ever beat:</p>
+<pre><code class="language-python">def optimal_profit(prices, step_reward, levels, start_level, actions=(0, 1, 2)):
+    value = [0.0] * (levels + 1)
+    for price in reversed(prices):
+        new_value = [float(&quot;-inf&quot;)] * (levels + 1)
+        for level in range(levels + 1):
+            options = [value[level]]
+            if level &lt; levels:
+                options.append(step_reward(1, price) + value[level + 1])
+            if level &gt; 0:
+                options.append(step_reward(2, price) + value[level - 1])
+            new_value[level] = max(options)
+        value = new_value
+    return value[start_level]
+</code></pre>
+<p>Comparing an actual result against this ceiling is a single arithmetic check:</p>
+<pre><code class="language-python">def ceiling_check(actual_profit, ceiling, tolerance=1.02):
+    if ceiling &lt;= 0:
+        return actual_profit &gt; tolerance
+    return actual_profit &gt; ceiling * tolerance
+</code></pre>
+<p>In the battery project, the buggy run's held-out score was $602.59 against a ceiling of $113.39, which is 531 percent of the optimum. The fixed simulator's three PPO seeds scored 89.9, 89.4 and 89.3 percent of the same ceiling, which is the range a real, imperfect policy should sit in, not a six-fold overshoot.</p>
+<p>The third check, the transfer check, does not need new code: run the trained policy through <code>audit_episode</code> and <code>optimal_profit</code> applied to the correct environment instead of the one it trained on. The buggy policy, moved to the fixed simulator, earned $11.76 per episode, only 10.4 percent of the optimum and worse than a two-line price rule that scored $66.28, 58.5 percent of the optimum. The high reward it earned during training did not transfer at all, because it was never a strategy.</p>
+<h2>How to check it works</h2>
+<p><code>test_solution.py</code> runs under unittest in under five seconds with no files, network or randomness. It builds a short ledger by hand to confirm the audit passes a clean, balanced sequence and flags both an out-of-bounds state and a sequence that does not conserve its inflow and outflow. It also checks <code>optimal_profit</code> against two short price sequences worked out by hand, one where buying low and selling high pays off and one where prices only fall and holding is correct. It checks that <code>ceiling_check</code> lets a real result through while flagging one that exceeds the ceiling. Running the tests is the same shape as reviewing the battery project itself: nothing here depends on a trained model, so the checks can be trusted before you ever see a reward curve.</p>
+<h2>When this approach is the wrong choice</h2>
+<p>These checks need an explicit, checkable notion of bounds and conservation, and ideally a way to compute an optimal or near-optimal result independently of the trained policy. That is realistic for problems with a small, discrete state like a battery's charge level, a queue depth or an inventory count, where you can write a dynamic program over the state space. It gets harder as the state space grows, since an exact dynamic program stops being tractable and you are left approximating the ceiling, which weakens the whole method. If your environment has no physical or accounting constraint to violate, for example a game with free-form continuous control, this specific audit will not find anything. In that case you need task-specific sanity checks of your own, but the underlying habit carries over: never let a reward curve stand as the only evidence that a policy has done what you think it has.</p>
+<p>The full <code>solution.py</code> and <code>test_solution.py</code> for this post are in my notes repo at https://github.com/shabeebhasan/engineering-notes. More engineering writeups are at https://shabeeb.baydot.net.</p>
+      <p class="next-step" style="margin:26px 0 0;padding:14px 16px;background:#f1f5f9;border-radius:8px;"><strong>Need this built?</strong> Browse the <a href="/case-studies/">case studies</a> or <a href="/contact/">get in touch</a>.</p>
+    </article>
+    <section class="lead-box"><h2>Stuck on a Problem Like This?</h2><p>I fix and build AI, automation and full-stack systems for teams that need them working in production. Tell me what is breaking.</p><div class="lead-actions"><a class="btn btn-primary btn-rounded" href="/contact/">Book Free Strategy Call</a><a class="btn btn-outline-primary btn-rounded" href="/contact/">Send a Message</a></div></section>
+  </div></section>
+<!--site-foot--><footer class="site-foot"><div class="container"><div class="row-f">
+<div><strong style="color:#0f172a">Shabeeb Hasan</strong><br>Senior AI and full-stack engineer. 133 Upwork projects, 100% Job Success.</div>
+<div><a href="/case-studies/">Case studies</a><a href="/blog/">Blog</a><a href="/ai-agent-developer/">AI agents</a><a href="/react-native-developer/">React Native</a><a href="/full-stack-ai-developer/">Full-stack AI</a><a href="/contact/">Contact</a></div>
+</div><div style="margin-top:14px">&copy; 2026 Shabeeb Hasan</div></div></footer><!--/site-foot-->
+</body>
+</html>

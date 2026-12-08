@@ -1,6 +1,13 @@
 {
  "items": [
   {
+   "title": "How to Tell If an RL Agent's Training Reward Is Real or a Bug",
+   "excerpt": "A reward curve cannot tell a good RL policy from one that found a hole in the simulator. Here are the three checks that can, with runnable code.",
+   "image": "/assets/imgs/generated/blogs/rl-training-reward-real-or-bug.svg",
+   "url": "/blog/rl-training-reward-real-or-bug/",
+   "category": "ai"
+  },
+  {
    "title": "How to Handle Concurrent Requests in a Stable Diffusion API",
    "excerpt": "A Stable Diffusion API can accept requests faster than its GPU can generate images. This guide shows a small, testable scheduler that bounds active work and queues the rest.",
    "image": "/assets/imgs/generated/blogs/stable-diffusion-api-concurrent-requests.svg",
