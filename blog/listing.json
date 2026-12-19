@@ -1,6 +1,13 @@
 {
  "items": [
   {
+   "title": "Stop Duplicate LoRA Fine-Tuning Runs in a Celery Queue",
+   "excerpt": "The idempotency key pattern that stops a Celery-backed LoRA training queue from launching the same fine-tuning run twice, with tested Python.",
+   "image": "/assets/imgs/generated/blogs/stop-duplicate-lora-fine-tuning-runs-in-celery.svg",
+   "url": "/blog/stop-duplicate-lora-fine-tuning-runs-in-celery/",
+   "category": "ai"
+  },
+  {
    "title": "How to Tell If an RL Agent's Training Reward Is Real or a Bug",
    "excerpt": "A reward curve cannot tell a good RL policy from one that found a hole in the simulator. Here are the three checks that can, with runnable code.",
    "image": "/assets/imgs/generated/blogs/rl-training-reward-real-or-bug.svg",

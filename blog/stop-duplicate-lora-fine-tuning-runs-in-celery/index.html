@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Stop Duplicate LoRA Fine-Tuning Runs in a Celery Queue</title>
+  <meta name="description" content="How a FastAPI control plane can accidentally queue the same LoRA fine-tuning job twice on Celery, why it happens, and the idempotency key fix with runnable code.">
+  <link rel="canonical" href="https://shabeeb.baydot.net/blog/stop-duplicate-lora-fine-tuning-runs-in-celery/">
+  <meta property="og:title" content="Stop Duplicate LoRA Fine-Tuning Runs in a Celery Queue">
+  <meta property="og:description" content="How a FastAPI control plane can accidentally queue the same LoRA fine-tuning job twice on Celery, why it happens, and the idempotency key fix with runnable code.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://shabeeb.baydot.net/blog/stop-duplicate-lora-fine-tuning-runs-in-celery/">
+  <meta property="og:image" content="https://shabeeb.baydot.net/assets/imgs/generated/blogs/stop-duplicate-lora-fine-tuning-runs-in-celery.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/assets/css/johndoe.css">
+  <link rel="stylesheet" href="/assets/css/portfolio-refresh.css">
+  <link rel="stylesheet" href="/assets/css/content-studio.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Stop Duplicate LoRA Fine-Tuning Runs in a Celery Queue",
+  "description": "How a FastAPI control plane can accidentally queue the same LoRA fine-tuning job twice on Celery, why it happens, and the idempotency key fix with runnable code.",
+  "datePublished": "2026-12-19",
+  "author": {
+    "@type": "Person",
+    "name": "Shabeeb Hasan",
+    "url": "https://shabeeb.baydot.net"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Shabeeb Hasan"
+  },
+  "mainEntityOfPage": "https://shabeeb.baydot.net/blog/stop-duplicate-lora-fine-tuning-runs-in-celery/",
+  "keywords": "lora, celery, fastapi, fine-tuning",
+  "isBasedOn": "https://github.com/shabeebhasan/engineering-notes/tree/main/stop-duplicate-lora-fine-tuning-runs-in-celery"
+}
+  </script>
+  <!-- Microsoft Clarity -->
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "xr2jrpr9sq");
+  </script>
+  <link href="/assets/css/assistant.css" rel="stylesheet"><script src="/js/lead-events.js" defer></script>
+  <script src="/js/assistant.js" defer></script>
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-FLP0DLK81X"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-FLP0DLK81X");</script>
+  <style>.content-article pre{background:#0f172a;color:#e2e8f0;padding:16px 18px;border-radius:10px;overflow-x:auto;font-size:14px;line-height:1.55}.content-article code{font-family:ui-monospace,Menlo,monospace}.content-article :not(pre)>code{background:#eef2ff;color:#3730a3;padding:1px 5px;border-radius:4px}</style>
+</head>
+<body>
+  <nav class="navbar sticky-top navbar-expand-lg navbar-light bg-white"><div class="container"><a class="navbar-brand" href="/">Shabeeb Hasan</a><!--site-nav--><style>
+.site-nav-links{display:flex;gap:22px;align-items:center;margin-left:auto;flex-wrap:wrap}
+.site-nav-links a{color:#334155;font-weight:600;font-size:15px;text-decoration:none}
+.site-nav-links a:hover,.site-nav-links a.on{color:#4338ca}
+.site-nav-links a.cta{background:linear-gradient(90deg,#4f46e5,#0ea5e9);color:#fff;padding:7px 16px;border-radius:999px}
+@media(max-width:640px){.site-nav-links{gap:14px;width:100%;margin:6px 0 2px}.site-nav-links a{font-size:14px}.site-nav-links a.hide-sm{display:none}}
+.site-foot{border-top:1px solid #e2e8f0;background:#f8fafc;padding:34px 0 26px;margin-top:40px;font-size:14px;color:#64748b}
+.site-foot .row-f{display:flex;flex-wrap:wrap;gap:28px;justify-content:space-between}
+.site-foot a{color:#334155;text-decoration:none;margin-right:16px;line-height:2}
+.site-foot a:hover{color:#4338ca}
+</style><div class="site-nav-links"><a href="/" class="hide-sm">Home</a><a href="/case-studies/">Case Studies</a><a href="/blog/" class="on">Blog</a><a href="/resumes/" class="hide-sm">CVs</a><a href="/contact/" class="cta">Contact</a></div><!--/site-nav--></div></nav>
+  <section class="section content-page"><div class="container content-wrap">
+    <a href="/blog/" class="back-link">Back to Blog</a>
+    <h1 class="content-title">Stop Duplicate LoRA Fine-Tuning Runs in a Celery Queue</h1>
+    <p class="content-excerpt">The idempotency key pattern that stops a Celery-backed LoRA training queue from launching the same fine-tuning run twice, with tested Python.</p>
+    <img width="1600" height="900" src="/assets/imgs/generated/blogs/stop-duplicate-lora-fine-tuning-runs-in-celery.svg" alt="Stop Duplicate LoRA Fine-Tuning Runs in a Celery Queue" class="hero-image">
+    <div class="tag-row"><span>lora</span><span>celery</span><span>fastapi</span><span>fine-tuning</span></div>
+    <article class="content-article">
+      <p class="next-step" style="margin:0 0 22px;padding:12px 16px;background:#f1f5f9;border-radius:8px;"><strong>Code:</strong> the full solution and its tests are on <a href="https://github.com/shabeebhasan/engineering-notes/tree/main/stop-duplicate-lora-fine-tuning-runs-in-celery" rel="noopener">GitHub</a>.</p>
+<h2>The problem</h2>
+<p>At a German software firm I worked on LoRA fine-tuning runs queued on Celery behind a FastAPI control plane, next to an Expo (React Native) app with an emotion detection model served on FastAPI. This post is about one problem that any setup of that shape can run into.</p>
+<p>Picture the simplest version of the control plane: one endpoint, <code>POST /jobs</code>, takes a training config (base model, dataset path, LoRA rank, learning rate) and calls <code>celery_task.delay(config)</code>.</p>
+<p>That sounds simple until the client hits submit twice. A slow network, a retried HTTP request, a user double tapping a button on the Expo app, or a frontend that retries on timeout, and the same training config gets queued twice. Celery happily accepts both. Now you have two workers pulling the same base model onto the GPU, writing LoRA adapter weights to the same output directory, and fighting over VRAM. Best case you burn compute for nothing. Worst case the two runs interleave checkpoint writes and corrupt the output adapter.</p>
+<p>The fix has nothing to do with Celery's retry settings or GPU scheduling. It is a missing idempotency check in the control plane, before the task ever reaches the queue.</p>
+<h2>Why it happens</h2>
+<p>Celery's <code>delay()</code> and <code>apply_async()</code> are fire-and-forget by design. They do not know or care whether an equivalent task is already running. Deduplication is the caller's job, and in a FastAPI control plane the natural place to do it is the endpoint handler, before the task is dispatched.</p>
+<p>The mistake is treating "job submitted" as the unit you track, when the unit that actually matters is "training config currently active." Two different job submissions with the same config are not two jobs, they are one job submitted twice. If your registry keys on job ID (which is unique per submission) instead of on the training config, every duplicate looks like a brand new job because, by definition, it has a new ID.</p>
+<p>The second trap is tracking state only in memory inside the Celery worker process. If the control plane and the worker do not share a single source of truth for "is this config already queued or running," a second API request can slip through in the gap between the first request's <code>/jobs</code> call and the worker actually starting.</p>
+<h2>The fix</h2>
+<p>The fix is a small registry that sits in the FastAPI control plane, in front of Celery:</p>
+<ol>
+<li>Compute a stable key from the training config itself, not from a job ID.</li>
+<li>Before dispatching to Celery, check if a job with that key is already queued or running.</li>
+<li>If yes, return the existing job ID and do not dispatch a new task.</li>
+<li>If no, create a new job, dispatch it, and record it as active under that key.</li>
+<li>When the job finishes (success or failure), clear the key so the same config can be submitted again later.</li>
+</ol>
+<p>In production this registry should live in a shared store such as Redis (which you may already run as Celery's broker), using <code>SET</code> with <code>NX</code> and an expiry for the atomic check-and-set. The core logic, independent of where the state lives, is what <code>solution.py</code> isolates below so it can be tested without Redis, Celery, or a GPU.</p>
+<h2>Walkthrough of the code</h2>
+<p><code>compute_job_key</code> turns a training config into a deterministic hash by serializing it with sorted keys first:</p>
+<pre><code class="language-python">def compute_job_key(config: dict) -&gt; str:
+    canonical = json.dumps(config, sort_keys=True, separators=(&quot;,&quot;, &quot;:&quot;))
+    return hashlib.sha256(canonical.encode(&quot;utf-8&quot;)).hexdigest()
+</code></pre>
+<p>Sorting the keys before hashing matters. Without it, <code>{"rank": 8, "lr": 0.0001}</code> and <code>{"lr": 0.0001, "rank": 8}</code> would hash differently even though they describe the same training run, and the dedupe check would silently fail to catch the duplicate.</p>
+<p><code>JobRegistry.submit</code> is the part that replaces the naive <code>celery_task.delay(config)</code> call:</p>
+<pre><code class="language-python">def submit(self, config: dict, make_id: Callable[[], str]) -&gt; Tuple[str, bool]:
+    key = compute_job_key(config)
+    existing_id = self._active_by_key.get(key)
+    if existing_id is not None:
+        existing = self._jobs_by_id[existing_id]
+        if existing.status in ACTIVE_STATES:
+            return existing_id, False
+    job_id = make_id()
+    self._jobs_by_id[job_id] = Job(job_id=job_id, key=key, status=JobStatus.QUEUED)
+    self._active_by_key[key] = job_id
+    return job_id, True
+</code></pre>
+<p>It returns a tuple of <code>(job_id, created)</code>. The FastAPI handler uses <code>created</code> to decide the HTTP status: <code>201</code> if a new Celery task was actually dispatched, <code>200</code> if the client just got back the ID of the run that was already in flight. The caller gets a usable job ID either way.</p>
+<p><code>ACTIVE_STATES</code> is the set <code>{QUEUED, RUNNING}</code>. A job in <code>SUCCEEDED</code> or <code>FAILED</code> is no longer active, so <code>mark_done</code> clears its key from <code>_active_by_key</code>:</p>
+<pre><code class="language-python">def mark_done(self, job_id: str, succeeded: bool) -&gt; None:
+    job = self._jobs_by_id[job_id]
+    job.status = JobStatus.SUCCEEDED if succeeded else JobStatus.FAILED
+    if self._active_by_key.get(job.key) == job_id:
+        del self._active_by_key[job.key]
+</code></pre>
+<p>That last check matters: you only clear the key if it still points at <em>this</em> job ID. Without it, a stale completion callback firing after a newer job has already taken the same key could wipe out tracking for the job that is actually running right now.</p>
+<p>To wire this into a real control plane, call <code>mark_running</code> from Celery's <code>task_prerun</code> signal and <code>mark_done</code> from <code>task_success</code> and <code>task_failure</code>. Those signals fire in the worker process, so the registry has to sit in a store both sides can reach, such as Redis. The dict version here is only the logic, kept small so you can test it without any of that infrastructure.</p>
+<h2>How to check it works</h2>
+<p><code>test_solution.py</code> covers the behavior that matters:</p>
+<ul>
+<li><code>compute_job_key</code> returns the same hash regardless of key order in the input dict, and a different hash for a different config.</li>
+<li>Submitting the same config twice while the first job is still active returns the same job ID both times, with <code>created=False</code> on the second call.</li>
+<li>After <code>mark_done</code>, resubmitting the same config returns a new job ID with <code>created=True</code>, because the previous run is no longer active.</li>
+<li>Two different configs are tracked as independent jobs.</li>
+<li>A late completion callback from an old job does not clear a newer job with the same config.</li>
+</ul>
+<p>Run it with:</p>
+<pre><code>python -m unittest test_solution.py -v
+</code></pre>
+<p>All six tests run in well under a second since there is no I/O, no sleeping, and no real Celery or Redis involved. They do not cover two requests arriving at the same instant. Once you move the registry to Redis, test that separately: send two <code>POST /jobs</code> requests with the same config at once and check that only one Celery task is created.</p>
+<h2>When this approach is the wrong choice</h2>
+<p>If your training configs are never supposed to repeat, such as a one-off experiment with a unique timestamp baked into every config, deduplication by config hash buys you nothing and just adds a lookup on every request. It is also not a substitute for idempotency at the Celery task level itself. If a worker crashes mid-run and Celery's own retry mechanism redelivers the task, that is a different problem than the one this registry solves, and you still need your training step to handle a partial checkpoint safely on resume.</p>
+<p>Finally, keeping the registry in a single Python dict only works for a single-process control plane. The moment you run more than one FastAPI instance behind a load balancer, the dict has to move to Redis or a database, with the check-and-set done atomically on that shared store, or you are back to the same race condition at a different layer.</p>
+<p>More write-ups like this are on https://shabeeb.baydot.net, and the runnable code for this one is in https://github.com/shabeebhasan/engineering-notes.</p>
+      <p class="next-step" style="margin:26px 0 0;padding:14px 16px;background:#f1f5f9;border-radius:8px;"><strong>Need this built?</strong> Browse the <a href="/case-studies/">case studies</a> or <a href="/contact/">get in touch</a>.</p>
+    </article>
+    <section class="lead-box"><h2>Stuck on a Problem Like This?</h2><p>I fix and build AI, automation and full-stack systems for teams that need them working in production. Tell me what is breaking.</p><div class="lead-actions"><a class="btn btn-primary btn-rounded" href="/contact/">Book Free Strategy Call</a><a class="btn btn-outline-primary btn-rounded" href="/contact/">Send a Message</a></div></section>
+  </div></section>
+<!--site-foot--><footer class="site-foot"><div class="container"><div class="row-f">
+<div><strong style="color:#0f172a">Shabeeb Hasan</strong><br>Senior AI and full-stack engineer. 133 Upwork projects, 100% Job Success.</div>
+<div><a href="/case-studies/">Case studies</a><a href="/blog/">Blog</a><a href="/ai-agent-developer/">AI agents</a><a href="/react-native-developer/">React Native</a><a href="/full-stack-ai-developer/">Full-stack AI</a><a href="/contact/">Contact</a></div>
+</div><div style="margin-top:14px">&copy; 2026 Shabeeb Hasan</div></div></footer><!--/site-foot-->
+</body>
+</html>
