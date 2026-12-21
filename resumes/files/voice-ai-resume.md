@@ -2,7 +2,7 @@
 
 Healthcare and Voice AI Engineer
 
-Karachi, Pakistan (UTC+5) | shabeebhasan@gmail.com | +92 335 1330495
+Karachi, Pakistan (UTC+5) | shabeebhasan@gmail.com | +92 322 2254819
 
 Engineer building healthcare software and voice AI for clinics. Client work includes the SMS side of a voice AI recruiting platform and Android voice calling; my own SaaS runs an AI receptionist on Twilio and ElevenLabs.
 

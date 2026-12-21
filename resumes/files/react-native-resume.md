@@ -2,7 +2,7 @@
 
 React Native Mobile Engineer
 
-Karachi, Pakistan (UTC+5) | shabeebhasan@gmail.com | +92 335 1330495
+Karachi, Pakistan (UTC+5) | shabeebhasan@gmail.com | +92 322 2254819
 
 Mobile engineer delivering React Native applications and native iOS/Android functionality, supported by backend and deployment experience. Work includes a live AR travel app, native media processing and production application APIs.
 

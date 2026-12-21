@@ -2,7 +2,7 @@
 
 Forward Deployed AI Engineer
 
-Karachi, Pakistan (UTC+5) | shabeebhasan@gmail.com | +92 335 1330495
+Karachi, Pakistan (UTC+5) | shabeebhasan@gmail.com | +92 322 2254819
 
 Customer-facing AI delivery with Python, LLMs, RAG and existing-system integrations. Twelve-plus years in software engineering, working directly with clients from requirements through implementation, testing and handover.
 

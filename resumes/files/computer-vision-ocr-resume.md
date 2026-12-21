@@ -2,7 +2,7 @@
 
 Computer Vision and OCR Engineer
 
-Karachi, Pakistan (UTC+5) | shabeebhasan@gmail.com | +92 335 1330495
+Karachi, Pakistan (UTC+5) | shabeebhasan@gmail.com | +92 322 2254819
 
 Applied computer vision engineer with client document-extraction backends, an emotion-analysis application and probabilistic ML research. Builds Python services around models and evaluates limitations explicitly, including in sensor-based proof-of-concept work.
 

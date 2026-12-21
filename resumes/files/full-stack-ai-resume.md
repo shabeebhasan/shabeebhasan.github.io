@@ -2,7 +2,7 @@
 
 Full Stack AI Product Engineer
 
-Karachi, Pakistan (UTC+5) | shabeebhasan@gmail.com | +92 335 1330495
+Karachi, Pakistan (UTC+5) | shabeebhasan@gmail.com | +92 322 2254819
 
 Full-stack engineer building AI features and the web applications around them. Works across React/TypeScript, Django/FastAPI, data models, integrations and deployment, with production client delivery and separately labelled AI prototypes.
 

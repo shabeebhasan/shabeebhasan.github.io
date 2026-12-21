@@ -2,7 +2,7 @@
 
 Generative AI Pipeline Engineer
 
-Karachi, Pakistan (UTC+5) | shabeebhasan@gmail.com | +92 335 1330495
+Karachi, Pakistan (UTC+5) | shabeebhasan@gmail.com | +92 322 2254819
 
 Engineer building APIs and job-processing systems around image generation, LoRA training and virtual try-on. Combines paid Stable Diffusion backend work with Baydot image-platform builds and a separately labelled Go workflow experiment.
 

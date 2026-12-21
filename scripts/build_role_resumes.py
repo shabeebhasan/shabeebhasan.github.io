@@ -28,7 +28,7 @@ for r in ROLES:
   file=OUT/(r['id']+('-marketplace' if marketplace else '')+'-resume.pdf')
   story=[Paragraph('Shabeeb Hasan',S['name']),Paragraph(safe(r['title']),S['role'])]
   contact='Karachi, Pakistan (UTC+5) | Remote'
-  if not marketplace:contact+=' | shabeebhasan@gmail.com | +92 335 1330495'
+  if not marketplace:contact+=' | shabeebhasan@gmail.com | +92 322 2254819'
   contact+='<br/>'+' | '.join('<link href="'+u+'">'+label+'</link>' for u,label in ([('https://shabeeb.baydot.net/portfolio/','Portfolio')] if marketplace else [('https://shabeeb.baydot.net/','Website'),('https://github.com/shabeebhasan','GitHub'),('https://linkedin.com/in/imshabeeb','LinkedIn')]))
   story += [Paragraph(contact,S['meta']),Paragraph(safe(r['summary']),S['body']),Paragraph('TECHNICAL SKILLS',S['head']),Paragraph(safe(' | '.join(r['skills'])),S['body']),Paragraph('SELECTED PROJECTS',S['head'])]
   for p in r['projects']:
@@ -42,7 +42,7 @@ for r in ROLES:
   count=len(PdfReader(file).pages)
   if count!=1:raise RuntimeError(f'{file.name}: {count} pages; adjust layout/content before shipping')
   print(file.name,count,'page')
- text='# Shabeeb Hasan\n\n'+r['title']+'\n\nKarachi, Pakistan (UTC+5) | shabeebhasan@gmail.com | +92 335 1330495\n\n'+r['summary']+'\n\n## Skills\n'+', '.join(r['skills'])+'\n\n## Selected projects\n'
+ text='# Shabeeb Hasan\n\n'+r['title']+'\n\nKarachi, Pakistan (UTC+5) | shabeebhasan@gmail.com | +92 322 2254819\n\n'+r['summary']+'\n\n## Skills\n'+', '.join(r['skills'])+'\n\n## Selected projects\n'
  for p in r['projects']:text+='\n### '+p['title']+' ('+p['kind']+')\n'+p['text']+'\n'+absolute(p['url'])+'\n'
  text+='\n## Experience\n'
  for title,dates,body in EXPERIENCE:text+='\n'+title+' | '+dates+'\n'+body+'\n'

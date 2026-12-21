@@ -2,7 +2,7 @@
 
 Applied AI and RAG Engineer
 
-Karachi, Pakistan (UTC+5) | shabeebhasan@gmail.com | +92 335 1330495
+Karachi, Pakistan (UTC+5) | shabeebhasan@gmail.com | +92 322 2254819
 
 Applied AI engineer building document question answering, data-ingestion services and LLM features in existing applications. Combines Python backend delivery with an MPhil in probabilistic machine learning and a focus on testable, evidence-grounded output.
 

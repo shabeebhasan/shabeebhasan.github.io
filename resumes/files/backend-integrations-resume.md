@@ -2,7 +2,7 @@
 
 Python Backend and Integration Engineer
 
-Karachi, Pakistan (UTC+5) | shabeebhasan@gmail.com | +92 335 1330495
+Karachi, Pakistan (UTC+5) | shabeebhasan@gmail.com | +92 322 2254819
 
 Backend engineer with long-term Django/DRF delivery and practical experience repairing payment automations, connecting business systems and building data-processing APIs. Owns implementation, debugging, deployment and documented handover.
 
