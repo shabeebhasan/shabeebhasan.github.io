@@ -4,6 +4,10 @@
 > Builds LLM applications, RAG systems, AI agents, SaaS platforms, computer vision pipelines and mobile apps,
 > and stays with them after launch.
 
+## Products and deployment
+- https://shabeeb.baydot.net/marketplace/ — Six software projects with demos, source links, pilot scope and quotes.
+- https://shabeeb.baydot.net/forward-deployed-engineer/ — Direct engineering support from workflow discovery to deployment and handover.
+
 ## Verified track record
 
 - 133 completed client contracts since 2015, for clients in the USA, Canada, Europe, Australia and the Gulf.

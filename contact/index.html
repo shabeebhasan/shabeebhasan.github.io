@@ -58,9 +58,9 @@
       </div>
     </div>
 
-    <div class="form-card">
-      <h2 style="font-size:20px;margin:0 0 14px">Or write here</h2>
-      <div id="sendmessage">Your message has been sent. Thank you!</div>
+    <div class="form-card" id="brief" style="scroll-margin-top:150px">
+      <h2 style="font-size:20px;margin:0 0 14px">Send a project brief</h2>
+      <p id="project-context" hidden></p><div id="sendmessage">Your message has been sent. Thank you!</div>
       <div id="errormessage"></div>
 
             <form id="contact-form" action="https://api.web3forms.com/submit" method="POST" role="form"
@@ -85,7 +85,7 @@
                   <div class="validation"></div>
                 </div>
                 <div class="form-group col-lg-6">
-                  <input class="form-control" id="subject" name="company" type="text" placeholder="Company or website" required>
+                  <input class="form-control" id="subject" name="company" type="text" placeholder="Company or website (optional)">
                   <div class="validation"></div>
                 </div>
                 <div class="form-group col-lg-12">
@@ -106,7 +106,9 @@
   <script src="/assets/vendors/jquery/jquery-3.4.1.js"></script>
 <!--site-foot--><footer class="site-foot"><div class="container"><div class="row-f">
 <div><strong style="color:#0f172a">Shabeeb Hasan</strong><br>Senior AI and full-stack engineer. 133 Upwork projects, 100% Job Success.</div>
-<div><a href="/case-studies/">Case studies</a><a href="/blog/">Blog</a><a href="/ai-agent-developer/">AI agents</a><a href="/react-native-developer/">React Native</a><a href="/full-stack-ai-developer/">Full-stack AI</a><a href="/contact/">Contact</a></div>
+<div><a href="/marketplace/">Products</a><a href="/forward-deployed-engineer/">Deployment</a><a href="/case-studies/">Case studies</a><a href="/blog/">Blog</a><a href="/ai-agent-developer/">AI agents</a><a href="/react-native-developer/">React Native</a><a href="/full-stack-ai-developer/">Full-stack AI</a><a href="/contact/">Contact</a></div>
 </div><div style="margin-top:14px">&copy; 2026 Shabeeb Hasan</div></div></footer><!--/site-foot-->
+<script src="https://web3forms.com/client/script.js" async defer></script>
+<script src="/marketplace/brief.js" defer></script>
 </body>
 </html>

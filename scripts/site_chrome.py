@@ -14,7 +14,7 @@ import os
 import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SKIP_TOP = {"samples", "portfolio", "work", "resumes", "pins", "scripts", "assets", "js", ".git"}
+SKIP_TOP = {"marketplace", "forward-deployed-engineer", "samples", "portfolio", "work", "resumes", "pins", "scripts", "assets", "js", ".git"}
 
 NAV = """<!--site-nav--><style>
 .site-nav-links{display:flex;gap:22px;align-items:center;margin-left:auto;flex-wrap:wrap}
@@ -30,7 +30,7 @@ NAV = """<!--site-nav--><style>
 
 FOOT = """<!--site-foot--><footer class="site-foot"><div class="container"><div class="row-f">
 <div><strong style="color:#0f172a">Shabeeb Hasan</strong><br>Senior AI and full-stack engineer. 133 Upwork projects, 100% Job Success.</div>
-<div><a href="/case-studies/">Case studies</a><a href="/blog/">Blog</a><a href="/ai-agent-developer/">AI agents</a><a href="/react-native-developer/">React Native</a><a href="/full-stack-ai-developer/">Full-stack AI</a><a href="/contact/">Contact</a></div>
+<div><a href="/marketplace/">Products</a><a href="/forward-deployed-engineer/">Deployment</a><a href="/case-studies/">Case studies</a><a href="/blog/">Blog</a><a href="/ai-agent-developer/">AI agents</a><a href="/react-native-developer/">React Native</a><a href="/full-stack-ai-developer/">Full-stack AI</a><a href="/contact/">Contact</a></div>
 </div><div style="margin-top:14px">&copy; 2026 Shabeeb Hasan</div></div></footer><!--/site-foot-->"""
 
 

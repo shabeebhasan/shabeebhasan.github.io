@@ -13,6 +13,7 @@ SKIP_FILES = {"blog/post.html", "export-social.html"}
 SKIP_DIRS = ("resumes/files/", "assets/")
 
 PRIORITY = [
+    (r"^(marketplace|forward-deployed-engineer)/", 0.9, "weekly"),
     (r"^$", 1.0, "weekly"),
     (r"^(ai-app-developer|rag-chatbot-developer|ai-agent-developer|ai-integration-developer|"
      r"full-stack-ai-developer|computer-vision-ocr-developer|automation-consultant|"
