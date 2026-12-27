@@ -1,0 +1,75 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Adaptive navigation in SwiftUI and Jetpack Compose | Shabeeb Hasan</title><meta name="description" content="Preserve selection when a phone library becomes a tablet layout using NavigationSplitView and Material 3 NavigationSuiteScaffold.">
+<link rel="canonical" href="https://shabeeb.baydot.net/blog/swiftui-compose-adaptive-navigation/"><meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article"><meta property="og:url" content="https://shabeeb.baydot.net/blog/swiftui-compose-adaptive-navigation/">
+<meta property="og:title" content="Adaptive navigation in SwiftUI and Jetpack Compose"><meta property="og:description" content="Preserve selection when a phone library becomes a tablet layout using NavigationSplitView and Material 3 NavigationSuiteScaffold.">
+<meta property="og:image" content="https://shabeeb.baydot.net/blog/swiftui-compose-adaptive-navigation/demo.webp"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Adaptive navigation in SwiftUI and Jetpack Compose", "description": "Preserve selection when a phone library becomes a tablet layout using NavigationSplitView and Material 3 NavigationSuiteScaffold.", "mainEntityOfPage": "https://shabeeb.baydot.net/blog/swiftui-compose-adaptive-navigation/", "datePublished": "2026-12-27", "inLanguage": "en", "image": "https://shabeeb.baydot.net/blog/swiftui-compose-adaptive-navigation/demo.webp", "author": {"@type": "Person", "name": "Shabeeb Hasan", "url": "https://shabeeb.baydot.net"}, "video": {"@type": "VideoObject", "name": "Adaptive navigation in SwiftUI and Jetpack Compose", "description": "The compact iOS library opens Low tide. The same selection drives the detail column when space permits.", "thumbnailUrl": "https://shabeeb.baydot.net/blog/swiftui-compose-adaptive-navigation/demo.webp", "uploadDate": "2026-12-27T09:00:00+05:00", "contentUrl": "https://shabeeb.baydot.net/blog/swiftui-compose-adaptive-navigation/demo.mp4"}}</script>
+<style>*{box-sizing:border-box}body{margin:0;background:#fbfbf7;color:#162138;font:18px/1.75 system-ui,-apple-system,sans-serif;overflow-wrap:anywhere}
+a{color:#175a66;text-underline-offset:.22em;text-decoration-thickness:1px}
+a:hover{color:#944325}
+header,footer,section{width:min(1120px,92%);margin:auto}
+header,footer{display:flex;align-items:center;gap:20px;padding:21px 0;font-size:15px;font-weight:600}
+header a{text-decoration:none}header a:first-child{margin-right:auto;color:#10182a;font-size:18px;letter-spacing:-.5px}
+section{background:#0b1426;color:#fbfbf7;display:grid;grid-template-columns:1.5fr 1fr;align-items:center;gap:4%;padding:clamp(24px,4vw,66px);border-radius:26px}
+small{font:600 13px monospace;letter-spacing:.09em;color:#7dead3}h1,h2{line-height:1.12;letter-spacing:-.04em;text-wrap:balance}
+h1{font-size:clamp(32px,4vw,56px);margin:24px 0}section p{color:#ced9eb;margin:18px 0;line-height:1.55}
+.by,figcaption{font-size:14px}section a{color:inherit}.code{display:inline-block;padding:11px 19px;border-radius:10px;background:#8eeed6;color:#0b1426;text-decoration:none;font-weight:650;font-size:16px}
+figure{margin:0;text-align:center;min-width:0}video{display:block;width:min(230px,95%);margin:auto;border:1px solid #40506a;border-radius:22px;background:#080e1a}
+figcaption{line-height:1.45;color:#c1d0e5;margin:16px auto 0;max-width:330px}
+article{max-width:740px;width:90%;margin:60px auto}article>p:first-child{font-size:1.18em}h2{font-size:1.75em;margin:1.65em 0 .65em}
+pre{overflow:auto;white-space:pre;background:#101b30;color:#d2f6ef;font:15px/1.65 ui-monospace,monospace;border-radius:14px;padding:22px}
+p code,li code{font-size:.9em;background:#e4efed;padding:2px 4px}table{display:block;overflow:auto;border-collapse:collapse;font-size:16px}th,td{text-align:left;border-bottom:1px solid #c1c9ce;padding:10px}
+aside{margin:48px 0 28px;background:#e2f4ee;padding:22px;border-radius:14px}nav{display:grid;gap:16px;border-top:1px solid #cad3d3;padding-top:24px}
+footer{border-top:1px solid #cad3d3;font-size:14px}
+@media(max-width:720px){header{font-size:13px;gap:12px}header a:first-child{font-size:16px}section{grid-template-columns:1fr;gap:28px}body{font-size:17px}article{margin:36px auto}video{width:210px}pre{font-size:13px;padding:16px}h2{font-size:1.55em}}
+</style></head>
+<body><header><a href="/">Shabeeb Hasan</a><a href="/blog/">Blog</a><a href="/contact/">Contact ↗</a></header>
+<main><section><div><small>NATIVE UI FIELDNOTES &nbsp; / &nbsp; 06</small>
+<h1>Adaptive navigation in SwiftUI and Jetpack Compose</h1><p>Preserve selection when a phone library becomes a tablet layout using NavigationSplitView and Material 3 NavigationSuiteScaffold.</p>
+<p class="by">By <a href="/">Shabeeb Hasan</a> · <time datetime="2026-12-27">2026-12-27</time></p>
+<a class="code" href="https://github.com/shabeebhasan/native-ui-fieldnotes/tree/0d9845577d7c8262761cbf81ba425598641f7ca6">Get the demo code ↗</a></div>
+<figure><video controls playsinline muted preload="none" poster="demo.webp" aria-label="The compact iOS library opens Low tide. The same selection drives the detail column when space permits." src="demo.mp4"></video>
+<figcaption>The compact iOS library opens Low tide. The same selection drives the detail column when space permits.<br><a href="demo.webp">Full screenshot</a> · <a href="demo.mp4">Open video</a></figcaption></figure></section>
+<article><p>Rotate a tablet while an album is open. If the detail disappears, inspect who owns the selection before changing the layout. Replacing a tab bar with a rail can also replace the view that stored the selected item.</p>
+<p>This library has six albums on iOS and three top-level destinations in the Android navigation sample. Both keep their selection outside the individual rows.</p>
+<h2>Give the split view room to navigate</h2>
+<p>A SwiftUI split view can present the sidebar and detail side by side, or fold them into a compact navigation experience. In my first simulator capture the library sat inside another navigation stack. The toolbar appeared above an empty screen. I moved the split view to the root of that study so it could manage its own columns.</p>
+<pre><code class="language-swift">NavigationSplitView {
+    List(albums.indices, id: \.self, selection: $selection) { i in
+        NavigationLink(value: i) { Label(albums[i], systemImage: &quot;waveform&quot;) }
+    }.navigationTitle(&quot;Library&quot;)
+} detail: {
+    if let i = selection, albums.indices.contains(i) {
+        VStack { Cover(index: i).aspectRatio(1,contentMode: .fit)
+            Text(albums[i]).font(.title) }.padding()
+    } else { Text(&quot;Select an album&quot;) }
+}
+</code></pre>
+<p><a href="https://github.com/shabeebhasan/native-ui-fieldnotes/blob/0d9845577d7c8262761cbf81ba425598641f7ca6/ios/Fieldnotes/FieldnotesApp.swift#L133-L148">Open the source</a></p>
+<p>The detail handles an absent selection and checks the index before reading the array. That second guard is easy to miss when working with a fixed demo dataset. Use persistent IDs for a changing collection.</p>
+<h2>Android has a different layout decision</h2>
+<p>NavigationSuiteScaffold chooses a navigation component for the available window. A top-level destination and a selected list row do different jobs. The Android example keeps the three albums as destinations so you can observe a bar changing to a rail without writing a second navigation graph.</p>
+<pre><code class="language-kotlin">var selected by rememberSaveable { mutableIntStateOf(0) }
+NavigationSuiteScaffold(navigationSuiteItems={
+    albums.take(3).forEachIndexed { index,title -&gt;
+        item(selected=selected==index,onClick={selected=index},icon={Text(&quot;0${index+1}&quot;)},label={Text(title)})
+    }
+}) {
+    Column(Modifier.safeDrawingPadding().padding(24.dp)) {
+        Text(albums[selected],style=MaterialTheme.typography.headlineMedium)
+        Cover(selected,Modifier.padding(top=20.dp).fillMaxWidth().height(280.dp))
+    }
+}
+</code></pre>
+<p><a href="https://github.com/shabeebhasan/native-ui-fieldnotes/blob/0d9845577d7c8262761cbf81ba425598641f7ca6/android/app/src/main/java/dev/fieldnotes/Studies.kt#L120-L130">Open the source</a></p>
+<h2>Test the return path</h2>
+<p>Start on the second album. Resize the window in both directions, then navigate back and forward. Check that the highlighted item, heading and artwork still refer to the same album. Also try starting the iOS study with no album selected. A deliberate empty-state prompt is much easier to diagnose than a blank detail pane.</p>
+<p>The phone clip covers compact navigation. To test the wider case, run on a tablet or resize a resizable emulator window.</p>
+<h2>Further reading</h2>
+<p><a href="https://developer.apple.com/documentation/swiftui/navigationsplitview">Apple · navigationsplitview</a> · <a href="https://developer.android.com/develop/ui/compose/layouts/adaptive/build-adaptive-navigation">Android · build-adaptive-navigation</a></p>
+<p><a href="https://github.com/shabeebhasan/native-ui-fieldnotes#run-locally">Run study 06</a></p>
+<p><a href="https://github.com/shabeebhasan/native-ui-fieldnotes/tree/main/ios">SwiftUI project</a> · <a href="https://github.com/shabeebhasan/native-ui-fieldnotes/tree/main/android">Android project</a></p><aside><strong>Working on a mobile app?</strong> <a href="/contact/">Tell me where it gets stuck.</a></aside>
+<nav aria-label="More in this series"><a href="/blog/swiftui-scenestorage-compose-remembersaveable/">05 &nbsp; SceneStorage and rememberSaveable for an album picker</a><a href="/blog/swiftui-android-photo-picker-thumbnail/">07 &nbsp; Photo picker previews in SwiftUI and Android</a></nav></article></main>
+<footer><a href="/blog/">All articles</a> · <a href="https://github.com/shabeebhasan/native-ui-fieldnotes">Native UI Fieldnotes on GitHub</a></footer></body></html>

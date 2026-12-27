@@ -1,0 +1,63 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scrolling 1,000 rows in SwiftUI and Compose | Shabeeb Hasan</title><meta name="description" content="Compare eager and lazy episode lists using the same generated artwork, stable keys and a reproducible scroll test on iOS and Android.">
+<link rel="canonical" href="https://shabeeb.baydot.net/blog/swiftui-lazyvstack-compose-lazycolumn/"><meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article"><meta property="og:url" content="https://shabeeb.baydot.net/blog/swiftui-lazyvstack-compose-lazycolumn/">
+<meta property="og:title" content="Scrolling 1,000 rows in SwiftUI and Compose"><meta property="og:description" content="Compare eager and lazy episode lists using the same generated artwork, stable keys and a reproducible scroll test on iOS and Android.">
+<meta property="og:image" content="https://shabeeb.baydot.net/blog/swiftui-lazyvstack-compose-lazycolumn/demo.webp"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Scrolling 1,000 rows in SwiftUI and Compose", "description": "Compare eager and lazy episode lists using the same generated artwork, stable keys and a reproducible scroll test on iOS and Android.", "mainEntityOfPage": "https://shabeeb.baydot.net/blog/swiftui-lazyvstack-compose-lazycolumn/", "datePublished": "2026-12-27", "inLanguage": "en", "image": "https://shabeeb.baydot.net/blog/swiftui-lazyvstack-compose-lazycolumn/demo.webp", "author": {"@type": "Person", "name": "Shabeeb Hasan", "url": "https://shabeeb.baydot.net"}, "video": {"@type": "VideoObject", "name": "Scrolling 1,000 rows in SwiftUI and Compose", "description": "The SwiftUI lazy list scrolls through numbered episodes. Row numbers make skipped or repeated items easier to spot.", "thumbnailUrl": "https://shabeeb.baydot.net/blog/swiftui-lazyvstack-compose-lazycolumn/demo.webp", "uploadDate": "2026-12-27T09:00:00+05:00", "contentUrl": "https://shabeeb.baydot.net/blog/swiftui-lazyvstack-compose-lazycolumn/demo.mp4"}}</script>
+<style>*{box-sizing:border-box}body{margin:0;background:#fbfbf7;color:#162138;font:18px/1.75 system-ui,-apple-system,sans-serif;overflow-wrap:anywhere}
+a{color:#175a66;text-underline-offset:.22em;text-decoration-thickness:1px}
+a:hover{color:#944325}
+header,footer,section{width:min(1120px,92%);margin:auto}
+header,footer{display:flex;align-items:center;gap:20px;padding:21px 0;font-size:15px;font-weight:600}
+header a{text-decoration:none}header a:first-child{margin-right:auto;color:#10182a;font-size:18px;letter-spacing:-.5px}
+section{background:#0b1426;color:#fbfbf7;display:grid;grid-template-columns:1.5fr 1fr;align-items:center;gap:4%;padding:clamp(24px,4vw,66px);border-radius:26px}
+small{font:600 13px monospace;letter-spacing:.09em;color:#7dead3}h1,h2{line-height:1.12;letter-spacing:-.04em;text-wrap:balance}
+h1{font-size:clamp(32px,4vw,56px);margin:24px 0}section p{color:#ced9eb;margin:18px 0;line-height:1.55}
+.by,figcaption{font-size:14px}section a{color:inherit}.code{display:inline-block;padding:11px 19px;border-radius:10px;background:#8eeed6;color:#0b1426;text-decoration:none;font-weight:650;font-size:16px}
+figure{margin:0;text-align:center;min-width:0}video{display:block;width:min(230px,95%);margin:auto;border:1px solid #40506a;border-radius:22px;background:#080e1a}
+figcaption{line-height:1.45;color:#c1d0e5;margin:16px auto 0;max-width:330px}
+article{max-width:740px;width:90%;margin:60px auto}article>p:first-child{font-size:1.18em}h2{font-size:1.75em;margin:1.65em 0 .65em}
+pre{overflow:auto;white-space:pre;background:#101b30;color:#d2f6ef;font:15px/1.65 ui-monospace,monospace;border-radius:14px;padding:22px}
+p code,li code{font-size:.9em;background:#e4efed;padding:2px 4px}table{display:block;overflow:auto;border-collapse:collapse;font-size:16px}th,td{text-align:left;border-bottom:1px solid #c1c9ce;padding:10px}
+aside{margin:48px 0 28px;background:#e2f4ee;padding:22px;border-radius:14px}nav{display:grid;gap:16px;border-top:1px solid #cad3d3;padding-top:24px}
+footer{border-top:1px solid #cad3d3;font-size:14px}
+@media(max-width:720px){header{font-size:13px;gap:12px}header a:first-child{font-size:16px}section{grid-template-columns:1fr;gap:28px}body{font-size:17px}article{margin:36px auto}video{width:210px}pre{font-size:13px;padding:16px}h2{font-size:1.55em}}
+</style></head>
+<body><header><a href="/">Shabeeb Hasan</a><a href="/blog/">Blog</a><a href="/contact/">Contact ↗</a></header>
+<main><section><div><small>NATIVE UI FIELDNOTES &nbsp; / &nbsp; 08</small>
+<h1>Scrolling 1,000 rows in SwiftUI and Compose</h1><p>Compare eager and lazy episode lists using the same generated artwork, stable keys and a reproducible scroll test on iOS and Android.</p>
+<p class="by">By <a href="/">Shabeeb Hasan</a> · <time datetime="2026-12-27">2026-12-27</time></p>
+<a class="code" href="https://github.com/shabeebhasan/native-ui-fieldnotes/tree/0d9845577d7c8262761cbf81ba425598641f7ca6">Get the demo code ↗</a></div>
+<figure><video controls playsinline muted preload="none" poster="demo.webp" aria-label="The SwiftUI lazy list scrolls through numbered episodes. Row numbers make skipped or repeated items easier to spot." src="demo.mp4"></video>
+<figcaption>The SwiftUI lazy list scrolls through numbered episodes. Row numbers make skipped or repeated items easier to spot.<br><a href="demo.webp">Full screenshot</a> · <a href="demo.mp4">Open video</a></figcaption></figure></section>
+<article><p>An album name repeats every six rows in this fixture. That is intentional. Use the album title as a key and a list of 1,000 episodes suddenly has just six identities. The visible symptom might be a jump, a misplaced selection or a duplicate-key failure.</p>
+<p>Each row instead has an integer ID, a small generated cover and a fixed label. The dataset never reorders. A production feed that inserts episodes at the top needs a server ID rather than a position.</p>
+<h2>Change one variable</h2>
+<p>On Android, toggle Build all rows. The two branches share the Episode composable. The eager branch composes every item in a scrollable column. LazyColumn can limit work to the visible area and nearby items.</p>
+<pre><code class="language-kotlin">private fun Episodes() {
+    var eager by rememberSaveable { mutableStateOf(false) }
+    TextButton({eager=!eager}) { Text(if(eager) &quot;Use lazy rows&quot; else &quot;Build all rows&quot;) }
+    if(eager) Column(Modifier.verticalScroll(rememberScrollState())) { repeat(1000) { Episode(it) } }
+    else LazyColumn { items(1000,key={it}) { Episode(it) } }
+}
+</code></pre>
+<p><a href="https://github.com/shabeebhasan/native-ui-fieldnotes/blob/0d9845577d7c8262761cbf81ba425598641f7ca6/android/app/src/main/java/dev/fieldnotes/Studies.kt#L160-L165">Open the source</a></p>
+<p>The SwiftUI version puts either a VStack or a LazyVStack inside a ScrollView. The same row definition supplies both branches. Switching branches can reset scroll position, so return to the top before each comparison.</p>
+<h2>Measure the right delay</h2>
+<ol>
+<li>Launch the study in a release build and record time to the first usable screen.</li>
+<li>Scroll the same distance with the same input. Record frame durations separately from startup.</li>
+<li>Repeat each configuration three times. Keep device, operating system, thermal state and build flags in the notes.</li>
+<li>Repeat with real thumbnail loading only after the fixture is understood.</li>
+</ol>
+<p>A lazy list can reduce initial work and still hitch when a newly visible row needs expensive decoding. A fast first screen alone tells you very little about that case.</p>
+<h2>What the clip establishes</h2>
+<p>The sample generates shapes locally, so it isolates layout and drawing from disk and network latency. The recording illustrates the traversal. It provides no frame-time measurement. Use Instruments on iOS or a system trace on Android before claiming a speedup.</p>
+<h2>Further reading</h2>
+<p><a href="https://developer.apple.com/documentation/swiftui/creating-performant-scrollable-stacks">Apple · creating-performant-scrollable-stacks</a> · <a href="https://developer.android.com/develop/ui/compose/lists">Android · lists</a></p>
+<p><a href="https://github.com/shabeebhasan/native-ui-fieldnotes#run-locally">Run study 08</a></p>
+<p><a href="https://github.com/shabeebhasan/native-ui-fieldnotes/tree/main/ios">SwiftUI project</a> · <a href="https://github.com/shabeebhasan/native-ui-fieldnotes/tree/main/android">Android project</a></p><aside><strong>Working on a mobile app?</strong> <a href="/contact/">Tell me where it gets stuck.</a></aside>
+<nav aria-label="More in this series"><a href="/blog/swiftui-android-photo-picker-thumbnail/">07 &nbsp; Photo picker previews in SwiftUI and Android</a><a href="/blog/compose-search-cancellation-launchedeffect/">09 &nbsp; Stop stale Jetpack Compose search results</a></nav></article></main>
+<footer><a href="/blog/">All articles</a> · <a href="https://github.com/shabeebhasan/native-ui-fieldnotes">Native UI Fieldnotes on GitHub</a></footer></body></html>

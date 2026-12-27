@@ -1,0 +1,67 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trace SwiftUI view updates with Instruments | Shabeeb Hasan</title><meta name="description" content="Move a one-second playback clock from a SwiftUI parent into a small observer. Compare update scope in Instruments with the same list and timer.">
+<link rel="canonical" href="https://shabeeb.baydot.net/blog/swiftui-instruments-view-updates/"><meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article"><meta property="og:url" content="https://shabeeb.baydot.net/blog/swiftui-instruments-view-updates/">
+<meta property="og:title" content="Trace SwiftUI view updates with Instruments"><meta property="og:description" content="Move a one-second playback clock from a SwiftUI parent into a small observer. Compare update scope in Instruments with the same list and timer.">
+<meta property="og:image" content="https://shabeeb.baydot.net/blog/swiftui-instruments-view-updates/demo.webp"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Trace SwiftUI view updates with Instruments", "description": "Move a one-second playback clock from a SwiftUI parent into a small observer. Compare update scope in Instruments with the same list and timer.", "mainEntityOfPage": "https://shabeeb.baydot.net/blog/swiftui-instruments-view-updates/", "datePublished": "2026-12-27", "inLanguage": "en", "image": "https://shabeeb.baydot.net/blog/swiftui-instruments-view-updates/demo.webp", "author": {"@type": "Person", "name": "Shabeeb Hasan", "url": "https://shabeeb.baydot.net"}, "video": {"@type": "VideoObject", "name": "Trace SwiftUI view updates with Instruments", "description": "The elapsed counter ticks above 1,000 episodes. Observe in parent switches the subscription boundary while the clock keeps running.", "thumbnailUrl": "https://shabeeb.baydot.net/blog/swiftui-instruments-view-updates/demo.webp", "uploadDate": "2026-12-27T09:00:00+05:00", "contentUrl": "https://shabeeb.baydot.net/blog/swiftui-instruments-view-updates/demo.mp4"}}</script>
+<style>*{box-sizing:border-box}body{margin:0;background:#fbfbf7;color:#162138;font:18px/1.75 system-ui,-apple-system,sans-serif;overflow-wrap:anywhere}
+a{color:#175a66;text-underline-offset:.22em;text-decoration-thickness:1px}
+a:hover{color:#944325}
+header,footer,section{width:min(1120px,92%);margin:auto}
+header,footer{display:flex;align-items:center;gap:20px;padding:21px 0;font-size:15px;font-weight:600}
+header a{text-decoration:none}header a:first-child{margin-right:auto;color:#10182a;font-size:18px;letter-spacing:-.5px}
+section{background:#0b1426;color:#fbfbf7;display:grid;grid-template-columns:1.5fr 1fr;align-items:center;gap:4%;padding:clamp(24px,4vw,66px);border-radius:26px}
+small{font:600 13px monospace;letter-spacing:.09em;color:#7dead3}h1,h2{line-height:1.12;letter-spacing:-.04em;text-wrap:balance}
+h1{font-size:clamp(32px,4vw,56px);margin:24px 0}section p{color:#ced9eb;margin:18px 0;line-height:1.55}
+.by,figcaption{font-size:14px}section a{color:inherit}.code{display:inline-block;padding:11px 19px;border-radius:10px;background:#8eeed6;color:#0b1426;text-decoration:none;font-weight:650;font-size:16px}
+figure{margin:0;text-align:center;min-width:0}video{display:block;width:min(230px,95%);margin:auto;border:1px solid #40506a;border-radius:22px;background:#080e1a}
+figcaption{line-height:1.45;color:#c1d0e5;margin:16px auto 0;max-width:330px}
+article{max-width:740px;width:90%;margin:60px auto}article>p:first-child{font-size:1.18em}h2{font-size:1.75em;margin:1.65em 0 .65em}
+pre{overflow:auto;white-space:pre;background:#101b30;color:#d2f6ef;font:15px/1.65 ui-monospace,monospace;border-radius:14px;padding:22px}
+p code,li code{font-size:.9em;background:#e4efed;padding:2px 4px}table{display:block;overflow:auto;border-collapse:collapse;font-size:16px}th,td{text-align:left;border-bottom:1px solid #c1c9ce;padding:10px}
+aside{margin:48px 0 28px;background:#e2f4ee;padding:22px;border-radius:14px}nav{display:grid;gap:16px;border-top:1px solid #cad3d3;padding-top:24px}
+footer{border-top:1px solid #cad3d3;font-size:14px}
+@media(max-width:720px){header{font-size:13px;gap:12px}header a:first-child{font-size:16px}section{grid-template-columns:1fr;gap:28px}body{font-size:17px}article{margin:36px auto}video{width:210px}pre{font-size:13px;padding:16px}h2{font-size:1.55em}}
+</style></head>
+<body><header><a href="/">Shabeeb Hasan</a><a href="/blog/">Blog</a><a href="/contact/">Contact ↗</a></header>
+<main><section><div><small>NATIVE UI FIELDNOTES &nbsp; / &nbsp; 12</small>
+<h1>Trace SwiftUI view updates with Instruments</h1><p>Move a one-second playback clock from a SwiftUI parent into a small observer. Compare update scope in Instruments with the same list and timer.</p>
+<p class="by">By <a href="/">Shabeeb Hasan</a> · <time datetime="2026-12-27">2026-12-27</time></p>
+<a class="code" href="https://github.com/shabeebhasan/native-ui-fieldnotes/tree/0d9845577d7c8262761cbf81ba425598641f7ca6">Get the demo code ↗</a></div>
+<figure><video controls playsinline muted preload="none" poster="demo.webp" aria-label="The elapsed counter ticks above 1,000 episodes. Observe in parent switches the subscription boundary while the clock keeps running." src="demo.mp4"></video>
+<figcaption>The elapsed counter ticks above 1,000 episodes. Observe in parent switches the subscription boundary while the clock keeps running.<br><a href="demo.webp">Full screenshot</a> · <a href="demo.mp4">Open video</a></figcaption></figure></section>
+<article><p>An elapsed-time label changes every second. The title of episode 742 does not. Should the view that owns the entire library subscribe to that clock?</p>
+<p>Study 12 puts a one-second counter above the episode list. The two versions share one clock, one row implementation and the same data. A toggle changes which view subscribes to the timer.</p>
+<h2>Isolate the dependency</h2>
+<p>Playback is a reference object. The feed holds it in State so that the instance stays alive across view updates. In the narrow version only Meter uses ObservedObject to subscribe to ticks.</p>
+<pre><code class="language-swift">final class Playback: ObservableObject { @Published var tick = 0 }
+struct Meter: View {
+    @ObservedObject var clock: Playback
+    var body: some View { Text(&quot;Elapsed  ·  \(clock.tick) s&quot;).monospacedDigit() }
+}
+</code></pre>
+<p><a href="https://github.com/shabeebhasan/native-ui-fieldnotes/blob/0d9845577d7c8262761cbf81ba425598641f7ca6/ios/Fieldnotes/FieldnotesApp.swift#L266-L270">Open the source</a></p>
+<p>Turn on Observe in parent to move that subscription up the tree. ParentFeed reads the same tick while also returning Rows.</p>
+<pre><code class="language-swift">struct ParentFeed: View {
+    @ObservedObject var clock: Playback
+    var body: some View { Text(&quot;Elapsed  ·  \(clock.tick) s&quot;); Rows() }
+}
+</code></pre>
+<p><a href="https://github.com/shabeebhasan/native-ui-fieldnotes/blob/0d9845577d7c8262761cbf81ba425598641f7ca6/ios/Fieldnotes/FieldnotesApp.swift#L295-L298">Open the source</a></p>
+<p>A parent body evaluation does not automatically mean all 1,000 rows were rendered. SwiftUI can skip unchanged subtrees. Counting body calls and measuring frame time answer different questions.</p>
+<h2>Run a controlled trace</h2>
+<ol>
+<li>Open the project in Xcode and choose Product → Profile. Select the SwiftUI instrument.</li>
+<li>Open study 12 and leave the list still for ten seconds with the switch off.</li>
+<li>Enable the switch. Ignore the transition itself because changing branches can rebuild the list. Record a second ten-second interval.</li>
+<li>Compare updates for Meter, ParentFeed and Rows. Then repeat the same scroll gesture in each configuration.</li>
+</ol>
+<p>The capture mode automatically switches the observer for illustration. Leave CAPTURE unset during profiling. That keeps scripted scrolling out of the comparison.</p>
+<p>If both traces look similar, record that result. The next place to look might be thumbnail decoding or layout work. This sample intentionally uses generated artwork and makes no numerical performance claim.</p>
+<h2>Further reading</h2>
+<p><a href="https://developer.apple.com/documentation/swiftui/creating-performant-scrollable-stacks">Apple · creating-performant-scrollable-stacks</a></p>
+<p><a href="https://github.com/shabeebhasan/native-ui-fieldnotes#run-locally">Run study 12</a></p><aside><strong>Working on a mobile app?</strong> <a href="/contact/">Tell me where it gets stuck.</a></aside>
+<nav aria-label="More in this series"><a href="/blog/android-baseline-profile-startup-macrobenchmark/">11 &nbsp; Measure Android startup with a Baseline Profile</a><a href="/blog/swiftui-liquid-glass-compose-mini-player/">01 &nbsp; Liquid Glass in SwiftUI and a sharp mini player in Compose</a></nav></article></main>
+<footer><a href="/blog/">All articles</a> · <a href="https://github.com/shabeebhasan/native-ui-fieldnotes">Native UI Fieldnotes on GitHub</a></footer></body></html>

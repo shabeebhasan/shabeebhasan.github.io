@@ -1,0 +1,92 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SceneStorage and rememberSaveable for an album picker | Shabeeb Hasan</title><meta name="description" content="Separate the selected album from a saved favorite using SwiftUI SceneStorage, AppStorage, Compose rememberSaveable and Android preferences.">
+<link rel="canonical" href="https://shabeeb.baydot.net/blog/swiftui-scenestorage-compose-remembersaveable/"><meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article"><meta property="og:url" content="https://shabeeb.baydot.net/blog/swiftui-scenestorage-compose-remembersaveable/">
+<meta property="og:title" content="SceneStorage and rememberSaveable for an album picker"><meta property="og:description" content="Separate the selected album from a saved favorite using SwiftUI SceneStorage, AppStorage, Compose rememberSaveable and Android preferences.">
+<meta property="og:image" content="https://shabeeb.baydot.net/blog/swiftui-scenestorage-compose-remembersaveable/demo.webp"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "SceneStorage and rememberSaveable for an album picker", "description": "Separate the selected album from a saved favorite using SwiftUI SceneStorage, AppStorage, Compose rememberSaveable and Android preferences.", "mainEntityOfPage": "https://shabeeb.baydot.net/blog/swiftui-scenestorage-compose-remembersaveable/", "datePublished": "2026-12-27", "inLanguage": "en", "image": "https://shabeeb.baydot.net/blog/swiftui-scenestorage-compose-remembersaveable/demo.webp", "author": {"@type": "Person", "name": "Shabeeb Hasan", "url": "https://shabeeb.baydot.net"}, "video": {"@type": "VideoObject", "name": "SceneStorage and rememberSaveable for an album picker", "description": "The iOS capture advances the selection and saves it. In the app you can change selection without overwriting your favorite.", "thumbnailUrl": "https://shabeeb.baydot.net/blog/swiftui-scenestorage-compose-remembersaveable/demo.webp", "uploadDate": "2026-12-27T09:00:00+05:00", "contentUrl": "https://shabeeb.baydot.net/blog/swiftui-scenestorage-compose-remembersaveable/demo.mp4"}}</script>
+<style>*{box-sizing:border-box}body{margin:0;background:#fbfbf7;color:#162138;font:18px/1.75 system-ui,-apple-system,sans-serif;overflow-wrap:anywhere}
+a{color:#175a66;text-underline-offset:.22em;text-decoration-thickness:1px}
+a:hover{color:#944325}
+header,footer,section{width:min(1120px,92%);margin:auto}
+header,footer{display:flex;align-items:center;gap:20px;padding:21px 0;font-size:15px;font-weight:600}
+header a{text-decoration:none}header a:first-child{margin-right:auto;color:#10182a;font-size:18px;letter-spacing:-.5px}
+section{background:#0b1426;color:#fbfbf7;display:grid;grid-template-columns:1.5fr 1fr;align-items:center;gap:4%;padding:clamp(24px,4vw,66px);border-radius:26px}
+small{font:600 13px monospace;letter-spacing:.09em;color:#7dead3}h1,h2{line-height:1.12;letter-spacing:-.04em;text-wrap:balance}
+h1{font-size:clamp(32px,4vw,56px);margin:24px 0}section p{color:#ced9eb;margin:18px 0;line-height:1.55}
+.by,figcaption{font-size:14px}section a{color:inherit}.code{display:inline-block;padding:11px 19px;border-radius:10px;background:#8eeed6;color:#0b1426;text-decoration:none;font-weight:650;font-size:16px}
+figure{margin:0;text-align:center;min-width:0}video{display:block;width:min(230px,95%);margin:auto;border:1px solid #40506a;border-radius:22px;background:#080e1a}
+figcaption{line-height:1.45;color:#c1d0e5;margin:16px auto 0;max-width:330px}
+article{max-width:740px;width:90%;margin:60px auto}article>p:first-child{font-size:1.18em}h2{font-size:1.75em;margin:1.65em 0 .65em}
+pre{overflow:auto;white-space:pre;background:#101b30;color:#d2f6ef;font:15px/1.65 ui-monospace,monospace;border-radius:14px;padding:22px}
+p code,li code{font-size:.9em;background:#e4efed;padding:2px 4px}table{display:block;overflow:auto;border-collapse:collapse;font-size:16px}th,td{text-align:left;border-bottom:1px solid #c1c9ce;padding:10px}
+aside{margin:48px 0 28px;background:#e2f4ee;padding:22px;border-radius:14px}nav{display:grid;gap:16px;border-top:1px solid #cad3d3;padding-top:24px}
+footer{border-top:1px solid #cad3d3;font-size:14px}
+@media(max-width:720px){header{font-size:13px;gap:12px}header a:first-child{font-size:16px}section{grid-template-columns:1fr;gap:28px}body{font-size:17px}article{margin:36px auto}video{width:210px}pre{font-size:13px;padding:16px}h2{font-size:1.55em}}
+</style></head>
+<body><header><a href="/">Shabeeb Hasan</a><a href="/blog/">Blog</a><a href="/contact/">Contact ↗</a></header>
+<main><section><div><small>NATIVE UI FIELDNOTES &nbsp; / &nbsp; 05</small>
+<h1>SceneStorage and rememberSaveable for an album picker</h1><p>Separate the selected album from a saved favorite using SwiftUI SceneStorage, AppStorage, Compose rememberSaveable and Android preferences.</p>
+<p class="by">By <a href="/">Shabeeb Hasan</a> · <time datetime="2026-12-27">2026-12-27</time></p>
+<a class="code" href="https://github.com/shabeebhasan/native-ui-fieldnotes/tree/0d9845577d7c8262761cbf81ba425598641f7ca6">Get the demo code ↗</a></div>
+<figure><video controls playsinline muted preload="none" poster="demo.webp" aria-label="The iOS capture advances the selection and saves it. In the app you can change selection without overwriting your favorite." src="demo.mp4"></video>
+<figcaption>The iOS capture advances the selection and saves it. In the app you can change selection without overwriting your favorite.<br><a href="demo.webp">Full screenshot</a> · <a href="demo.mp4">Open video</a></figcaption></figure></section>
+<article><p>Pick Blue hour, save it, then browse to Low tide. After a rotation, which album should appear? Low tide belongs on screen. Blue hour should still be the favorite. Persisting a single currentAlbum value cannot represent both facts.</p>
+<h2>Separate the two lifetimes</h2>
+<p>On iOS the current selection belongs to the scene. The favorite is a small preference shared across launches. A second window can have a different selection while both windows read the same favorite.</p>
+<pre><code class="language-swift">@SceneStorage(&quot;album&quot;) private var album = 0
+@AppStorage(&quot;favorite&quot;) private var favorite = -1
+</code></pre>
+<p><a href="https://github.com/shabeebhasan/native-ui-fieldnotes/blob/0d9845577d7c8262761cbf81ba425598641f7ca6/ios/Fieldnotes/FieldnotesApp.swift#L157-L158">Open the source</a></p>
+<p>Android uses a saved UI value for the current selection. The favorite is read from preferences when the screen enters composition and written when the user explicitly saves.</p>
+<pre><code class="language-kotlin">val prefs=LocalContext.current.getSharedPreferences(&quot;library&quot;,Context.MODE_PRIVATE)
+var current by rememberSaveable { mutableIntStateOf(0) }
+var saved by remember { mutableIntStateOf(prefs.getInt(&quot;favorite&quot;,-1)) }
+</code></pre>
+<p><a href="https://github.com/shabeebhasan/native-ui-fieldnotes/blob/0d9845577d7c8262761cbf81ba425598641f7ca6/android/app/src/main/java/dev/fieldnotes/Studies.kt#L108-L110">Open the source</a></p>
+<p>For this fixed six-item fixture an integer index is enough. A real library might reorder overnight. Persist a stable album ID and handle the case where the album no longer exists. Keep cover images and long track lists out of saved UI state.</p>
+<h2>Test what comes back</h2>
+<table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Selection</th>
+<th>Favorite</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Redraw</td>
+<td>Keep</td>
+<td>Keep</td>
+</tr>
+<tr>
+<td>Activity recreation with saved state</td>
+<td>Restore</td>
+<td>Read preference</td>
+</tr>
+<tr>
+<td>Scene restoration with saved state</td>
+<td>Restore if available</td>
+<td>Read preference</td>
+</tr>
+<tr>
+<td>Fresh launch without restoration</td>
+<td>Default</td>
+<td>Read preference</td>
+</tr>
+<tr>
+<td>Clear application data</td>
+<td>Default</td>
+<td>Default</td>
+</tr>
+</tbody>
+</table>
+<p>Do not use a force-stop as a substitute for a saved-state restoration test. These paths exercise different guarantees. Try recreating the activity first, then launch without saved state. The second test tells you whether you accidentally treated a temporary selection as durable data.</p>
+<h2>Further reading</h2>
+<p><a href="https://developer.apple.com/documentation/swiftui/scenestorage">Apple · scenestorage</a> · <a href="https://developer.android.com/develop/ui/compose/state-saving">Android · state-saving</a></p>
+<p><a href="https://github.com/shabeebhasan/native-ui-fieldnotes#run-locally">Run study 05</a></p>
+<p><a href="https://github.com/shabeebhasan/native-ui-fieldnotes/tree/main/ios">SwiftUI project</a> · <a href="https://github.com/shabeebhasan/native-ui-fieldnotes/tree/main/android">Android project</a></p><aside><strong>Working on a mobile app?</strong> <a href="/contact/">Tell me where it gets stuck.</a></aside>
+<nav aria-label="More in this series"><a href="/blog/accessible-glass-controls-swiftui-compose/">04 &nbsp; Accessible glass controls in SwiftUI and Compose</a><a href="/blog/swiftui-compose-adaptive-navigation/">06 &nbsp; Adaptive navigation in SwiftUI and Jetpack Compose</a></nav></article></main>
+<footer><a href="/blog/">All articles</a> · <a href="https://github.com/shabeebhasan/native-ui-fieldnotes">Native UI Fieldnotes on GitHub</a></footer></body></html>

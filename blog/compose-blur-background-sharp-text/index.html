@@ -1,0 +1,62 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jetpack Compose blur without fuzzy text | Shabeeb Hasan</title><meta name="description" content="Keep text readable over blurred artwork in Jetpack Compose. Compare three modifier placements and a solid fallback before Android 12.">
+<link rel="canonical" href="https://shabeeb.baydot.net/blog/compose-blur-background-sharp-text/"><meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article"><meta property="og:url" content="https://shabeeb.baydot.net/blog/compose-blur-background-sharp-text/">
+<meta property="og:title" content="Jetpack Compose blur without fuzzy text"><meta property="og:description" content="Keep text readable over blurred artwork in Jetpack Compose. Compare three modifier placements and a solid fallback before Android 12.">
+<meta property="og:image" content="https://shabeeb.baydot.net/blog/compose-blur-background-sharp-text/demo.webp"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Jetpack Compose blur without fuzzy text", "description": "Keep text readable over blurred artwork in Jetpack Compose. Compare three modifier placements and a solid fallback before Android 12.", "mainEntityOfPage": "https://shabeeb.baydot.net/blog/compose-blur-background-sharp-text/", "datePublished": "2026-12-27", "inLanguage": "en", "image": "https://shabeeb.baydot.net/blog/compose-blur-background-sharp-text/demo.webp", "author": {"@type": "Person", "name": "Shabeeb Hasan", "url": "https://shabeeb.baydot.net"}, "video": {"@type": "VideoObject", "name": "Jetpack Compose blur without fuzzy text", "description": "Switching from Whole to Cover leaves the timer sharp. Solid removes the filter entirely.", "thumbnailUrl": "https://shabeeb.baydot.net/blog/compose-blur-background-sharp-text/demo.webp", "uploadDate": "2026-12-27T09:00:00+05:00", "contentUrl": "https://shabeeb.baydot.net/blog/compose-blur-background-sharp-text/demo.mp4"}}</script>
+<style>*{box-sizing:border-box}body{margin:0;background:#fbfbf7;color:#162138;font:18px/1.75 system-ui,-apple-system,sans-serif;overflow-wrap:anywhere}
+a{color:#175a66;text-underline-offset:.22em;text-decoration-thickness:1px}
+a:hover{color:#944325}
+header,footer,section{width:min(1120px,92%);margin:auto}
+header,footer{display:flex;align-items:center;gap:20px;padding:21px 0;font-size:15px;font-weight:600}
+header a{text-decoration:none}header a:first-child{margin-right:auto;color:#10182a;font-size:18px;letter-spacing:-.5px}
+section{background:#0b1426;color:#fbfbf7;display:grid;grid-template-columns:1.5fr 1fr;align-items:center;gap:4%;padding:clamp(24px,4vw,66px);border-radius:26px}
+small{font:600 13px monospace;letter-spacing:.09em;color:#7dead3}h1,h2{line-height:1.12;letter-spacing:-.04em;text-wrap:balance}
+h1{font-size:clamp(32px,4vw,56px);margin:24px 0}section p{color:#ced9eb;margin:18px 0;line-height:1.55}
+.by,figcaption{font-size:14px}section a{color:inherit}.code{display:inline-block;padding:11px 19px;border-radius:10px;background:#8eeed6;color:#0b1426;text-decoration:none;font-weight:650;font-size:16px}
+figure{margin:0;text-align:center;min-width:0}video{display:block;width:min(230px,95%);margin:auto;border:1px solid #40506a;border-radius:22px;background:#080e1a}
+figcaption{line-height:1.45;color:#c1d0e5;margin:16px auto 0;max-width:330px}
+article{max-width:740px;width:90%;margin:60px auto}article>p:first-child{font-size:1.18em}h2{font-size:1.75em;margin:1.65em 0 .65em}
+pre{overflow:auto;white-space:pre;background:#101b30;color:#d2f6ef;font:15px/1.65 ui-monospace,monospace;border-radius:14px;padding:22px}
+p code,li code{font-size:.9em;background:#e4efed;padding:2px 4px}table{display:block;overflow:auto;border-collapse:collapse;font-size:16px}th,td{text-align:left;border-bottom:1px solid #c1c9ce;padding:10px}
+aside{margin:48px 0 28px;background:#e2f4ee;padding:22px;border-radius:14px}nav{display:grid;gap:16px;border-top:1px solid #cad3d3;padding-top:24px}
+footer{border-top:1px solid #cad3d3;font-size:14px}
+@media(max-width:720px){header{font-size:13px;gap:12px}header a:first-child{font-size:16px}section{grid-template-columns:1fr;gap:28px}body{font-size:17px}article{margin:36px auto}video{width:210px}pre{font-size:13px;padding:16px}h2{font-size:1.55em}}
+</style></head>
+<body><header><a href="/">Shabeeb Hasan</a><a href="/blog/">Blog</a><a href="/contact/">Contact ↗</a></header>
+<main><section><div><small>NATIVE UI FIELDNOTES &nbsp; / &nbsp; 03</small>
+<h1>Jetpack Compose blur without fuzzy text</h1><p>Keep text readable over blurred artwork in Jetpack Compose. Compare three modifier placements and a solid fallback before Android 12.</p>
+<p class="by">By <a href="/">Shabeeb Hasan</a> · <time datetime="2026-12-27">2026-12-27</time></p>
+<a class="code" href="https://github.com/shabeebhasan/native-ui-fieldnotes/tree/0d9845577d7c8262761cbf81ba425598641f7ca6">Get the demo code ↗</a></div>
+<figure><video controls playsinline muted preload="none" poster="demo.webp" aria-label="Switching from Whole to Cover leaves the timer sharp. Solid removes the filter entirely." src="demo.mp4"></video>
+<figcaption>Switching from Whole to Cover leaves the timer sharp. Solid removes the filter entirely.<br><a href="demo.webp">Full screenshot</a> · <a href="demo.mp4">Open video</a></figcaption></figure></section>
+<article><p>A timer that reads 01:24 should look just as crisp when the cover behind it changes. The quickest way to diagnose a fuzzy timer is to move a single modifier.</p>
+<p>Study 03 has three chips. <strong>Whole</strong> deliberately produces the bug. <strong>Cover</strong> filters only the artwork. <strong>Solid</strong> gives you a reference with no blur. Use the fine white rings in the artwork to tell whether the effect is active.</p>
+<h2>Which pixels enter the layer?</h2>
+<p>A blur on the outer box includes the children drawn into that layer. A blur on the cover sees only the cover. The controls draw later as a sibling. Here is the boundary in the sample.</p>
+<pre><code class="language-kotlin">val blur = if(Build.VERSION.SDK_INT &gt;= 31) Modifier.blur(10.dp) else Modifier
+Box(Modifier.fillMaxWidth().height(300.dp).clip(RoundedCornerShape(20.dp))
+    .then(if(mode==0) blur else Modifier)) {
+    Cover(0,Modifier.matchParentSize().then(if(mode==1) blur else Modifier))
+    Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(16.dp)
+        .background(navy.copy(alpha=if(mode==2 || Build.VERSION.SDK_INT&lt;31) 1f else .74f),
+            RoundedCornerShape(18.dp)).padding(18.dp)) {
+        Text(&quot;Afterglow&quot;,style=MaterialTheme.typography.titleLarge)
+        Text(&quot;01:24    /    03:50&quot;,color=mint)
+    }
+}
+</code></pre>
+<p><a href="https://github.com/shabeebhasan/native-ui-fieldnotes/blob/0d9845577d7c8262761cbf81ba425598641f7ca6/android/app/src/main/java/dev/fieldnotes/Studies.kt#L87-L97">Open the source</a></p>
+<p>The rounded clip on the outer container keeps the effect inside the card. If you see a dark seam, temporarily remove the clip and inspect how far the filtered image extends. For a photo you can also experiment with a slightly oversized source behind the clipping boundary.</p>
+<h2>A translucent panel has a different cost</h2>
+<p>The Cover mode blurs the entire image. It makes no attempt to sample just the pixels behind the timer. For a scrolling feed, start with the Solid option and compare the cost of adding a filtered layer for every visible row. Measure frame duration on the slowest device you support before choosing the effect.</p>
+<p>Android versions below API 31 ignore the blur modifier. The example also makes the timer panel opaque there so the text does not depend on a filter that never runs.</p>
+<h2>Check the failure deliberately</h2>
+<p>Set the timer text to a small font, toggle Whole, then switch to Cover. The text should recover its sharp edges while the background rings stay soft. If both recover together, the filter probably moved above the shared container again.</p>
+<h2>Further reading</h2>
+<p><a href="https://developer.android.com/reference/kotlin/androidx/compose/ui/draw/blur.modifier">Android · blur.modifier</a></p>
+<p><a href="https://github.com/shabeebhasan/native-ui-fieldnotes#run-locally">Run study 03</a></p><aside><strong>Working on a mobile app?</strong> <a href="/contact/">Tell me where it gets stuck.</a></aside>
+<nav aria-label="More in this series"><a href="/blog/swiftui-liquid-glass-morphing/">02 &nbsp; SwiftUI Liquid Glass buttons that merge and separate</a><a href="/blog/accessible-glass-controls-swiftui-compose/">04 &nbsp; Accessible glass controls in SwiftUI and Compose</a></nav></article></main>
+<footer><a href="/blog/">All articles</a> · <a href="https://github.com/shabeebhasan/native-ui-fieldnotes">Native UI Fieldnotes on GitHub</a></footer></body></html>

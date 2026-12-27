@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stop stale Jetpack Compose search results | Shabeeb Hasan</title><meta name="description" content="Use LaunchedEffect with a query key and a deliberately slow fake search to reproduce and prevent stale responses in Compose.">
+<link rel="canonical" href="https://shabeeb.baydot.net/blog/compose-search-cancellation-launchedeffect/"><meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article"><meta property="og:url" content="https://shabeeb.baydot.net/blog/compose-search-cancellation-launchedeffect/">
+<meta property="og:title" content="Stop stale Jetpack Compose search results"><meta property="og:description" content="Use LaunchedEffect with a query key and a deliberately slow fake search to reproduce and prevent stale responses in Compose.">
+<meta property="og:image" content="https://shabeeb.baydot.net/blog/compose-search-cancellation-launchedeffect/demo.webp"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Stop stale Jetpack Compose search results", "description": "Use LaunchedEffect with a query key and a deliberately slow fake search to reproduce and prevent stale responses in Compose.", "mainEntityOfPage": "https://shabeeb.baydot.net/blog/compose-search-cancellation-launchedeffect/", "datePublished": "2026-12-27", "inLanguage": "en", "image": "https://shabeeb.baydot.net/blog/compose-search-cancellation-launchedeffect/demo.webp", "author": {"@type": "Person", "name": "Shabeeb Hasan", "url": "https://shabeeb.baydot.net"}, "video": {"@type": "VideoObject", "name": "Stop stale Jetpack Compose search results", "description": "Typing “blue” narrows six albums to Blue hour. This emulator recording is sped up 1.65×.", "thumbnailUrl": "https://shabeeb.baydot.net/blog/compose-search-cancellation-launchedeffect/demo.webp", "uploadDate": "2026-12-27T09:00:00+05:00", "contentUrl": "https://shabeeb.baydot.net/blog/compose-search-cancellation-launchedeffect/demo.mp4"}}</script>
+<style>*{box-sizing:border-box}body{margin:0;background:#fbfbf7;color:#162138;font:18px/1.75 system-ui,-apple-system,sans-serif;overflow-wrap:anywhere}
+a{color:#175a66;text-underline-offset:.22em;text-decoration-thickness:1px}
+a:hover{color:#944325}
+header,footer,section{width:min(1120px,92%);margin:auto}
+header,footer{display:flex;align-items:center;gap:20px;padding:21px 0;font-size:15px;font-weight:600}
+header a{text-decoration:none}header a:first-child{margin-right:auto;color:#10182a;font-size:18px;letter-spacing:-.5px}
+section{background:#0b1426;color:#fbfbf7;display:grid;grid-template-columns:1.5fr 1fr;align-items:center;gap:4%;padding:clamp(24px,4vw,66px);border-radius:26px}
+small{font:600 13px monospace;letter-spacing:.09em;color:#7dead3}h1,h2{line-height:1.12;letter-spacing:-.04em;text-wrap:balance}
+h1{font-size:clamp(32px,4vw,56px);margin:24px 0}section p{color:#ced9eb;margin:18px 0;line-height:1.55}
+.by,figcaption{font-size:14px}section a{color:inherit}.code{display:inline-block;padding:11px 19px;border-radius:10px;background:#8eeed6;color:#0b1426;text-decoration:none;font-weight:650;font-size:16px}
+figure{margin:0;text-align:center;min-width:0}video{display:block;width:min(230px,95%);margin:auto;border:1px solid #40506a;border-radius:22px;background:#080e1a}
+figcaption{line-height:1.45;color:#c1d0e5;margin:16px auto 0;max-width:330px}
+article{max-width:740px;width:90%;margin:60px auto}article>p:first-child{font-size:1.18em}h2{font-size:1.75em;margin:1.65em 0 .65em}
+pre{overflow:auto;white-space:pre;background:#101b30;color:#d2f6ef;font:15px/1.65 ui-monospace,monospace;border-radius:14px;padding:22px}
+p code,li code{font-size:.9em;background:#e4efed;padding:2px 4px}table{display:block;overflow:auto;border-collapse:collapse;font-size:16px}th,td{text-align:left;border-bottom:1px solid #c1c9ce;padding:10px}
+aside{margin:48px 0 28px;background:#e2f4ee;padding:22px;border-radius:14px}nav{display:grid;gap:16px;border-top:1px solid #cad3d3;padding-top:24px}
+footer{border-top:1px solid #cad3d3;font-size:14px}
+@media(max-width:720px){header{font-size:13px;gap:12px}header a:first-child{font-size:16px}section{grid-template-columns:1fr;gap:28px}body{font-size:17px}article{margin:36px auto}video{width:210px}pre{font-size:13px;padding:16px}h2{font-size:1.55em}}
+</style></head>
+<body><header><a href="/">Shabeeb Hasan</a><a href="/blog/">Blog</a><a href="/contact/">Contact ↗</a></header>
+<main><section><div><small>NATIVE UI FIELDNOTES &nbsp; / &nbsp; 09</small>
+<h1>Stop stale Jetpack Compose search results</h1><p>Use LaunchedEffect with a query key and a deliberately slow fake search to reproduce and prevent stale responses in Compose.</p>
+<p class="by">By <a href="/">Shabeeb Hasan</a> · <time datetime="2026-12-27">2026-12-27</time></p>
+<a class="code" href="https://github.com/shabeebhasan/native-ui-fieldnotes/tree/0d9845577d7c8262761cbf81ba425598641f7ca6">Get the demo code ↗</a></div>
+<figure><video controls playsinline muted preload="none" poster="demo.webp" aria-label="Typing “blue” narrows six albums to Blue hour. This emulator recording is sped up 1.65×." src="demo.mp4"></video>
+<figcaption>Typing “blue” narrows six albums to Blue hour. This emulator recording is sped up 1.65×.<br><a href="demo.webp">Full screenshot</a> · <a href="demo.mp4">Open video</a></figcaption></figure></section>
+<article><p>Type a single letter, then replace it with “blue” a moment later. The earlier query deliberately takes longer to finish. If both requests are allowed to update the screen independently, Blue hour can appear and then disappear under stale matches.</p>
+<p>Study 09 makes the race predictable. A one-letter search waits 2,200 milliseconds. A longer search waits 450. The source is a six-item list, so the test works offline.</p>
+<h2>Make the query the effect key</h2>
+<p>Compose cancels the old effect when the key changes or the effect leaves composition. The delay in this example cooperates with cancellation. Clearing the input bypasses the delay and restores every album.</p>
+<pre><code class="language-kotlin">LaunchedEffect(query) {
+    val key=query.trim()
+    busy=key.isNotEmpty()
+    if(busy) delay(if(key.length==1) 2200 else 450)
+    ensureActive()
+    results=albums.filter { it.contains(key,true) }
+    busy=false
+}
+</code></pre>
+<p><a href="https://github.com/shabeebhasan/native-ui-fieldnotes/blob/0d9845577d7c8262761cbf81ba425598641f7ca6/android/app/src/main/java/dev/fieldnotes/Studies.kt#L183-L190">Open the source</a></p>
+<h2>What cancellation cannot do</h2>
+<p>An HTTP callback registered outside the coroutine may still run after the UI stops waiting. Connect cancellation to the client, or compare a request identifier before committing the result. Checking the text alone can fail when the user searches A, then B, then A again.</p>
+<p>Debouncing solves a separate problem. It reduces the number of requests started during rapid typing. You can still get an out-of-order response after two requests have already left the device.</p>
+<h2>Break the implementation on purpose</h2>
+<p>Start independent jobs from a remembered scope without cancelling the previous job. Search for “a”, immediately type “blue” and wait three seconds. Compare that behavior with the keyed version. Also try clearing the input during loading, searching for a missing album and leaving the screen mid-request.</p>
+<p>For a production feature, keep errors separate from empty results and preserve cancellation when catching exceptions. A cancelled request should never become an error banner.</p>
+<h2>Further reading</h2>
+<p><a href="https://developer.android.com/develop/ui/compose/side-effects">Android · side-effects</a></p>
+<p><a href="https://github.com/shabeebhasan/native-ui-fieldnotes#run-locally">Run study 09</a></p><aside><strong>Working on a mobile app?</strong> <a href="/contact/">Tell me where it gets stuck.</a></aside>
+<nav aria-label="More in this series"><a href="/blog/swiftui-lazyvstack-compose-lazycolumn/">08 &nbsp; Scrolling 1,000 rows in SwiftUI and Compose</a><a href="/blog/compose-shared-element-album-art/">10 &nbsp; Shared element transitions for album art in Compose</a></nav></article></main>
+<footer><a href="/blog/">All articles</a> · <a href="https://github.com/shabeebhasan/native-ui-fieldnotes">Native UI Fieldnotes on GitHub</a></footer></body></html>

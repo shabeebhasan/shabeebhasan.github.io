@@ -1,6 +1,90 @@
 {
  "items": [
   {
+   "title": "Liquid Glass in SwiftUI and a sharp mini player in Compose",
+   "excerpt": "Compare native Liquid Glass on iOS with a translucent Material 3 player on Android. Keep controls sharp and provide a solid fallback.",
+   "image": "/blog/swiftui-liquid-glass-compose-mini-player/demo.webp",
+   "url": "/blog/swiftui-liquid-glass-compose-mini-player/",
+   "category": "mobile"
+  },
+  {
+   "title": "SwiftUI Liquid Glass buttons that merge and separate",
+   "excerpt": "Compare 12 and 50 point gaps in a SwiftUI GlassEffectContainer. Keep button identity stable and respect Reduce Motion on iOS 26.",
+   "image": "/blog/swiftui-liquid-glass-morphing/demo.webp",
+   "url": "/blog/swiftui-liquid-glass-morphing/",
+   "category": "mobile"
+  },
+  {
+   "title": "Jetpack Compose blur without fuzzy text",
+   "excerpt": "Keep text readable over blurred artwork in Jetpack Compose. Compare three modifier placements and a solid fallback before Android 12.",
+   "image": "/blog/compose-blur-background-sharp-text/demo.webp",
+   "url": "/blog/compose-blur-background-sharp-text/",
+   "category": "mobile"
+  },
+  {
+   "title": "Accessible glass controls in SwiftUI and Compose",
+   "excerpt": "Build a player with a solid surface option, a single accessible switch and a play button that announces the next action.",
+   "image": "/blog/accessible-glass-controls-swiftui-compose/demo.webp",
+   "url": "/blog/accessible-glass-controls-swiftui-compose/",
+   "category": "mobile"
+  },
+  {
+   "title": "SceneStorage and rememberSaveable for an album picker",
+   "excerpt": "Separate the selected album from a saved favorite using SwiftUI SceneStorage, AppStorage, Compose rememberSaveable and Android preferences.",
+   "image": "/blog/swiftui-scenestorage-compose-remembersaveable/demo.webp",
+   "url": "/blog/swiftui-scenestorage-compose-remembersaveable/",
+   "category": "mobile"
+  },
+  {
+   "title": "Adaptive navigation in SwiftUI and Jetpack Compose",
+   "excerpt": "Preserve selection when a phone library becomes a tablet layout using NavigationSplitView and Material 3 NavigationSuiteScaffold.",
+   "image": "/blog/swiftui-compose-adaptive-navigation/demo.webp",
+   "url": "/blog/swiftui-compose-adaptive-navigation/",
+   "category": "mobile"
+  },
+  {
+   "title": "Photo picker previews in SwiftUI and Android",
+   "excerpt": "Load album artwork with PhotosPicker and PickVisualMedia. Bound the decoded preview size and handle cancellation and failed reads.",
+   "image": "/blog/swiftui-android-photo-picker-thumbnail/demo.webp",
+   "url": "/blog/swiftui-android-photo-picker-thumbnail/",
+   "category": "mobile"
+  },
+  {
+   "title": "Scrolling 1,000 rows in SwiftUI and Compose",
+   "excerpt": "Compare eager and lazy episode lists using the same generated artwork, stable keys and a reproducible scroll test on iOS and Android.",
+   "image": "/blog/swiftui-lazyvstack-compose-lazycolumn/demo.webp",
+   "url": "/blog/swiftui-lazyvstack-compose-lazycolumn/",
+   "category": "mobile"
+  },
+  {
+   "title": "Stop stale Jetpack Compose search results",
+   "excerpt": "Use LaunchedEffect with a query key and a deliberately slow fake search to reproduce and prevent stale responses in Compose.",
+   "image": "/blog/compose-search-cancellation-launchedeffect/demo.webp",
+   "url": "/blog/compose-search-cancellation-launchedeffect/",
+   "category": "mobile"
+  },
+  {
+   "title": "Shared element transitions for album art in Compose",
+   "excerpt": "Connect a Jetpack Compose album thumbnail to its detail view with SharedTransitionLayout, stable keys and reversible navigation.",
+   "image": "/blog/compose-shared-element-album-art/demo.webp",
+   "url": "/blog/compose-shared-element-album-art/",
+   "category": "mobile"
+  },
+  {
+   "title": "Measure Android startup with a Baseline Profile",
+   "excerpt": "Generate a Baseline Profile for a Compose library and compare cold startup with two Macrobenchmark compilation modes on a physical Android device.",
+   "image": "/blog/android-baseline-profile-startup-macrobenchmark/demo.webp",
+   "url": "/blog/android-baseline-profile-startup-macrobenchmark/",
+   "category": "mobile"
+  },
+  {
+   "title": "Trace SwiftUI view updates with Instruments",
+   "excerpt": "Move a one-second playback clock from a SwiftUI parent into a small observer. Compare update scope in Instruments with the same list and timer.",
+   "image": "/blog/swiftui-instruments-view-updates/demo.webp",
+   "url": "/blog/swiftui-instruments-view-updates/",
+   "category": "mobile"
+  },
+  {
    "title": "Stop Duplicate LoRA Fine-Tuning Runs in a Celery Queue",
    "excerpt": "The idempotency key pattern that stops a Celery-backed LoRA training queue from launching the same fine-tuning run twice, with tested Python.",
    "image": "/assets/imgs/generated/blogs/stop-duplicate-lora-fine-tuning-runs-in-celery.svg",
@@ -23,7 +107,7 @@
   },
   {
    "title": "Why 71% of My Clients Come Back: A Freelance Delivery System",
-   "excerpt": "Across 133 completed Upwork contracts, 71% came from repeat clients \u2014 one hired me 21 times. The delivery habits behind that number, spelled out.",
+   "excerpt": "Across 133 completed Upwork contracts, 71% came from repeat clients — one hired me 21 times. The delivery habits behind that number, spelled out.",
    "image": "/assets/imgs/generated/blogs/why-71-percent-of-my-clients-come-back-freelance-delivery-system.svg",
    "url": "/blog/why-71-percent-of-my-clients-come-back-freelance-delivery-system/",
    "category": "ai"
@@ -477,8 +561,8 @@
    "category": "health"
   },
   {
-   "title": "Women\u2019s Telehealth Communication Safety: Implementation Guide for Healthcare Teams",
-   "excerpt": "Practical healthcare AI blueprint for Women\u2019s Telehealth Communication Safety, focused on safe deployment, triage quality, and measurable clinical operations.",
+   "title": "Women’s Telehealth Communication Safety: Implementation Guide for Healthcare Teams",
+   "excerpt": "Practical healthcare AI blueprint for Women’s Telehealth Communication Safety, focused on safe deployment, triage quality, and measurable clinical operations.",
    "image": "/assets/imgs/generated/medical-blogs/womens-telehealth-communication-safety-implementation-guide-for-healthcare-teams.svg",
    "url": "/blog/womens-telehealth-communication-safety-implementation-guide-for-healthcare-teams/",
    "category": "health"

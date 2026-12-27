@@ -1,0 +1,69 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Photo picker previews in SwiftUI and Android | Shabeeb Hasan</title><meta name="description" content="Load album artwork with PhotosPicker and PickVisualMedia. Bound the decoded preview size and handle cancellation and failed reads.">
+<link rel="canonical" href="https://shabeeb.baydot.net/blog/swiftui-android-photo-picker-thumbnail/"><meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article"><meta property="og:url" content="https://shabeeb.baydot.net/blog/swiftui-android-photo-picker-thumbnail/">
+<meta property="og:title" content="Photo picker previews in SwiftUI and Android"><meta property="og:description" content="Load album artwork with PhotosPicker and PickVisualMedia. Bound the decoded preview size and handle cancellation and failed reads.">
+<meta property="og:image" content="https://shabeeb.baydot.net/blog/swiftui-android-photo-picker-thumbnail/demo.webp"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Photo picker previews in SwiftUI and Android", "description": "Load album artwork with PhotosPicker and PickVisualMedia. Bound the decoded preview size and handle cancellation and failed reads.", "mainEntityOfPage": "https://shabeeb.baydot.net/blog/swiftui-android-photo-picker-thumbnail/", "datePublished": "2026-12-27", "inLanguage": "en", "image": "https://shabeeb.baydot.net/blog/swiftui-android-photo-picker-thumbnail/demo.webp", "author": {"@type": "Person", "name": "Shabeeb Hasan", "url": "https://shabeeb.baydot.net"}, "video": {"@type": "VideoObject", "name": "Photo picker previews in SwiftUI and Android", "description": "The built-in cover switch demonstrates preview sizing without exposing a personal photo library. Use Choose photo to exercise the system picker.", "thumbnailUrl": "https://shabeeb.baydot.net/blog/swiftui-android-photo-picker-thumbnail/demo.webp", "uploadDate": "2026-12-27T09:00:00+05:00", "contentUrl": "https://shabeeb.baydot.net/blog/swiftui-android-photo-picker-thumbnail/demo.mp4"}}</script>
+<style>*{box-sizing:border-box}body{margin:0;background:#fbfbf7;color:#162138;font:18px/1.75 system-ui,-apple-system,sans-serif;overflow-wrap:anywhere}
+a{color:#175a66;text-underline-offset:.22em;text-decoration-thickness:1px}
+a:hover{color:#944325}
+header,footer,section{width:min(1120px,92%);margin:auto}
+header,footer{display:flex;align-items:center;gap:20px;padding:21px 0;font-size:15px;font-weight:600}
+header a{text-decoration:none}header a:first-child{margin-right:auto;color:#10182a;font-size:18px;letter-spacing:-.5px}
+section{background:#0b1426;color:#fbfbf7;display:grid;grid-template-columns:1.5fr 1fr;align-items:center;gap:4%;padding:clamp(24px,4vw,66px);border-radius:26px}
+small{font:600 13px monospace;letter-spacing:.09em;color:#7dead3}h1,h2{line-height:1.12;letter-spacing:-.04em;text-wrap:balance}
+h1{font-size:clamp(32px,4vw,56px);margin:24px 0}section p{color:#ced9eb;margin:18px 0;line-height:1.55}
+.by,figcaption{font-size:14px}section a{color:inherit}.code{display:inline-block;padding:11px 19px;border-radius:10px;background:#8eeed6;color:#0b1426;text-decoration:none;font-weight:650;font-size:16px}
+figure{margin:0;text-align:center;min-width:0}video{display:block;width:min(230px,95%);margin:auto;border:1px solid #40506a;border-radius:22px;background:#080e1a}
+figcaption{line-height:1.45;color:#c1d0e5;margin:16px auto 0;max-width:330px}
+article{max-width:740px;width:90%;margin:60px auto}article>p:first-child{font-size:1.18em}h2{font-size:1.75em;margin:1.65em 0 .65em}
+pre{overflow:auto;white-space:pre;background:#101b30;color:#d2f6ef;font:15px/1.65 ui-monospace,monospace;border-radius:14px;padding:22px}
+p code,li code{font-size:.9em;background:#e4efed;padding:2px 4px}table{display:block;overflow:auto;border-collapse:collapse;font-size:16px}th,td{text-align:left;border-bottom:1px solid #c1c9ce;padding:10px}
+aside{margin:48px 0 28px;background:#e2f4ee;padding:22px;border-radius:14px}nav{display:grid;gap:16px;border-top:1px solid #cad3d3;padding-top:24px}
+footer{border-top:1px solid #cad3d3;font-size:14px}
+@media(max-width:720px){header{font-size:13px;gap:12px}header a:first-child{font-size:16px}section{grid-template-columns:1fr;gap:28px}body{font-size:17px}article{margin:36px auto}video{width:210px}pre{font-size:13px;padding:16px}h2{font-size:1.55em}}
+</style></head>
+<body><header><a href="/">Shabeeb Hasan</a><a href="/blog/">Blog</a><a href="/contact/">Contact ↗</a></header>
+<main><section><div><small>NATIVE UI FIELDNOTES &nbsp; / &nbsp; 07</small>
+<h1>Photo picker previews in SwiftUI and Android</h1><p>Load album artwork with PhotosPicker and PickVisualMedia. Bound the decoded preview size and handle cancellation and failed reads.</p>
+<p class="by">By <a href="/">Shabeeb Hasan</a> · <time datetime="2026-12-27">2026-12-27</time></p>
+<a class="code" href="https://github.com/shabeebhasan/native-ui-fieldnotes/tree/0d9845577d7c8262761cbf81ba425598641f7ca6">Get the demo code ↗</a></div>
+<figure><video controls playsinline muted preload="none" poster="demo.webp" aria-label="The built-in cover switch demonstrates preview sizing without exposing a personal photo library. Use Choose photo to exercise the system picker." src="demo.mp4"></video>
+<figcaption>The built-in cover switch demonstrates preview sizing without exposing a personal photo library. Use Choose photo to exercise the system picker.<br><a href="demo.webp">Full screenshot</a> · <a href="demo.mp4">Open video</a></figcaption></figure></section>
+<article><p>A user wants to change a small album cover. The source could be a phone photo thousands of pixels wide. Decoding that entire file into a bitmap for a small preview wastes memory before a single pixel appears on screen.</p>
+<p>A 4,000 by 3,000 image at four bytes per pixel takes about 46 MiB as an uncompressed buffer. That calculation excludes the compressed file, intermediate copies and framework overhead.</p>
+<h2>SwiftUI and Image I/O</h2>
+<p>The iOS picker returns a selection item. The task loads the selected data and asks Image I/O for a thumbnail whose longest edge is at most 960 pixels. Applying the transform keeps orientation metadata in the decoding path.</p>
+<pre><code class="language-swift">nonisolated static func thumbnail(_ data: Data) async -&gt; CGImage? {
+    guard let src = CGImageSourceCreateWithData(data as CFData, nil) else { return nil }
+    return CGImageSourceCreateThumbnailAtIndex(src,0,[
+        kCGImageSourceCreateThumbnailFromImageAlways:true,
+        kCGImageSourceCreateThumbnailWithTransform:true,
+        kCGImageSourceThumbnailMaxPixelSize:960
+    ] as CFDictionary)
+}
+</code></pre>
+<p><a href="https://github.com/shabeebhasan/native-ui-fieldnotes/blob/0d9845577d7c8262761cbf81ba425598641f7ca6/ios/Fieldnotes/FieldnotesApp.swift#L256-L263">Open the source</a></p>
+<p>This version still holds the encoded data in memory. For very large originals, consider a file-backed transfer. After awaiting the thumbnail, the study checks cancellation before replacing the preview. Otherwise a slow first selection could overwrite a newer choice.</p>
+<h2>Android reads the bounds first</h2>
+<p>The Android picker hands the app a content URI. Reopen its stream after reading the dimensions. The first pass may already have consumed the bytes needed for decoding.</p>
+<pre><code class="language-kotlin">image=withContext(Dispatchers.IO) {
+    val opts=BitmapFactory.Options().apply { inJustDecodeBounds=true }
+    resolver.openInputStream(source)?.use { BitmapFactory.decodeStream(it,null,opts) }
+    opts.inJustDecodeBounds=false
+    while(maxOf(opts.outWidth,opts.outHeight)/opts.inSampleSize&gt;1200) opts.inSampleSize*=2
+    resolver.openInputStream(source)?.use { BitmapFactory.decodeStream(it,null,opts) }?.asImageBitmap()
+}
+</code></pre>
+<p><a href="https://github.com/shabeebhasan/native-ui-fieldnotes/blob/0d9845577d7c8262761cbf81ba425598641f7ca6/android/app/src/main/java/dev/fieldnotes/Studies.kt#L144-L150">Open the source</a></p>
+<p>The power-of-two sample factor trades a precise target size for a simple decode path. This small example does not normalize every EXIF orientation on Android. Include a rotated camera image in your tests before reusing the decoder.</p>
+<h2>Keep the previous cover on cancel</h2>
+<p>Choose an image, open the picker a second time and cancel. The existing cover should remain. Then try a cloud-backed photo with a slow connection and switch to another one. Finally inspect allocations with a large file. The built-in sample button only changes the artwork and never opens the system library.</p>
+<h2>Further reading</h2>
+<p><a href="https://developer.apple.com/documentation/photokit/bringing-photos-picker-to-your-swiftui-app">Apple · bringing-photos-picker-to-your-swiftui-app</a> · <a href="https://developer.android.com/training/data-storage/shared/photopicker">Android · photopicker</a></p>
+<p><a href="https://github.com/shabeebhasan/native-ui-fieldnotes#run-locally">Run study 07</a></p>
+<p><a href="https://github.com/shabeebhasan/native-ui-fieldnotes/tree/main/ios">SwiftUI project</a> · <a href="https://github.com/shabeebhasan/native-ui-fieldnotes/tree/main/android">Android project</a></p><aside><strong>Working on a mobile app?</strong> <a href="/contact/">Tell me where it gets stuck.</a></aside>
+<nav aria-label="More in this series"><a href="/blog/swiftui-compose-adaptive-navigation/">06 &nbsp; Adaptive navigation in SwiftUI and Jetpack Compose</a><a href="/blog/swiftui-lazyvstack-compose-lazycolumn/">08 &nbsp; Scrolling 1,000 rows in SwiftUI and Compose</a></nav></article></main>
+<footer><a href="/blog/">All articles</a> · <a href="https://github.com/shabeebhasan/native-ui-fieldnotes">Native UI Fieldnotes on GitHub</a></footer></body></html>

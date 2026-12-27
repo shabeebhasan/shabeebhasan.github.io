@@ -1,0 +1,65 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SwiftUI Liquid Glass buttons that merge and separate | Shabeeb Hasan</title><meta name="description" content="Compare 12 and 50 point gaps in a SwiftUI GlassEffectContainer. Keep button identity stable and respect Reduce Motion on iOS 26.">
+<link rel="canonical" href="https://shabeeb.baydot.net/blog/swiftui-liquid-glass-morphing/"><meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article"><meta property="og:url" content="https://shabeeb.baydot.net/blog/swiftui-liquid-glass-morphing/">
+<meta property="og:title" content="SwiftUI Liquid Glass buttons that merge and separate"><meta property="og:description" content="Compare 12 and 50 point gaps in a SwiftUI GlassEffectContainer. Keep button identity stable and respect Reduce Motion on iOS 26.">
+<meta property="og:image" content="https://shabeeb.baydot.net/blog/swiftui-liquid-glass-morphing/demo.webp"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "SwiftUI Liquid Glass buttons that merge and separate", "description": "Compare 12 and 50 point gaps in a SwiftUI GlassEffectContainer. Keep button identity stable and respect Reduce Motion on iOS 26.", "mainEntityOfPage": "https://shabeeb.baydot.net/blog/swiftui-liquid-glass-morphing/", "datePublished": "2026-12-27", "inLanguage": "en", "image": "https://shabeeb.baydot.net/blog/swiftui-liquid-glass-morphing/demo.webp", "author": {"@type": "Person", "name": "Shabeeb Hasan", "url": "https://shabeeb.baydot.net"}, "video": {"@type": "VideoObject", "name": "SwiftUI Liquid Glass buttons that merge and separate", "description": "The bookmark appears beside the menu on iOS 26.5. The yellow disc makes the boundary between surfaces visible.", "thumbnailUrl": "https://shabeeb.baydot.net/blog/swiftui-liquid-glass-morphing/demo.webp", "uploadDate": "2026-12-27T09:00:00+05:00", "contentUrl": "https://shabeeb.baydot.net/blog/swiftui-liquid-glass-morphing/demo.mp4"}}</script>
+<style>*{box-sizing:border-box}body{margin:0;background:#fbfbf7;color:#162138;font:18px/1.75 system-ui,-apple-system,sans-serif;overflow-wrap:anywhere}
+a{color:#175a66;text-underline-offset:.22em;text-decoration-thickness:1px}
+a:hover{color:#944325}
+header,footer,section{width:min(1120px,92%);margin:auto}
+header,footer{display:flex;align-items:center;gap:20px;padding:21px 0;font-size:15px;font-weight:600}
+header a{text-decoration:none}header a:first-child{margin-right:auto;color:#10182a;font-size:18px;letter-spacing:-.5px}
+section{background:#0b1426;color:#fbfbf7;display:grid;grid-template-columns:1.5fr 1fr;align-items:center;gap:4%;padding:clamp(24px,4vw,66px);border-radius:26px}
+small{font:600 13px monospace;letter-spacing:.09em;color:#7dead3}h1,h2{line-height:1.12;letter-spacing:-.04em;text-wrap:balance}
+h1{font-size:clamp(32px,4vw,56px);margin:24px 0}section p{color:#ced9eb;margin:18px 0;line-height:1.55}
+.by,figcaption{font-size:14px}section a{color:inherit}.code{display:inline-block;padding:11px 19px;border-radius:10px;background:#8eeed6;color:#0b1426;text-decoration:none;font-weight:650;font-size:16px}
+figure{margin:0;text-align:center;min-width:0}video{display:block;width:min(230px,95%);margin:auto;border:1px solid #40506a;border-radius:22px;background:#080e1a}
+figcaption{line-height:1.45;color:#c1d0e5;margin:16px auto 0;max-width:330px}
+article{max-width:740px;width:90%;margin:60px auto}article>p:first-child{font-size:1.18em}h2{font-size:1.75em;margin:1.65em 0 .65em}
+pre{overflow:auto;white-space:pre;background:#101b30;color:#d2f6ef;font:15px/1.65 ui-monospace,monospace;border-radius:14px;padding:22px}
+p code,li code{font-size:.9em;background:#e4efed;padding:2px 4px}table{display:block;overflow:auto;border-collapse:collapse;font-size:16px}th,td{text-align:left;border-bottom:1px solid #c1c9ce;padding:10px}
+aside{margin:48px 0 28px;background:#e2f4ee;padding:22px;border-radius:14px}nav{display:grid;gap:16px;border-top:1px solid #cad3d3;padding-top:24px}
+footer{border-top:1px solid #cad3d3;font-size:14px}
+@media(max-width:720px){header{font-size:13px;gap:12px}header a:first-child{font-size:16px}section{grid-template-columns:1fr;gap:28px}body{font-size:17px}article{margin:36px auto}video{width:210px}pre{font-size:13px;padding:16px}h2{font-size:1.55em}}
+</style></head>
+<body><header><a href="/">Shabeeb Hasan</a><a href="/blog/">Blog</a><a href="/contact/">Contact ↗</a></header>
+<main><section><div><small>NATIVE UI FIELDNOTES &nbsp; / &nbsp; 02</small>
+<h1>SwiftUI Liquid Glass buttons that merge and separate</h1><p>Compare 12 and 50 point gaps in a SwiftUI GlassEffectContainer. Keep button identity stable and respect Reduce Motion on iOS 26.</p>
+<p class="by">By <a href="/">Shabeeb Hasan</a> · <time datetime="2026-12-27">2026-12-27</time></p>
+<a class="code" href="https://github.com/shabeebhasan/native-ui-fieldnotes/tree/0d9845577d7c8262761cbf81ba425598641f7ca6">Get the demo code ↗</a></div>
+<figure><video controls playsinline muted preload="none" poster="demo.webp" aria-label="The bookmark appears beside the menu on iOS 26.5. The yellow disc makes the boundary between surfaces visible." src="demo.mp4"></video>
+<figcaption>The bookmark appears beside the menu on iOS 26.5. The yellow disc makes the boundary between surfaces visible.<br><a href="demo.webp">Full screenshot</a> · <a href="demo.mp4">Open video</a></figcaption></figure></section>
+<article><p>The plus button has one job. Tap it and a bookmark appears beside it. Now try the same action with <strong>Wide spacing</strong> turned on. The symbols have the same size in both runs. Watch the strip of background between them.</p>
+<p>That strip is why the example uses two different spacing values. A stack decides where to put the buttons. A glass container decides when nearby effects can blend. Changing both values at once makes it hard to see which one changed the result.</p>
+<h2>Hold the container constant</h2>
+<p>Open study 02. Leave the container at 34 points. The narrow stack uses a 12-point gap. The wide version uses 50. These are deliberately far apart so that you can see the difference without measuring a screenshot. The visible glass boundary also depends on the control style.</p>
+<pre><code class="language-swift">GlassEffectContainer(spacing: 34) {
+    HStack(spacing: markedSpacing ? 50 : 12) {
+        if open {
+            Button { marked.toggle() } label: {
+                Image(systemName: marked ? &quot;bookmark.fill&quot; : &quot;bookmark&quot;).frame(width:44,height:44)
+            }.accessibilityLabel(marked ? &quot;Remove bookmark&quot; : &quot;Bookmark&quot;)
+                .glassEffectID(&quot;save&quot;, in: namespace)
+        }
+        Button { expand() } label: {
+            Image(systemName: open ? &quot;xmark&quot; : &quot;plus&quot;).frame(width:44,height:44)
+        }.accessibilityLabel(open ? &quot;Close&quot; : &quot;Expand&quot;)
+            .glassEffectID(&quot;menu&quot;, in: namespace)
+    }.buttonStyle(.glass).tint(.black)
+}
+</code></pre>
+<p><a href="https://github.com/shabeebhasan/native-ui-fieldnotes/blob/0d9845577d7c8262761cbf81ba425598641f7ca6/ios/Fieldnotes/FieldnotesApp.swift#L238-L251">Open the source</a></p>
+<h2>Keep the menu alive</h2>
+<p>The menu stays in the hierarchy. Only the bookmark enters and leaves. Each control has a different effect ID inside one namespace. Giving both buttons the same ID would make their visual identities ambiguous during insertion.</p>
+<p>A useful debugging step is to remove the spring for one run. If the final positions are wrong, fix layout first. If the final positions are right but the transition looks odd, inspect identity and the animation transaction.</p>
+<h2>Try it with motion reduced</h2>
+<p>The expand function reads the system preference and passes a nil animation when Reduce Motion is enabled. Both actions still work. On older iOS versions the example offers a conventional Save button. The bookmark here is a local demonstration flag and resets when you leave the study.</p>
+<p>For a real toolbar I would also test the narrowest supported width and switch VoiceOver on. An attractive merge can still be confusing if focus lands on a control that just disappeared.</p>
+<h2>Further reading</h2>
+<p><a href="https://developer.apple.com/documentation/swiftui/glasseffectcontainer">Apple · glasseffectcontainer</a> · <a href="https://developer.apple.com/documentation/swiftui/environmentvalues/accessibilityreducemotion">Apple · accessibilityreducemotion</a></p>
+<p><a href="https://github.com/shabeebhasan/native-ui-fieldnotes#run-locally">Run study 02</a></p><aside><strong>Working on a mobile app?</strong> <a href="/contact/">Tell me where it gets stuck.</a></aside>
+<nav aria-label="More in this series"><a href="/blog/swiftui-liquid-glass-compose-mini-player/">01 &nbsp; Liquid Glass in SwiftUI and a sharp mini player in Compose</a><a href="/blog/compose-blur-background-sharp-text/">03 &nbsp; Jetpack Compose blur without fuzzy text</a></nav></article></main>
+<footer><a href="/blog/">All articles</a> · <a href="https://github.com/shabeebhasan/native-ui-fieldnotes">Native UI Fieldnotes on GitHub</a></footer></body></html>

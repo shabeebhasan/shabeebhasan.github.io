@@ -1,0 +1,83 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Liquid Glass in SwiftUI and a sharp mini player in Compose | Shabeeb Hasan</title><meta name="description" content="Compare native Liquid Glass on iOS with a translucent Material 3 player on Android. Keep controls sharp and provide a solid fallback.">
+<link rel="canonical" href="https://shabeeb.baydot.net/blog/swiftui-liquid-glass-compose-mini-player/"><meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article"><meta property="og:url" content="https://shabeeb.baydot.net/blog/swiftui-liquid-glass-compose-mini-player/">
+<meta property="og:title" content="Liquid Glass in SwiftUI and a sharp mini player in Compose"><meta property="og:description" content="Compare native Liquid Glass on iOS with a translucent Material 3 player on Android. Keep controls sharp and provide a solid fallback.">
+<meta property="og:image" content="https://shabeeb.baydot.net/blog/swiftui-liquid-glass-compose-mini-player/demo.webp"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Liquid Glass in SwiftUI and a sharp mini player in Compose", "description": "Compare native Liquid Glass on iOS with a translucent Material 3 player on Android. Keep controls sharp and provide a solid fallback.", "mainEntityOfPage": "https://shabeeb.baydot.net/blog/swiftui-liquid-glass-compose-mini-player/", "datePublished": "2026-12-27", "inLanguage": "en", "image": "https://shabeeb.baydot.net/blog/swiftui-liquid-glass-compose-mini-player/demo.webp", "author": {"@type": "Person", "name": "Shabeeb Hasan", "url": "https://shabeeb.baydot.net"}, "video": {"@type": "VideoObject", "name": "Liquid Glass in SwiftUI and a sharp mini player in Compose", "description": "Night radio on Android. The player simulates playback and provides a solid alternative to the translucent surface.", "thumbnailUrl": "https://shabeeb.baydot.net/blog/swiftui-liquid-glass-compose-mini-player/demo.webp", "uploadDate": "2026-12-27T09:00:00+05:00", "contentUrl": "https://shabeeb.baydot.net/blog/swiftui-liquid-glass-compose-mini-player/demo.mp4"}}</script>
+<style>*{box-sizing:border-box}body{margin:0;background:#fbfbf7;color:#162138;font:18px/1.75 system-ui,-apple-system,sans-serif;overflow-wrap:anywhere}
+a{color:#175a66;text-underline-offset:.22em;text-decoration-thickness:1px}
+a:hover{color:#944325}
+header,footer,section{width:min(1120px,92%);margin:auto}
+header,footer{display:flex;align-items:center;gap:20px;padding:21px 0;font-size:15px;font-weight:600}
+header a{text-decoration:none}header a:first-child{margin-right:auto;color:#10182a;font-size:18px;letter-spacing:-.5px}
+section{background:#0b1426;color:#fbfbf7;display:grid;grid-template-columns:1.5fr 1fr;align-items:center;gap:4%;padding:clamp(24px,4vw,66px);border-radius:26px}
+small{font:600 13px monospace;letter-spacing:.09em;color:#7dead3}h1,h2{line-height:1.12;letter-spacing:-.04em;text-wrap:balance}
+h1{font-size:clamp(32px,4vw,56px);margin:24px 0}section p{color:#ced9eb;margin:18px 0;line-height:1.55}
+.by,figcaption{font-size:14px}section a{color:inherit}.code{display:inline-block;padding:11px 19px;border-radius:10px;background:#8eeed6;color:#0b1426;text-decoration:none;font-weight:650;font-size:16px}
+figure{margin:0;text-align:center;min-width:0}video{display:block;width:min(230px,95%);margin:auto;border:1px solid #40506a;border-radius:22px;background:#080e1a}
+figcaption{line-height:1.45;color:#c1d0e5;margin:16px auto 0;max-width:330px}
+article{max-width:740px;width:90%;margin:60px auto}article>p:first-child{font-size:1.18em}h2{font-size:1.75em;margin:1.65em 0 .65em}
+pre{overflow:auto;white-space:pre;background:#101b30;color:#d2f6ef;font:15px/1.65 ui-monospace,monospace;border-radius:14px;padding:22px}
+p code,li code{font-size:.9em;background:#e4efed;padding:2px 4px}table{display:block;overflow:auto;border-collapse:collapse;font-size:16px}th,td{text-align:left;border-bottom:1px solid #c1c9ce;padding:10px}
+aside{margin:48px 0 28px;background:#e2f4ee;padding:22px;border-radius:14px}nav{display:grid;gap:16px;border-top:1px solid #cad3d3;padding-top:24px}
+footer{border-top:1px solid #cad3d3;font-size:14px}
+@media(max-width:720px){header{font-size:13px;gap:12px}header a:first-child{font-size:16px}section{grid-template-columns:1fr;gap:28px}body{font-size:17px}article{margin:36px auto}video{width:210px}pre{font-size:13px;padding:16px}h2{font-size:1.55em}}
+</style></head>
+<body><header><a href="/">Shabeeb Hasan</a><a href="/blog/">Blog</a><a href="/contact/">Contact ↗</a></header>
+<main><section><div><small>NATIVE UI FIELDNOTES &nbsp; / &nbsp; 01</small>
+<h1>Liquid Glass in SwiftUI and a sharp mini player in Compose</h1><p>Compare native Liquid Glass on iOS with a translucent Material 3 player on Android. Keep controls sharp and provide a solid fallback.</p>
+<p class="by">By <a href="/">Shabeeb Hasan</a> · <time datetime="2026-12-27">2026-12-27</time></p>
+<a class="code" href="https://github.com/shabeebhasan/native-ui-fieldnotes/tree/0d9845577d7c8262761cbf81ba425598641f7ca6">Get the demo code ↗</a></div>
+<figure><video controls playsinline muted preload="none" poster="demo.webp" aria-label="Night radio on Android. The player simulates playback and provides a solid alternative to the translucent surface." src="demo.mp4"></video>
+<figcaption>Night radio on Android. The player simulates playback and provides a solid alternative to the translucent surface.<br><a href="demo.webp">Full screenshot</a> · <a href="demo.mp4">Open video</a></figcaption></figure></section>
+<article><p>Try this experiment. Draw a bright yellow disc over a pink gradient, then put a small playback panel across the bottom. Tap Play. The icon changes to Pause, the artwork stays still, and you can see exactly where the disc meets the panel.</p>
+<p>That edge is a useful diagnostic. If the edge softens and the letters stay sharp, you have separated artwork from controls. If the letters soften too, check which layer you are filtering.</p>
+<p><a href="https://github.com/shabeebhasan/native-ui-fieldnotes/blob/0d9845577d7c8262761cbf81ba425598641f7ca6/ios/Fieldnotes/FieldnotesApp.swift">Open the SwiftUI source</a> · <a href="https://github.com/shabeebhasan/native-ui-fieldnotes/blob/0d9845577d7c8262761cbf81ba425598641f7ca6/android/app/src/main/java/dev/fieldnotes/MainActivity.kt">Open the Compose source</a> · <a href="https://github.com/shabeebhasan/native-ui-fieldnotes/blob/0d9845577d7c8262761cbf81ba425598641f7ca6/README.md">Run both apps</a></p>
+<h2>Start with the control boundary</h2>
+<p>There are three layers in this screen. The gradient and disc belong to the artwork. A rounded panel sits above them. The title, status and play button live inside that panel. Keep the same structure while testing different materials. Otherwise a change in padding can look like an improvement in contrast.</p>
+<p>The sample simulates playback. There is no audio engine, network request or music file to set up.</p>
+<h2>SwiftUI — apply the effect after padding</h2>
+<p>In the iOS project, the row ends with these two modifiers.</p>
+<pre><code class="language-swift">.padding(16)
+.playerSurface(solid: solid || reduceTransparency)
+</code></pre>
+<p>Reverse them once and compare the two versions. With padding on the outside, the glass hugs the controls and the extra space sits beyond the panel. The original order gives the title and button breathing room inside the surface.</p>
+<p>Here is the entire material decision.</p>
+<pre><code class="language-swift">@ViewBuilder
+func playerSurface(solid: Bool) -&gt; some View {
+    let shape = RoundedRectangle(cornerRadius: 24)
+    if solid {
+        background(Color(white: 0.10), in: shape)
+    } else if #available(iOS 26.0, *) {
+        glassEffect(.regular.tint(.black.opacity(0.55)), in: shape)
+    } else {
+        background(.thickMaterial, in: shape)
+    }
+}
+</code></pre>
+<p>The order matters here too. When someone enables <a href="https://developer.apple.com/documentation/swiftui/environmentvalues/accessibilityreducetransparency">Reduce Transparency</a>, the solid branch wins even on a phone with Liquid Glass support. An older deployment target still needs an SDK that knows the glass API at compile time.</p>
+<p>I used one <a href="https://developer.apple.com/documentation/swiftui/applying-liquid-glass-to-custom-views">glass surface</a> for the row. The button changes the playback state. The rest of the panel has no tap action, so adding interactive glass to the whole row would suggest a larger hit area than the app provides.</p>
+<h2>Compose — keep the foreground sharp</h2>
+<p>A tempting experiment is to add <code>Modifier.blur(16.dp)</code> to the row. On Android 12 and later the <a href="https://developer.android.com/reference/kotlin/androidx/compose/ui/draw/blur.modifier">blur modifier</a> renders the composable into a separate layer and blurs that layer. Your text and button belong to it. On earlier versions the modifier is ignored, so this mistake can disappear on an older test phone.</p>
+<p>For this study I chose a translucent Material 3 surface. Only the background color changes opacity.</p>
+<pre><code class="language-kotlin">Surface(
+    modifier = Modifier.align(Alignment.BottomCenter),
+    color = ink.copy(alpha = if (solid) 1f else 0.80f),
+    contentColor = Color.White,
+    shape = RoundedCornerShape(24.dp)
+) {
+    // The title, status and button stay fully opaque.
+}
+</code></pre>
+<p>The disc edge should still be visible beneath the tint. That is a limitation of alpha blending. There is no backdrop sampling, optical distortion or live refraction here. If your design needs a frosted image, try blurring a separate copy of the artwork underneath the controls and align its crop with the original. Budget for another layer and test the corners as well as the center.</p>
+<h2>Three checks before you ship</h2>
+<ol>
+<li><strong>Switch to solid while playing.</strong> The title and controls should stay in place and playback state should survive. The material switch owns no playback state.</li>
+<li><strong>Turn on Reduce Transparency on iOS.</strong> Return to the app and disable the in-app switch. The panel should stay solid. On Android the demo offers an explicit switch.</li>
+<li><strong>Increase text size and use a screen reader.</strong> Verify the button announces the action available next. Look for clipped text on narrow screens and measure contrast over the brightest area of your own artwork.</li>
+</ol>
+<p>These are manual checks to run on your target devices. A successful build cannot establish readability. The <a href="https://github.com/shabeebhasan/native-ui-fieldnotes/issues/2">next experiment</a> splits the panel into adjacent glass controls and tests when they merge.</p><aside><strong>Working on a mobile app?</strong> <a href="/contact/">Tell me where it gets stuck.</a></aside>
+<nav aria-label="More in this series"><a href="/blog/swiftui-instruments-view-updates/">12 &nbsp; Trace SwiftUI view updates with Instruments</a><a href="/blog/swiftui-liquid-glass-morphing/">02 &nbsp; SwiftUI Liquid Glass buttons that merge and separate</a></nav></article></main>
+<footer><a href="/blog/">All articles</a> · <a href="https://github.com/shabeebhasan/native-ui-fieldnotes">Native UI Fieldnotes on GitHub</a></footer></body></html>
