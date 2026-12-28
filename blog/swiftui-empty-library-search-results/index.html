@@ -1,0 +1,70 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Empty library or no matches in SwiftUI? | Shabeeb Hasan</title><meta name="description" content="Choose the right SwiftUI empty state for a missing collection or a failed search. Test both recovery actions with a small album library and ContentUnavailableView.">
+<link rel="canonical" href="https://shabeeb.baydot.net/blog/swiftui-empty-library-search-results/"><meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article"><meta property="og:url" content="https://shabeeb.baydot.net/blog/swiftui-empty-library-search-results/">
+<meta property="og:title" content="Empty library or no matches in SwiftUI?"><meta property="og:description" content="Choose the right SwiftUI empty state for a missing collection or a failed search. Test both recovery actions with a small album library and ContentUnavailableView.">
+<meta property="og:image" content="https://shabeeb.baydot.net/blog/swiftui-empty-library-search-results/demo.webp"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Empty library or no matches in SwiftUI?", "description": "Choose the right SwiftUI empty state for a missing collection or a failed search. Test both recovery actions with a small album library and ContentUnavailableView.", "mainEntityOfPage": "https://shabeeb.baydot.net/blog/swiftui-empty-library-search-results/", "datePublished": "2026-12-28", "inLanguage": "en", "image": "https://shabeeb.baydot.net/blog/swiftui-empty-library-search-results/demo.webp", "author": {"@type": "Person", "name": "Shabeeb Hasan", "url": "https://shabeeb.baydot.net"}, "video": {"@type": "VideoObject", "name": "Empty library or no matches in SwiftUI?", "description": "The same search for cobalt offers Clear search on a populated shelf and Add sample albums on an empty one.", "thumbnailUrl": "https://shabeeb.baydot.net/blog/swiftui-empty-library-search-results/demo.webp", "uploadDate": "2026-12-28T09:00:00+05:00", "contentUrl": "https://shabeeb.baydot.net/blog/swiftui-empty-library-search-results/demo.mp4"}}</script>
+<style>*{box-sizing:border-box}body{margin:0;background:#fbfbf7;color:#162138;font:18px/1.75 system-ui,-apple-system,sans-serif;overflow-wrap:anywhere}
+a{color:#175a66;text-underline-offset:.22em;text-decoration-thickness:1px}
+a:hover{color:#944325}
+header,footer,section{width:min(1120px,92%);margin:auto}
+header,footer{display:flex;align-items:center;gap:20px;padding:21px 0;font-size:15px;font-weight:600}
+header a{text-decoration:none}header a:first-child{margin-right:auto;color:#10182a;font-size:18px;letter-spacing:-.5px}
+section{background:#0b1426;color:#fbfbf7;display:grid;grid-template-columns:1.5fr 1fr;align-items:center;gap:4%;padding:clamp(24px,4vw,66px);border-radius:26px}
+small{font:600 13px monospace;letter-spacing:.09em;color:#7dead3}h1,h2{line-height:1.12;letter-spacing:-.04em;text-wrap:balance}
+h1{font-size:clamp(32px,4vw,56px);margin:24px 0}section p{color:#ced9eb;margin:18px 0;line-height:1.55}
+.by,figcaption{font-size:14px}section a{color:inherit}.code{display:inline-block;padding:11px 19px;border-radius:10px;background:#8eeed6;color:#0b1426;text-decoration:none;font-weight:650;font-size:16px}
+figure{margin:0;text-align:center;min-width:0}video{display:block;width:min(230px,95%);margin:auto;border:1px solid #40506a;border-radius:22px;background:#080e1a}
+figcaption{line-height:1.45;color:#c1d0e5;margin:16px auto 0;max-width:330px}
+article{max-width:740px;width:90%;margin:60px auto}article>p:first-child{font-size:1.18em}h2{font-size:1.75em;margin:1.65em 0 .65em}
+pre{overflow:auto;white-space:pre;background:#101b30;color:#d2f6ef;font:15px/1.65 ui-monospace,monospace;border-radius:14px;padding:22px}
+p code,li code{font-size:.9em;background:#e4efed;padding:2px 4px}table{display:block;overflow:auto;border-collapse:collapse;font-size:16px}th,td{text-align:left;border-bottom:1px solid #c1c9ce;padding:10px}
+aside{margin:48px 0 28px;background:#e2f4ee;padding:22px;border-radius:14px}nav{display:grid;gap:16px;border-top:1px solid #cad3d3;padding-top:24px}
+footer{border-top:1px solid #cad3d3;font-size:14px}
+@media(max-width:720px){header{font-size:13px;gap:12px}header a:first-child{font-size:16px}section{grid-template-columns:1fr;gap:28px}body{font-size:17px}article{margin:36px auto}video{width:210px}pre{font-size:13px;padding:16px}h2{font-size:1.55em}}
+</style></head>
+<body><header><a href="/">Shabeeb Hasan</a><a href="/blog/">Blog</a><a href="/contact/">Contact ↗</a></header>
+<main><section><div><small>NATIVE UI FIELDNOTES &nbsp; / &nbsp; 15</small>
+<h1>Empty library or no matches in SwiftUI?</h1><p>Choose the right SwiftUI empty state for a missing collection or a failed search. Test both recovery actions with a small album library and ContentUnavailableView.</p>
+<p class="by">By <a href="/">Shabeeb Hasan</a> · <time datetime="2026-12-28">2026-12-28</time></p>
+<a class="code" href="https://github.com/shabeebhasan/native-ui-fieldnotes/tree/5e529d68af7da5e27bd78c3a11286e11e924ecc4">Get the demo code ↗</a></div>
+<figure><video controls playsinline muted preload="none" poster="demo.webp" aria-label="The same search for cobalt offers Clear search on a populated shelf and Add sample albums on an empty one." src="demo.mp4"></video>
+<figcaption>The same search for cobalt offers Clear search on a populated shelf and Add sample albums on an empty one.<br><a href="demo.webp">Full screenshot</a> · <a href="demo.mp4">Open video</a></figcaption></figure></section>
+<article><p>Search a shelf of six albums for “cobalt” and you get zero rows. Remove all six albums while leaving “cobalt” in the field. The row count stays at zero, but now a Clear search button would lead straight to another empty screen.</p>
+<p>In the simulator recording, watch the switch beside Include sample albums. When it turns off, the query stays visible and the button changes to Add sample albums. That transition is the quickest way to catch a bug in a view that only checks whether its filtered array is empty.</p>
+<h2>Make the decision before rendering rows</h2>
+<p>Keep the original collection available until you’ve decided what the user can do next. Here’s the entire decision from <a href="https://github.com/shabeebhasan/native-ui-fieldnotes/blob/5e529d68af7da5e27bd78c3a11286e11e924ecc4/ios/Fieldnotes/FieldnotesApp.swift#L399-L412">the SwiftUI study</a>. You can run it in a playground with Foundation.</p>
+<pre><code class="language-swift">import Foundation
+
+enum LibraryResult: Equatable {
+    case emptyLibrary
+    case noMatches(String)
+    case matches([Int])
+
+    static func resolve(_ titles: [String], query: String) -&gt; LibraryResult {
+        guard !titles.isEmpty else { return .emptyLibrary }
+        let term = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        let ids = titles.indices.filter {
+            term.isEmpty || titles[$0].localizedCaseInsensitiveContains(term)
+        }
+        return ids.isEmpty ? .noMatches(term) : .matches(ids)
+    }
+}
+
+let shelf = [&quot;Afterglow&quot;, &quot;Blue hour&quot;]
+assert(LibraryResult.resolve(shelf, query: &quot; BLUE &quot;) == .matches([1]))
+assert(LibraryResult.resolve(shelf, query: &quot;cobalt&quot;) == .noMatches(&quot;cobalt&quot;))
+assert(LibraryResult.resolve([], query: &quot;cobalt&quot;) == .emptyLibrary)
+</code></pre>
+<p>The guard gives an empty collection priority even when someone has already typed a query. Trimming the input lets a few accidental spaces show every album. The field keeps the original text, so typing a space between two words won’t move the cursor.</p>
+<p>The indices refer to the original shelf. That keeps the right cover beside Blue hour when it becomes the first visible result. Two albums with identical names also get distinct rows. This works for a fixed sample array. For a collection that people can reorder or edit, give each album a persistent ID and filter the models directly.</p>
+<h2>Give each empty state one way out</h2>
+<p>On iOS 17 and later, <a href="https://developer.apple.com/documentation/swiftui/contentunavailableview/search%28text%3A%29">ContentUnavailableView.search(text:)</a> can show the term that produced no matches. Passing it explicitly works with the plain TextField in this demo. The iOS 16 branch uses a text label. Both branches share a button that clears the query.</p>
+<p>Adding sample albums restores the collection and clears the query in the same action. Skip that second assignment and the newly added albums would immediately disappear behind the old filter.</p>
+<h2>Test the transition in both directions</h2>
+<p>Open study 15, enter “blue” and check that Blue hour keeps its yellow cover. Change the term to “cobalt” and tap Clear search. All six records should return. Enter “cobalt” again, switch off the sample albums and tap Add sample albums. Check both the restored rows and the blank field.</p>
+<p>For a remote library, wait until the initial request succeeds before running this decision. A timeout needs a retry action. Offering to create records while the existing collection is still loading can leave someone wondering where their music went.</p><aside><strong>Working on a mobile app?</strong> <a href="/contact/">Tell me where it gets stuck.</a></aside>
+<nav aria-label="More in this series"><a href="/blog/jetpack-compose-flowrow-filter-chips/">14 &nbsp; Wrap filter chips in Jetpack Compose with FlowRow</a><a href="/blog/swiftui-liquid-glass-compose-mini-player/">01 &nbsp; Liquid Glass in SwiftUI and a sharp mini player in Compose</a></nav></article></main>
+<footer><a href="/blog/">All articles</a> · <a href="https://github.com/shabeebhasan/native-ui-fieldnotes">Native UI Fieldnotes on GitHub</a></footer></body></html>

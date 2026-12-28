@@ -1,6 +1,13 @@
 {
  "items": [
   {
+   "title": "Empty library or no matches in SwiftUI?",
+   "excerpt": "Choose the right SwiftUI empty state for a missing collection or a failed search. Test both recovery actions with a small album library and ContentUnavailableView.",
+   "image": "/blog/swiftui-empty-library-search-results/demo.webp",
+   "url": "/blog/swiftui-empty-library-search-results/",
+   "category": "mobile"
+  },
+  {
    "title": "Keep SwiftUI buttons visible when a title gets longer",
    "excerpt": "Use SwiftUI ViewThatFits to move a Save button below a long title. Try two layouts, a width slider and a saved state that survives each change.",
    "image": "/blog/swiftui-viewthatfits-adaptive-buttons/demo.webp",
