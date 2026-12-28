@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Keep expanded rows with their albums in a Compose LazyColumn | Shabeeb Hasan</title><meta name="description" content="Fix misplaced row state after reordering a Jetpack Compose LazyColumn. Use stable item keys, rememberSaveable and a three-tap test with an album queue.">
+<link rel="canonical" href="https://shabeeb.baydot.net/blog/compose-lazycolumn-stable-keys/"><meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article"><meta property="og:url" content="https://shabeeb.baydot.net/blog/compose-lazycolumn-stable-keys/">
+<meta property="og:title" content="Keep expanded rows with their albums in a Compose LazyColumn"><meta property="og:description" content="Fix misplaced row state after reordering a Jetpack Compose LazyColumn. Use stable item keys, rememberSaveable and a three-tap test with an album queue.">
+<meta property="og:image" content="https://shabeeb.baydot.net/blog/compose-lazycolumn-stable-keys/demo.webp"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Keep expanded rows with their albums in a Compose LazyColumn", "description": "Fix misplaced row state after reordering a Jetpack Compose LazyColumn. Use stable item keys, rememberSaveable and a three-tap test with an album queue.", "mainEntityOfPage": "https://shabeeb.baydot.net/blog/compose-lazycolumn-stable-keys/", "datePublished": "2026-12-29", "inLanguage": "en", "image": "https://shabeeb.baydot.net/blog/compose-lazycolumn-stable-keys/demo.webp", "author": {"@type": "Person", "name": "Shabeeb Hasan", "url": "https://shabeeb.baydot.net"}, "video": {"@type": "VideoObject", "name": "Keep expanded rows with their albums in a Compose LazyColumn", "description": "Blue hour keeps its twelve tracks visible as the queue rotates on the Android emulator.", "thumbnailUrl": "https://shabeeb.baydot.net/blog/compose-lazycolumn-stable-keys/demo.webp", "uploadDate": "2026-12-29T09:00:00+05:00", "contentUrl": "https://shabeeb.baydot.net/blog/compose-lazycolumn-stable-keys/demo.mp4"}}</script>
+<style>*{box-sizing:border-box}body{margin:0;background:#fbfbf7;color:#162138;font:18px/1.75 system-ui,-apple-system,sans-serif;overflow-wrap:anywhere}
+a{color:#175a66;text-underline-offset:.22em;text-decoration-thickness:1px}
+a:hover{color:#944325}
+header,footer,section{width:min(1120px,92%);margin:auto}
+header,footer{display:flex;align-items:center;gap:20px;padding:21px 0;font-size:15px;font-weight:600}
+header a{text-decoration:none}header a:first-child{margin-right:auto;color:#10182a;font-size:18px;letter-spacing:-.5px}
+section{background:#0b1426;color:#fbfbf7;display:grid;grid-template-columns:1.5fr 1fr;align-items:center;gap:4%;padding:clamp(24px,4vw,66px);border-radius:26px}
+small{font:600 13px monospace;letter-spacing:.09em;color:#7dead3}h1,h2{line-height:1.12;letter-spacing:-.04em;text-wrap:balance}
+h1{font-size:clamp(32px,4vw,56px);margin:24px 0}section p{color:#ced9eb;margin:18px 0;line-height:1.55}
+.by,figcaption{font-size:14px}section a{color:inherit}.code{display:inline-block;padding:11px 19px;border-radius:10px;background:#8eeed6;color:#0b1426;text-decoration:none;font-weight:650;font-size:16px}
+figure{margin:0;text-align:center;min-width:0}video{display:block;width:min(230px,95%);margin:auto;border:1px solid #40506a;border-radius:22px;background:#080e1a}
+figcaption{line-height:1.45;color:#c1d0e5;margin:16px auto 0;max-width:330px}
+article{max-width:740px;width:90%;margin:60px auto}article>p:first-child{font-size:1.18em}h2{font-size:1.75em;margin:1.65em 0 .65em}
+pre{overflow:auto;white-space:pre;background:#101b30;color:#d2f6ef;font:15px/1.65 ui-monospace,monospace;border-radius:14px;padding:22px}
+p code,li code{font-size:.9em;background:#e4efed;padding:2px 4px}table{display:block;overflow:auto;border-collapse:collapse;font-size:16px}th,td{text-align:left;border-bottom:1px solid #c1c9ce;padding:10px}
+aside{margin:48px 0 28px;background:#e2f4ee;padding:22px;border-radius:14px}nav{display:grid;gap:16px;border-top:1px solid #cad3d3;padding-top:24px}
+footer{border-top:1px solid #cad3d3;font-size:14px}
+@media(max-width:720px){header{font-size:13px;gap:12px}header a:first-child{font-size:16px}section{grid-template-columns:1fr;gap:28px}body{font-size:17px}article{margin:36px auto}video{width:210px}pre{font-size:13px;padding:16px}h2{font-size:1.55em}}
+</style></head>
+<body><header><a href="/">Shabeeb Hasan</a><a href="/blog/">Blog</a><a href="/contact/">Contact ↗</a></header>
+<main><section><div><small>NATIVE UI FIELDNOTES &nbsp; / &nbsp; 16</small>
+<h1>Keep expanded rows with their albums in a Compose LazyColumn</h1><p>Fix misplaced row state after reordering a Jetpack Compose LazyColumn. Use stable item keys, rememberSaveable and a three-tap test with an album queue.</p>
+<p class="by">By <a href="/">Shabeeb Hasan</a> · <time datetime="2026-12-29">2026-12-29</time></p>
+<a class="code" href="https://github.com/shabeebhasan/native-ui-fieldnotes/tree/a58a2ac2d097ec607e1294152895de2c00f9a447">Get the demo code ↗</a></div>
+<figure><video controls playsinline muted preload="none" poster="demo.webp" aria-label="Blue hour keeps its twelve tracks visible as the queue rotates on the Android emulator." src="demo.mp4"></video>
+<figcaption>Blue hour keeps its twelve tracks visible as the queue rotates on the Android emulator.<br><a href="demo.webp">Full screenshot</a> · <a href="demo.mp4">Open video</a></figcaption></figure></section>
+<article><p>Open the second album in a queue. Move the first album to the end. If the new second album suddenly shows its track count, you’ve just transferred a tap from one record to another.</p>
+<p>Study 16 makes this easy to spot. The number beside each cover is its place in the queue. The number underneath the open album is its permanent ID. Watch what happens to album #52 when the queue rotates.</p>
+<h2>Separate the row number from the album ID</h2>
+<p>The <a href="https://developer.android.com/develop/ui/compose/lists#item-keys">Android guide to item keys</a> explains why a list can show the correct titles while the wrong detail panel stays open. By default, Compose uses each item’s position to identify its remembered state. The title comes from the new data at that position. The expanded flag can still belong to whoever occupied the slot before.</p>
+<p>Here’s a compact version of the <a href="https://github.com/shabeebhasan/native-ui-fieldnotes/blob/a58a2ac2d097ec607e1294152895de2c00f9a447/android/app/src/main/java/dev/fieldnotes/Studies.kt#L274-L314">interactive queue</a>. Each album has a unique Long ID, a name and a track count.</p>
+<pre><code class="language-kotlin">LazyColumn {
+    itemsIndexed(queue, key = { _, album -&gt; album.id }) { index, album -&gt;
+        var open by rememberSaveable { mutableStateOf(index == 1) }
+        Column(Modifier.clickable { open = !open }) {
+            Text(&quot;${index + 1}. ${album.name}&quot;)
+            if (open) Text(&quot;${album.tracks} tracks&quot;)
+        }
+    }
+}
+</code></pre>
+<p>There’s a deliberate trap in that initializer. The second album starts open so the first move has a visible effect. Once the row has state, moving another album into second place shouldn’t open it. Passing the changing index as an input to rememberSaveable would reset the flag when the position changes.</p>
+<h2>Try a three-tap regression test</h2>
+<p>In the Android app, choose study 16. Blue hour starts in second place. Tap Move first to end three times. Its position should go from second to first, then third, then second again. Each time, look for the same twelve tracks beneath Blue hour.</p>
+<p>Now close Blue hour and open Low tide. Repeat the rotation. This catches an implementation that always opens album #52. As a separate experiment, remove the key argument and relaunch the study to see which row keeps the expanded state.</p>
+<h2>What if the same album appears twice?</h2>
+<p>A playlist can contain two copies of Blue hour. Give each playlist entry its own persistent ID when you add it. Using the album ID for both entries would create duplicate keys. A Long also fits the Android Bundle requirement for saving item state.</p>
+<p>The sample targets API 26 and up. The recording covers an in-memory reorder on an Android emulator. If your app needs to remember a queue after a fresh launch, persist the queue separately. The saved Boolean only describes a detail panel.</p><aside><strong>Working on a mobile app?</strong> <a href="/contact/">Tell me where it gets stuck.</a></aside>
+<nav aria-label="More in this series"><a href="/blog/swiftui-empty-library-search-results/">15 &nbsp; Empty library or no matches in SwiftUI?</a><a href="/blog/swiftui-liquid-glass-compose-mini-player/">01 &nbsp; Liquid Glass in SwiftUI and a sharp mini player in Compose</a></nav></article></main>
+<footer><a href="/blog/">All articles</a> · <a href="https://github.com/shabeebhasan/native-ui-fieldnotes">Native UI Fieldnotes on GitHub</a></footer></body></html>

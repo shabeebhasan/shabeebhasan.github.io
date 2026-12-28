@@ -1,6 +1,13 @@
 {
  "items": [
   {
+   "title": "Keep expanded rows with their albums in a Compose LazyColumn",
+   "excerpt": "Fix misplaced row state after reordering a Jetpack Compose LazyColumn. Use stable item keys, rememberSaveable and a three-tap test with an album queue.",
+   "image": "/blog/compose-lazycolumn-stable-keys/demo.webp",
+   "url": "/blog/compose-lazycolumn-stable-keys/",
+   "category": "mobile"
+  },
+  {
    "title": "Empty library or no matches in SwiftUI?",
    "excerpt": "Choose the right SwiftUI empty state for a missing collection or a failed search. Test both recovery actions with a small album library and ContentUnavailableView.",
    "image": "/blog/swiftui-empty-library-search-results/demo.webp",
