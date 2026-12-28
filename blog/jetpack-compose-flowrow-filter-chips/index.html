@@ -1,0 +1,72 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wrap filter chips in Jetpack Compose with FlowRow | Shabeeb Hasan</title><meta name="description" content="Make Android filter chips wrap across narrow screens. Use FlowRow, test modifier order and keep one genre selected as the panel changes width.">
+<link rel="canonical" href="https://shabeeb.baydot.net/blog/jetpack-compose-flowrow-filter-chips/"><meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article"><meta property="og:url" content="https://shabeeb.baydot.net/blog/jetpack-compose-flowrow-filter-chips/">
+<meta property="og:title" content="Wrap filter chips in Jetpack Compose with FlowRow"><meta property="og:description" content="Make Android filter chips wrap across narrow screens. Use FlowRow, test modifier order and keep one genre selected as the panel changes width.">
+<meta property="og:image" content="https://shabeeb.baydot.net/blog/jetpack-compose-flowrow-filter-chips/demo.webp"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Wrap filter chips in Jetpack Compose with FlowRow", "description": "Make Android filter chips wrap across narrow screens. Use FlowRow, test modifier order and keep one genre selected as the panel changes width.", "mainEntityOfPage": "https://shabeeb.baydot.net/blog/jetpack-compose-flowrow-filter-chips/", "datePublished": "2026-12-28", "inLanguage": "en", "image": "https://shabeeb.baydot.net/blog/jetpack-compose-flowrow-filter-chips/demo.webp", "author": {"@type": "Person", "name": "Shabeeb Hasan", "url": "https://shabeeb.baydot.net"}, "video": {"@type": "VideoObject", "name": "Wrap filter chips in Jetpack Compose with FlowRow", "description": "Six filter chips wrap at different widths on Android. Jazz stays selected as the slider moves.", "thumbnailUrl": "https://shabeeb.baydot.net/blog/jetpack-compose-flowrow-filter-chips/demo.webp", "uploadDate": "2026-12-28T09:00:00+05:00", "contentUrl": "https://shabeeb.baydot.net/blog/jetpack-compose-flowrow-filter-chips/demo.mp4"}}</script>
+<style>*{box-sizing:border-box}body{margin:0;background:#fbfbf7;color:#162138;font:18px/1.75 system-ui,-apple-system,sans-serif;overflow-wrap:anywhere}
+a{color:#175a66;text-underline-offset:.22em;text-decoration-thickness:1px}
+a:hover{color:#944325}
+header,footer,section{width:min(1120px,92%);margin:auto}
+header,footer{display:flex;align-items:center;gap:20px;padding:21px 0;font-size:15px;font-weight:600}
+header a{text-decoration:none}header a:first-child{margin-right:auto;color:#10182a;font-size:18px;letter-spacing:-.5px}
+section{background:#0b1426;color:#fbfbf7;display:grid;grid-template-columns:1.5fr 1fr;align-items:center;gap:4%;padding:clamp(24px,4vw,66px);border-radius:26px}
+small{font:600 13px monospace;letter-spacing:.09em;color:#7dead3}h1,h2{line-height:1.12;letter-spacing:-.04em;text-wrap:balance}
+h1{font-size:clamp(32px,4vw,56px);margin:24px 0}section p{color:#ced9eb;margin:18px 0;line-height:1.55}
+.by,figcaption{font-size:14px}section a{color:inherit}.code{display:inline-block;padding:11px 19px;border-radius:10px;background:#8eeed6;color:#0b1426;text-decoration:none;font-weight:650;font-size:16px}
+figure{margin:0;text-align:center;min-width:0}video{display:block;width:min(230px,95%);margin:auto;border:1px solid #40506a;border-radius:22px;background:#080e1a}
+figcaption{line-height:1.45;color:#c1d0e5;margin:16px auto 0;max-width:330px}
+article{max-width:740px;width:90%;margin:60px auto}article>p:first-child{font-size:1.18em}h2{font-size:1.75em;margin:1.65em 0 .65em}
+pre{overflow:auto;white-space:pre;background:#101b30;color:#d2f6ef;font:15px/1.65 ui-monospace,monospace;border-radius:14px;padding:22px}
+p code,li code{font-size:.9em;background:#e4efed;padding:2px 4px}table{display:block;overflow:auto;border-collapse:collapse;font-size:16px}th,td{text-align:left;border-bottom:1px solid #c1c9ce;padding:10px}
+aside{margin:48px 0 28px;background:#e2f4ee;padding:22px;border-radius:14px}nav{display:grid;gap:16px;border-top:1px solid #cad3d3;padding-top:24px}
+footer{border-top:1px solid #cad3d3;font-size:14px}
+@media(max-width:720px){header{font-size:13px;gap:12px}header a:first-child{font-size:16px}section{grid-template-columns:1fr;gap:28px}body{font-size:17px}article{margin:36px auto}video{width:210px}pre{font-size:13px;padding:16px}h2{font-size:1.55em}}
+</style></head>
+<body><header><a href="/">Shabeeb Hasan</a><a href="/blog/">Blog</a><a href="/contact/">Contact ↗</a></header>
+<main><section><div><small>NATIVE UI FIELDNOTES &nbsp; / &nbsp; 14</small>
+<h1>Wrap filter chips in Jetpack Compose with FlowRow</h1><p>Make Android filter chips wrap across narrow screens. Use FlowRow, test modifier order and keep one genre selected as the panel changes width.</p>
+<p class="by">By <a href="/">Shabeeb Hasan</a> · <time datetime="2026-12-28">2026-12-28</time></p>
+<a class="code" href="https://github.com/shabeebhasan/native-ui-fieldnotes/tree/7e6e86e8db5b04385bce87aeb61d8a927410c6fe">Get the demo code ↗</a></div>
+<figure><video controls playsinline muted preload="none" poster="demo.webp" aria-label="Six filter chips wrap at different widths on Android. Jazz stays selected as the slider moves." src="demo.mp4"></video>
+<figcaption>Six filter chips wrap at different widths on Android. Jazz stays selected as the slider moves.<br><a href="demo.webp">Full screenshot</a> · <a href="demo.mp4">Open video</a></figcaption></figure></section>
+<article><p>Six music filters fit on a tablet. On a phone, a single horizontal row might leave “Field recordings” off the screen. If that happens to be the active filter, someone looking at a short list of albums may have no clue why half their library disappeared.</p>
+<p>In study 14 I used an intentionally uneven set of labels. “Jazz” and “Field recordings” have very different widths. Giving each a third of the available space wastes room on one and squeezes the other.</p>
+<h2>Let the label decide when to wrap</h2>
+<p>A <a href="https://developer.android.com/develop/ui/compose/layouts/flow">Compose FlowRow</a> adds items to the current line until the next item needs more space. Then it begins a new line. In this example the selected genre sits above the layout in a single state variable. Moving a chip across a line break has no effect on the selection.</p>
+<p>Here is the layout from <a href="https://github.com/shabeebhasan/native-ui-fieldnotes/blob/7e6e86e8db5b04385bce87aeb61d8a927410c6fe/android/app/src/main/java/dev/fieldnotes/Studies.kt#L251-L267">the Android project</a>. The slider supplies the width in density-independent pixels.</p>
+<pre><code class="language-kotlin">FlowRow(
+    modifier = Modifier.widthIn(max = width.dp).fillMaxWidth()
+        .background(Color(0xFF19243A), RoundedCornerShape(20.dp)).padding(12.dp),
+    horizontalArrangement = Arrangement.spacedBy(8.dp),
+    verticalArrangement = Arrangement.spacedBy(4.dp)
+) {
+    genres.forEach { genre -&gt;
+        FilterChip(
+            selected = genre == selected,
+            onClick = { selected = genre },
+            label = { Text(genre) },
+            colors = FilterChipDefaults.filterChipColors(
+                selectedContainerColor = mint, selectedLabelColor = navy
+            )
+        )
+    }
+}
+</code></pre>
+<h2>Why the slider can appear broken</h2>
+<p>The panel has a maximum width and fills the width available inside that limit. Try reversing widthIn and fillMaxWidth. On a parent that offers a fixed maximum, the fill modifier can pass a tight width constraint to the next modifier. The inner limit then has little room to change the size. The <a href="https://developer.android.com/develop/ui/compose/layouts/constraints-modifiers">modifier constraints guide</a> is useful for following the values in order.</p>
+<p>The background comes before the padding so that the inset stays inside the painted panel. At a 230 dp width limit, two 12 dp insets leave a maximum of 206 dp. Two adjacent chips also need an 8 dp gap. That gives their combined measured widths a budget of 198 dp, assuming the parent can supply the full 230 dp.</p>
+<h2>Check one selection at four widths</h2>
+<ol>
+<li>Open Wrap the filters in the Android app. Select Jazz.</li>
+<li>Move the slider from 340 to 230 dp, then down to 180 dp.</li>
+<li>Follow the highlighted label across the line breaks. The text above the slider should still say Jazz.</li>
+<li>Select Field recordings and move back to 270 dp. Repeat with larger system text.</li>
+</ol>
+<p>The recording changes the width automatically. The normal launcher leaves the slider in your hands. The sample uses unique English labels as identifiers. In a translated app, store a stable genre ID instead. Otherwise changing language can invalidate the selection.</p>
+<h2>Where a wrapping row stops helping</h2>
+<p>This pattern works well for a short, visible set of choices. With dozens of genres, the controls can push the first result below the fold. At that point I would keep a summary of active filters on screen and move the full list into a searchable sheet. The useful test is whether someone can still see what changed after selecting a filter.</p><aside><strong>Working on a mobile app?</strong> <a href="/contact/">Tell me where it gets stuck.</a></aside>
+<nav aria-label="More in this series"><a href="/blog/swiftui-viewthatfits-adaptive-buttons/">13 &nbsp; Keep SwiftUI buttons visible when a title gets longer</a><a href="/blog/swiftui-liquid-glass-compose-mini-player/">01 &nbsp; Liquid Glass in SwiftUI and a sharp mini player in Compose</a></nav></article></main>
+<footer><a href="/blog/">All articles</a> · <a href="https://github.com/shabeebhasan/native-ui-fieldnotes">Native UI Fieldnotes on GitHub</a></footer></body></html>

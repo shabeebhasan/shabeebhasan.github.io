@@ -1,0 +1,76 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Keep SwiftUI buttons visible when a title gets longer | Shabeeb Hasan</title><meta name="description" content="Use SwiftUI ViewThatFits to move a Save button below a long title. Try two layouts, a width slider and a saved state that survives each change.">
+<link rel="canonical" href="https://shabeeb.baydot.net/blog/swiftui-viewthatfits-adaptive-buttons/"><meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article"><meta property="og:url" content="https://shabeeb.baydot.net/blog/swiftui-viewthatfits-adaptive-buttons/">
+<meta property="og:title" content="Keep SwiftUI buttons visible when a title gets longer"><meta property="og:description" content="Use SwiftUI ViewThatFits to move a Save button below a long title. Try two layouts, a width slider and a saved state that survives each change.">
+<meta property="og:image" content="https://shabeeb.baydot.net/blog/swiftui-viewthatfits-adaptive-buttons/demo.webp"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Keep SwiftUI buttons visible when a title gets longer", "description": "Use SwiftUI ViewThatFits to move a Save button below a long title. Try two layouts, a width slider and a saved state that survives each change.", "mainEntityOfPage": "https://shabeeb.baydot.net/blog/swiftui-viewthatfits-adaptive-buttons/", "datePublished": "2026-12-27", "inLanguage": "en", "image": "https://shabeeb.baydot.net/blog/swiftui-viewthatfits-adaptive-buttons/demo.webp", "author": {"@type": "Person", "name": "Shabeeb Hasan", "url": "https://shabeeb.baydot.net"}, "video": {"@type": "VideoObject", "name": "Keep SwiftUI buttons visible when a title gets longer", "description": "The album panel switches between a row and a stack. Watch the saved bookmark stay selected at 190 points.", "thumbnailUrl": "https://shabeeb.baydot.net/blog/swiftui-viewthatfits-adaptive-buttons/demo.webp", "uploadDate": "2026-12-27T09:00:00+05:00", "contentUrl": "https://shabeeb.baydot.net/blog/swiftui-viewthatfits-adaptive-buttons/demo.mp4"}}</script>
+<style>*{box-sizing:border-box}body{margin:0;background:#fbfbf7;color:#162138;font:18px/1.75 system-ui,-apple-system,sans-serif;overflow-wrap:anywhere}
+a{color:#175a66;text-underline-offset:.22em;text-decoration-thickness:1px}
+a:hover{color:#944325}
+header,footer,section{width:min(1120px,92%);margin:auto}
+header,footer{display:flex;align-items:center;gap:20px;padding:21px 0;font-size:15px;font-weight:600}
+header a{text-decoration:none}header a:first-child{margin-right:auto;color:#10182a;font-size:18px;letter-spacing:-.5px}
+section{background:#0b1426;color:#fbfbf7;display:grid;grid-template-columns:1.5fr 1fr;align-items:center;gap:4%;padding:clamp(24px,4vw,66px);border-radius:26px}
+small{font:600 13px monospace;letter-spacing:.09em;color:#7dead3}h1,h2{line-height:1.12;letter-spacing:-.04em;text-wrap:balance}
+h1{font-size:clamp(32px,4vw,56px);margin:24px 0}section p{color:#ced9eb;margin:18px 0;line-height:1.55}
+.by,figcaption{font-size:14px}section a{color:inherit}.code{display:inline-block;padding:11px 19px;border-radius:10px;background:#8eeed6;color:#0b1426;text-decoration:none;font-weight:650;font-size:16px}
+figure{margin:0;text-align:center;min-width:0}video{display:block;width:min(230px,95%);margin:auto;border:1px solid #40506a;border-radius:22px;background:#080e1a}
+figcaption{line-height:1.45;color:#c1d0e5;margin:16px auto 0;max-width:330px}
+article{max-width:740px;width:90%;margin:60px auto}article>p:first-child{font-size:1.18em}h2{font-size:1.75em;margin:1.65em 0 .65em}
+pre{overflow:auto;white-space:pre;background:#101b30;color:#d2f6ef;font:15px/1.65 ui-monospace,monospace;border-radius:14px;padding:22px}
+p code,li code{font-size:.9em;background:#e4efed;padding:2px 4px}table{display:block;overflow:auto;border-collapse:collapse;font-size:16px}th,td{text-align:left;border-bottom:1px solid #c1c9ce;padding:10px}
+aside{margin:48px 0 28px;background:#e2f4ee;padding:22px;border-radius:14px}nav{display:grid;gap:16px;border-top:1px solid #cad3d3;padding-top:24px}
+footer{border-top:1px solid #cad3d3;font-size:14px}
+@media(max-width:720px){header{font-size:13px;gap:12px}header a:first-child{font-size:16px}section{grid-template-columns:1fr;gap:28px}body{font-size:17px}article{margin:36px auto}video{width:210px}pre{font-size:13px;padding:16px}h2{font-size:1.55em}}
+</style></head>
+<body><header><a href="/">Shabeeb Hasan</a><a href="/blog/">Blog</a><a href="/contact/">Contact ↗</a></header>
+<main><section><div><small>NATIVE UI FIELDNOTES &nbsp; / &nbsp; 13</small>
+<h1>Keep SwiftUI buttons visible when a title gets longer</h1><p>Use SwiftUI ViewThatFits to move a Save button below a long title. Try two layouts, a width slider and a saved state that survives each change.</p>
+<p class="by">By <a href="/">Shabeeb Hasan</a> · <time datetime="2026-12-27">2026-12-27</time></p>
+<a class="code" href="https://github.com/shabeebhasan/native-ui-fieldnotes/tree/7e6e86e8db5b04385bce87aeb61d8a927410c6fe">Get the demo code ↗</a></div>
+<figure><video controls playsinline muted preload="none" poster="demo.webp" aria-label="The album panel switches between a row and a stack. Watch the saved bookmark stay selected at 190 points." src="demo.mp4"></video>
+<figcaption>The album panel switches between a row and a stack. Watch the saved bookmark stay selected at 190 points.<br><a href="demo.webp">Full screenshot</a> · <a href="demo.mp4">Open video</a></figcaption></figure></section>
+<article><p>The Save button fits beside “Afterglow” on my phone. Add “Live at the old observatory” to the title and I have a choice. I can hide the words that distinguish this recording from the studio version, or I can give the button its own line.</p>
+<p>I want the listener to see both the full title and the action. In study 13, the screen stays the same size while a slider changes the space available to the album panel. That makes a layout bug reproducible without rotating a device or opening a second simulator.</p>
+<h2>Start with two layouts and one decision</h2>
+<p>SwiftUI’s <a href="https://developer.apple.com/documentation/swiftui/viewthatfits">ViewThatFits</a> tries its children in declaration order. With the horizontal axis selected, it checks whether the candidate’s ideal width fits the proposed width. If no candidate fits, the last one is the fallback. Put the version that tolerates the least space last.</p>
+<p>Here is the panel from <a href="https://github.com/shabeebhasan/native-ui-fieldnotes/blob/7e6e86e8db5b04385bce87aeb61d8a927410c6fe/ios/Fieldnotes/FieldnotesApp.swift#L345-L362">the sample app</a>.</p>
+<pre><code class="language-swift">private var panel: some View {
+    ViewThatFits(in: .horizontal) {
+        HStack(spacing: 16) {
+            Text(title).lineLimit(1)
+            bookmark
+        }
+        .fixedSize(horizontal: true, vertical: false)
+
+        VStack(alignment: .leading, spacing: 12) {
+            Text(title).fixedSize(horizontal: false, vertical: true)
+            bookmark
+        }
+    }
+    .font(.headline)
+    .frame(maxWidth: .infinity, alignment: .leading)
+    .padding(16)
+    .background(Color.white.opacity(0.09), in: RoundedRectangle(cornerRadius: 20))
+}
+</code></pre>
+<p>The first layout puts the title and action in a row. I use <a href="https://developer.apple.com/documentation/swiftui/view/fixedsize%28horizontal%3Avertical%3A%29">fixedSize(horizontal:vertical:)</a> to keep that row at its ideal width when SwiftUI lays it out. The alternative stack lets the title use the available width and grow vertically.</p>
+<p>The order of the modifiers is worth looking at. The expanding frame belongs <strong>outside</strong> the choice. It aligns the winning layout to the leading edge of the card. The surrounding padding also consumes space. At a 190-point limit, the two 16-point insets leave at most 158 points for the content.</p>
+<h2>The button can change the layout too</h2>
+<p>Tap Save. The label becomes Saved and the bookmark fills in. At a width close to the boundary, those extra pixels can move the button below the title. That is an interesting test because neither the device nor the album changed.</p>
+<p>Both layouts read the same saved flag from the enclosing view. If each candidate owned a separate flag, the user could see the bookmark appear to reset when a different candidate takes over. This study keeps the choice for the lifetime of the screen. For storage across launches, see <a href="https://shabeeb.baydot.net/blog/swiftui-scenestorage-compose-remembersaveable/">the saved selection experiment</a>.</p>
+<h2>Reproduce it in under a minute</h2>
+<ol>
+<li>Open Room for words in the iOS project with the short title selected.</li>
+<li>Save the album and drag the slider toward 190 points. Look for the filled bookmark below the title.</li>
+<li>Return to 330 points. Enable Long album title and check that “observatory” remains readable.</li>
+<li>Repeat with a larger Dynamic Type setting. Check the button label as well as the album name.</li>
+</ol>
+<p>The recording uses scripted state changes on an iPhone simulator. For manual testing, leave the CAPTURE environment variable unset. On a narrow device the slider is an upper limit. A parent can still offer less space.</p>
+<h2>When even the fallback is too wide</h2>
+<p>A translation of Saved can be longer than the English label. If the action alone cannot fit, adding a second row only moves the problem. Try a shorter localized verb or a recognizable bookmark icon with an explicit accessibility label. Test that option with a screen reader before removing the visible text.</p>
+<p>The useful breakpoint is the width where this particular title and action stop fitting together. A universal phone-width constant cannot tell you that.</p><aside><strong>Working on a mobile app?</strong> <a href="/contact/">Tell me where it gets stuck.</a></aside>
+<nav aria-label="More in this series"><a href="/blog/swiftui-instruments-view-updates/">12 &nbsp; Trace SwiftUI view updates with Instruments</a><a href="/blog/jetpack-compose-flowrow-filter-chips/">14 &nbsp; Wrap filter chips in Jetpack Compose with FlowRow</a></nav></article></main>
+<footer><a href="/blog/">All articles</a> · <a href="https://github.com/shabeebhasan/native-ui-fieldnotes">Native UI Fieldnotes on GitHub</a></footer></body></html>

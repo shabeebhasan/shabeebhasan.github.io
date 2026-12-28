@@ -1,6 +1,20 @@
 {
  "items": [
   {
+   "title": "Keep SwiftUI buttons visible when a title gets longer",
+   "excerpt": "Use SwiftUI ViewThatFits to move a Save button below a long title. Try two layouts, a width slider and a saved state that survives each change.",
+   "image": "/blog/swiftui-viewthatfits-adaptive-buttons/demo.webp",
+   "url": "/blog/swiftui-viewthatfits-adaptive-buttons/",
+   "category": "mobile"
+  },
+  {
+   "title": "Wrap filter chips in Jetpack Compose with FlowRow",
+   "excerpt": "Make Android filter chips wrap across narrow screens. Use FlowRow, test modifier order and keep one genre selected as the panel changes width.",
+   "image": "/blog/jetpack-compose-flowrow-filter-chips/demo.webp",
+   "url": "/blog/jetpack-compose-flowrow-filter-chips/",
+   "category": "mobile"
+  },
+  {
    "title": "Liquid Glass in SwiftUI and a sharp mini player in Compose",
    "excerpt": "Compare native Liquid Glass on iOS with a translucent Material 3 player on Android. Keep controls sharp and provide a solid fallback.",
    "image": "/blog/swiftui-liquid-glass-compose-mini-player/demo.webp",
