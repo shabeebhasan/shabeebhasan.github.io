@@ -1,0 +1,57 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Keep the last SwiftUI row visible with safeAreaInset | Shabeeb Hasan</title><meta name="description" content="Fix a SwiftUI ScrollView whose last row disappears under a bottom button. Compare overlay and safeAreaInset with a compact and an expanded player bar.">
+<link rel="canonical" href="https://shabeeb.baydot.net/blog/swiftui-safeareainset-bottom-bar/"><meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article"><meta property="og:url" content="https://shabeeb.baydot.net/blog/swiftui-safeareainset-bottom-bar/">
+<meta property="og:title" content="Keep the last SwiftUI row visible with safeAreaInset"><meta property="og:description" content="Fix a SwiftUI ScrollView whose last row disappears under a bottom button. Compare overlay and safeAreaInset with a compact and an expanded player bar.">
+<meta property="og:image" content="https://shabeeb.baydot.net/blog/swiftui-safeareainset-bottom-bar/demo.webp"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Keep the last SwiftUI row visible with safeAreaInset", "description": "Fix a SwiftUI ScrollView whose last row disappears under a bottom button. Compare overlay and safeAreaInset with a compact and an expanded player bar.", "mainEntityOfPage": "https://shabeeb.baydot.net/blog/swiftui-safeareainset-bottom-bar/", "datePublished": "2026-12-29", "inLanguage": "en", "image": "https://shabeeb.baydot.net/blog/swiftui-safeareainset-bottom-bar/demo.webp", "author": {"@type": "Person", "name": "Shabeeb Hasan", "url": "https://shabeeb.baydot.net"}, "video": {"@type": "VideoObject", "name": "Keep the last SwiftUI row visible with safeAreaInset", "description": "Track 12 disappears behind the overlay and stays visible above both sizes of the inset bar in the iOS simulator.", "thumbnailUrl": "https://shabeeb.baydot.net/blog/swiftui-safeareainset-bottom-bar/demo.webp", "uploadDate": "2026-12-29T09:00:00+05:00", "contentUrl": "https://shabeeb.baydot.net/blog/swiftui-safeareainset-bottom-bar/demo.mp4"}}</script>
+<style>*{box-sizing:border-box}body{margin:0;background:#fbfbf7;color:#162138;font:18px/1.75 system-ui,-apple-system,sans-serif;overflow-wrap:anywhere}
+a{color:#175a66;text-underline-offset:.22em;text-decoration-thickness:1px}
+a:hover{color:#944325}
+header,footer,section{width:min(1120px,92%);margin:auto}
+header,footer{display:flex;align-items:center;gap:20px;padding:21px 0;font-size:15px;font-weight:600}
+header a{text-decoration:none}header a:first-child{margin-right:auto;color:#10182a;font-size:18px;letter-spacing:-.5px}
+section{background:#0b1426;color:#fbfbf7;display:grid;grid-template-columns:1.5fr 1fr;align-items:center;gap:4%;padding:clamp(24px,4vw,66px);border-radius:26px}
+small{font:600 13px monospace;letter-spacing:.09em;color:#7dead3}h1,h2{line-height:1.12;letter-spacing:-.04em;text-wrap:balance}
+h1{font-size:clamp(32px,4vw,56px);margin:24px 0}section p{color:#ced9eb;margin:18px 0;line-height:1.55}
+.by,figcaption{font-size:14px}section a{color:inherit}.code{display:inline-block;padding:11px 19px;border-radius:10px;background:#8eeed6;color:#0b1426;text-decoration:none;font-weight:650;font-size:16px}
+figure{margin:0;text-align:center;min-width:0}video{display:block;width:min(230px,95%);margin:auto;border:1px solid #40506a;border-radius:22px;background:#080e1a}
+figcaption{line-height:1.45;color:#c1d0e5;margin:16px auto 0;max-width:330px}
+article{max-width:740px;width:90%;margin:60px auto}article>p:first-child{font-size:1.18em}h2{font-size:1.75em;margin:1.65em 0 .65em}
+pre{overflow:auto;white-space:pre;background:#101b30;color:#d2f6ef;font:15px/1.65 ui-monospace,monospace;border-radius:14px;padding:22px}
+p code,li code{font-size:.9em;background:#e4efed;padding:2px 4px}table{display:block;overflow:auto;border-collapse:collapse;font-size:16px}th,td{text-align:left;border-bottom:1px solid #c1c9ce;padding:10px}
+aside{margin:48px 0 28px;background:#e2f4ee;padding:22px;border-radius:14px}nav{display:grid;gap:16px;border-top:1px solid #cad3d3;padding-top:24px}
+footer{border-top:1px solid #cad3d3;font-size:14px}
+@media(max-width:720px){header{font-size:13px;gap:12px}header a:first-child{font-size:16px}section{grid-template-columns:1fr;gap:28px}body{font-size:17px}article{margin:36px auto}video{width:210px}pre{font-size:13px;padding:16px}h2{font-size:1.55em}}
+</style></head>
+<body><header><a href="/">Shabeeb Hasan</a><a href="/blog/">Blog</a><a href="/contact/">Contact ↗</a></header>
+<main><section><div><small>NATIVE UI FIELDNOTES &nbsp; / &nbsp; 17</small>
+<h1>Keep the last SwiftUI row visible with safeAreaInset</h1><p>Fix a SwiftUI ScrollView whose last row disappears under a bottom button. Compare overlay and safeAreaInset with a compact and an expanded player bar.</p>
+<p class="by">By <a href="/">Shabeeb Hasan</a> · <time datetime="2026-12-29">2026-12-29</time></p>
+<a class="code" href="https://github.com/shabeebhasan/native-ui-fieldnotes/tree/ba64320cf1ad9343aeedfdc6d96aa0c47136a417">Get the demo code ↗</a></div>
+<figure><video controls playsinline muted preload="none" poster="demo.webp" aria-label="Track 12 disappears behind the overlay and stays visible above both sizes of the inset bar in the iOS simulator." src="demo.mp4"></video>
+<figcaption>Track 12 disappears behind the overlay and stays visible above both sizes of the inset bar in the iOS simulator.<br><a href="demo.webp">Full screenshot</a> · <a href="demo.mp4">Open video</a></figcaption></figure></section>
+<article><p>A music queue has twelve tracks. Scroll all the way down and the last one you can read is number eleven. The missing track is still in the view hierarchy, directly underneath the Save queue button.</p>
+<p>You can catch this even with repeated album names. In the <a href="https://github.com/shabeebhasan/native-ui-fieldnotes/blob/ba64320cf1ad9343aeedfdc6d96aa0c47136a417/ios/Fieldnotes/FieldnotesApp.swift#L478-L556">SwiftUI queue demo</a>, look for the mint END label beside track 12. The other copy of Sundial, at position six, has no label.</p>
+<h2>Give the scroll view room for the bar</h2>
+<p>Here’s the comparison from the demo. The tracks property returns a ScrollView. The bar contains a button and, in its taller configuration, two lines describing the queue.</p>
+<pre><code class="language-swift">Group {
+    if mode == .overlay {
+        tracks.overlay(alignment: .bottom) { bar }
+    } else {
+        tracks.safeAreaInset(edge: .bottom, spacing: 0) { bar }
+    }
+}
+</code></pre>
+<p>The overlay draws a second layer at the bottom. The list can still use that area for its final row. With <a href="https://developer.apple.com/documentation/swiftui/view/safeareainset%28edge%3Aalignment%3Aspacing%3Acontent%3A%29-4s51l">SwiftUI’s vertical safeAreaInset</a>, the bar takes its share of the available space first. The scroll view receives a safe area adjusted for the bar’s height.</p>
+<p>That zero controls the gap between the two views. The button keeps its own padding. If you already added a transparent spacer after the last item to compensate for the overlay, remove it when switching to the inset. Otherwise you can end up with a blank strip above the button.</p>
+<h2>Make the bar grow</h2>
+<p>A fixed bottom padding can look convincing until the button gains a subtitle or someone increases their text size. The Tall inset option adds the side name and track range. There’s no second padding constant to maintain.</p>
+<p>The recording cycles through Overlay, Inset and Tall inset. Watch track 12 disappear under the overlay and return above both inset heights. The first visible track can change as the available space shrinks.</p>
+<h2>Check the end of the list by hand</h2>
+<p>Open study 17, pick each mode and drag to the bottom. Release your finger before judging the result. The bounce at the end of a drag can briefly reveal content that slips back under the bar.</p>
+<p>The demo uses ScrollViewReader to return to the last row when the mode changes. That makes each comparison start at the same destination. In a real player, changing the footer while someone is browsing earlier tracks shouldn’t pull them to the end. Leave out that automatic scroll unless the user asks to jump there.</p>
+<p>This project targets iOS 16 and later. The recording covers a portrait simulator. Repeat the check with larger text and in landscape before adopting the layout in your app.</p><aside><strong>Working on a mobile app?</strong> <a href="/contact/">Tell me where it gets stuck.</a></aside>
+<nav aria-label="More in this series"><a href="/blog/compose-lazycolumn-stable-keys/">16 &nbsp; Keep expanded rows with their albums in a Compose LazyColumn</a><a href="/blog/swiftui-liquid-glass-compose-mini-player/">01 &nbsp; Liquid Glass in SwiftUI and a sharp mini player in Compose</a></nav></article></main>
+<footer><a href="/blog/">All articles</a> · <a href="https://github.com/shabeebhasan/native-ui-fieldnotes">Native UI Fieldnotes on GitHub</a></footer></body></html>

@@ -1,6 +1,13 @@
 {
  "items": [
   {
+   "title": "Keep the last SwiftUI row visible with safeAreaInset",
+   "excerpt": "Fix a SwiftUI ScrollView whose last row disappears under a bottom button. Compare overlay and safeAreaInset with a compact and an expanded player bar.",
+   "image": "/blog/swiftui-safeareainset-bottom-bar/demo.webp",
+   "url": "/blog/swiftui-safeareainset-bottom-bar/",
+   "category": "mobile"
+  },
+  {
    "title": "Keep expanded rows with their albums in a Compose LazyColumn",
    "excerpt": "Fix misplaced row state after reordering a Jetpack Compose LazyColumn. Use stable item keys, rememberSaveable and a three-tap test with an album queue.",
    "image": "/blog/compose-lazycolumn-stable-keys/demo.webp",
