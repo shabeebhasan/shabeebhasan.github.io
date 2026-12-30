@@ -1,6 +1,13 @@
 {
  "items": [
   {
+   "title": "SwiftUI vs Compose vs React Native vs Flutter for animation",
+   "excerpt": "Compare the same delivery animation in four mobile frameworks, inspect frame changes and reproduce a 35.95% reduction in raw sprite storage.",
+   "image": "/blog/swiftui-vs-compose-vs-react-native-vs-flutter/demo.webp",
+   "url": "/blog/swiftui-vs-compose-vs-react-native-vs-flutter/",
+   "category": "mobile"
+  },
+  {
    "title": "Animate a delivery scooter in SwiftUI with TimelineView",
    "excerpt": "Build a SwiftUI delivery scooter with TimelineView. Sync wheel rotation to street speed and add suspension without lifting the tires off the road.",
    "image": "/blog/swiftui-delivery-rider-animation/demo.webp",

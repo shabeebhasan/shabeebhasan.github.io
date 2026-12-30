@@ -1,0 +1,177 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SwiftUI vs Compose vs React Native vs Flutter for animation | Shabeeb Hasan</title><meta name="description" content="Compare the same delivery animation in four mobile frameworks, inspect frame changes and reproduce a 35.95% reduction in raw sprite storage.">
+<link rel="canonical" href="https://shabeeb.baydot.net/blog/swiftui-vs-compose-vs-react-native-vs-flutter/"><meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article"><meta property="og:url" content="https://shabeeb.baydot.net/blog/swiftui-vs-compose-vs-react-native-vs-flutter/">
+<meta property="og:title" content="SwiftUI vs Compose vs React Native vs Flutter for animation"><meta property="og:description" content="Compare the same delivery animation in four mobile frameworks, inspect frame changes and reproduce a 35.95% reduction in raw sprite storage.">
+<meta property="og:image" content="https://shabeeb.baydot.net/blog/swiftui-vs-compose-vs-react-native-vs-flutter/demo.webp"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "SwiftUI vs Compose vs React Native vs Flutter for animation", "description": "Compare the same delivery animation in four mobile frameworks, inspect frame changes and reproduce a 35.95% reduction in raw sprite storage.", "mainEntityOfPage": "https://shabeeb.baydot.net/blog/swiftui-vs-compose-vs-react-native-vs-flutter/", "datePublished": "2026-12-30", "inLanguage": "en", "image": "https://shabeeb.baydot.net/blog/swiftui-vs-compose-vs-react-native-vs-flutter/demo.webp", "author": {"@type": "Person", "name": "Shabeeb Hasan", "url": "https://shabeeb.baydot.net"}, "video": {"@type": "VideoObject", "name": "SwiftUI vs Compose vs React Native vs Flutter for animation", "description": "Four simulator and emulator recordings of Saffron, shown side by side at 20 fps. The clips were recorded separately.", "thumbnailUrl": "https://shabeeb.baydot.net/blog/swiftui-vs-compose-vs-react-native-vs-flutter/demo.webp", "uploadDate": "2026-12-30T09:00:00+05:00", "contentUrl": "https://shabeeb.baydot.net/blog/swiftui-vs-compose-vs-react-native-vs-flutter/demo.mp4"}}</script>
+<style>*{box-sizing:border-box}body{margin:0;background:#fbfbf7;color:#162138;font:18px/1.75 system-ui,-apple-system,sans-serif;overflow-wrap:anywhere}
+a{color:#175a66;text-underline-offset:.22em;text-decoration-thickness:1px}
+a:hover{color:#944325}
+header,footer,section{width:min(1120px,92%);margin:auto}
+header,footer{display:flex;align-items:center;gap:20px;padding:21px 0;font-size:15px;font-weight:600}
+header a{text-decoration:none}header a:first-child{margin-right:auto;color:#10182a;font-size:18px;letter-spacing:-.5px}
+section{background:#0b1426;color:#fbfbf7;display:grid;grid-template-columns:1.5fr 1fr;align-items:center;gap:4%;padding:clamp(24px,4vw,66px);border-radius:26px}
+small{font:600 13px monospace;letter-spacing:.09em;color:#7dead3}h1,h2{line-height:1.12;letter-spacing:-.04em;text-wrap:balance}
+h1{font-size:clamp(32px,4vw,56px);margin:24px 0}section p{color:#ced9eb;margin:18px 0;line-height:1.55}
+.by,figcaption{font-size:14px}section a{color:inherit}.code{display:inline-block;padding:11px 19px;border-radius:10px;background:#8eeed6;color:#0b1426;text-decoration:none;font-weight:650;font-size:16px}
+figure{margin:0;text-align:center;min-width:0}video{display:block;width:min(230px,95%);margin:auto;border:1px solid #40506a;border-radius:22px;background:#080e1a}
+figcaption{line-height:1.45;color:#c1d0e5;margin:16px auto 0;max-width:330px}
+article{max-width:740px;width:90%;margin:60px auto}article>p:first-child{font-size:1.18em}h2{font-size:1.75em;margin:1.65em 0 .65em}
+pre{overflow:auto;white-space:pre;background:#101b30;color:#d2f6ef;font:15px/1.65 ui-monospace,monospace;border-radius:14px;padding:22px}
+p code,li code{font-size:.9em;background:#e4efed;padding:2px 4px}table{display:block;overflow:auto;border-collapse:collapse;font-size:16px}th,td{text-align:left;border-bottom:1px solid #c1c9ce;padding:10px}
+aside{margin:48px 0 28px;background:#e2f4ee;padding:22px;border-radius:14px}nav{display:grid;gap:16px;border-top:1px solid #cad3d3;padding-top:24px}
+footer{border-top:1px solid #cad3d3;font-size:14px}
+@media(max-width:720px){header{font-size:13px;gap:12px}header a:first-child{font-size:16px}section{grid-template-columns:1fr;gap:28px}body{font-size:17px}article{margin:36px auto}video{width:210px}pre{font-size:13px;padding:16px}h2{font-size:1.55em}}
+section{display:block}section>div{max-width:840px}figure{margin-top:32px}video{width:100%;border-radius:12px}figcaption{max-width:680px}table{font-variant-numeric:tabular-nums}thead{background:#e2f4ee}</style></head>
+<body><header><a href="/">Shabeeb Hasan</a><a href="/blog/">Blog</a><a href="/contact/">Contact ↗</a></header>
+<main><section><div><small>NATIVE UI FIELDNOTES &nbsp; / &nbsp; 22</small>
+<h1>SwiftUI vs Compose vs React Native vs Flutter for animation</h1><p>Compare the same delivery animation in four mobile frameworks, inspect frame changes and reproduce a 35.95% reduction in raw sprite storage.</p>
+<p class="by">By <a href="/">Shabeeb Hasan</a> · <time datetime="2026-12-30">2026-12-30</time></p>
+<a class="code" href="https://github.com/shabeebhasan/native-ui-fieldnotes/tree/6ae451ea2a3d0816567d22d73b9bccdb9d630f2b">Get the demo code ↗</a></div>
+<figure><video controls playsinline muted preload="none" poster="demo.webp" aria-label="Four simulator and emulator recordings of Saffron, shown side by side at 20 fps. The clips were recorded separately." src="demo.mp4"></video>
+<figcaption>Four simulator and emulator recordings of Saffron, shown side by side at 20 fps. The clips were recorded separately.<br><a href="demo.webp">Full screenshot</a> · <a href="demo.mp4">Open video</a></figcaption></figure></section>
+<article><p>Watch the shop signs behind the courier. In the React Native recording they move steadily. In the Android recording they sometimes hold still and then jump. If I picked an architecture by watching these clips alone, I’d miss the most useful implementation detail in the whole experiment.</p>
+<p><strong>I’d borrow the update pattern from Jetpack Compose.</strong> It reads the animation clock inside the graphics layer, close to the pixels that move. React Native had the most continuous recorded motion on this particular run. Neither result tells me which phone used less power. The biggest saving I could verify across all four builds came from the artwork.</p>
+<h2>One scooter, three different questions</h2>
+<p>Saffron draws seven original images in a 390 × 420 scene. A second copy of each street and skyline strip covers the wrap. The shop fronts travel 155 logical units per second, the skyline moves at 24% of that speed and each wheel has a radius of 30. The order bar repeats after 14 seconds. The pizza order stays the same.</p>
+<p>That gives us three things we can check independently. Does the recording show continuous movement? How much UI code depends on each clock tick? How much space do the uncompressed images occupy?</p>
+<h2>What the recordings actually show</h2>
+<p>I compared the first 7.5 seconds of the four individual MP4s. All four exports run at 20 frames per second. Each has 150 sampled frames in this window, giving 149 adjacent pairs. I cropped a 540 × 320 rectangle starting at pixel (0, 220) to keep the signs, road and rider in view and the order progress bar out.</p>
+<table>
+<thead>
+<tr>
+<th>Recording</th>
+<th style="text-align: right;">Nearly unchanged pairs</th>
+<th style="text-align: right;">Share of pairs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>React Native, Expo Go on iOS</td>
+<td style="text-align: right;">0 / 149</td>
+<td style="text-align: right;">0%</td>
+</tr>
+<tr>
+<td>Flutter, iOS simulator</td>
+<td style="text-align: right;">3 / 149</td>
+<td style="text-align: right;">2.0%</td>
+</tr>
+<tr>
+<td>SwiftUI, iOS simulator</td>
+<td style="text-align: right;">11 / 149</td>
+<td style="text-align: right;">7.4%</td>
+</tr>
+<tr>
+<td>Jetpack Compose, Android emulator</td>
+<td style="text-align: right;">104 / 149</td>
+<td style="text-align: right;">69.8%</td>
+</tr>
+</tbody>
+</table>
+<p>I counted a pair when its average absolute grayscale difference was below one level on a 0–255 scale. At thresholds of 0.5 and 2, the Android count ranged from 102 to 104. The other counts stayed the same. The <a href="https://github.com/shabeebhasan/native-ui-fieldnotes/blob/6ae451ea2a3d0816567d22d73b9bccdb9d630f2b/rider/audit.py">analysis script</a> prints all three thresholds.</p>
+<p><strong>These counts describe encoded video.</strong> A 20 fps file samples once every 50 ms. It can hide missed display deadlines and repeat frames during capture. The clips came from separate runs with different runtimes, host load and screen heights. The Android run deserves a fresh device trace before anyone blames Compose. Even a perfect score here cannot establish 60 fps.</p>
+<h2>Where each implementation spends work</h2>
+<table>
+<thead>
+<tr>
+<th>Demo</th>
+<th>Clock</th>
+<th>What changes on a tick</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SwiftUI</td>
+<td>TimelineView</td>
+<td>The timeline closure includes the scene and the order panel</td>
+</tr>
+<tr>
+<td>Compose</td>
+<td>withFrameNanos</td>
+<td>Sprite layer properties and a separate progress callback read elapsed time</td>
+</tr>
+<tr>
+<td>React Native</td>
+<td>requestAnimationFrame</td>
+<td>The root component receives new state and computes sprite styles and bar width</td>
+</tr>
+<tr>
+<td>Flutter</td>
+<td>Ticker</td>
+<td>The Ride state rebuilds and moving children get new Stack positions</td>
+</tr>
+</tbody>
+</table>
+<p>This is a source review. Frameworks can reuse unchanged children. Calling a build function doesn’t prove that every pixel was painted again.</p>
+<h3>SwiftUI — move the clock down the view tree</h3>
+<p>In the <a href="https://github.com/shabeebhasan/native-ui-fieldnotes/blob/6ae451ea2a3d0816567d22d73b9bccdb9d630f2b/ios/Fieldnotes/FieldnotesApp.swift#L559">SwiftUI source</a>, TimelineView encloses the ScrollView. The button and the food description are inside that closure. I’d keep pause state and the start time in the parent, then pass the same time origin to the scene and the progress view. The order description can sit outside both timelines. The bar could update ten times a second if that still looks smooth.</p>
+<p>Use <a href="https://developer.apple.com/documentation/xcode/understanding-and-improving-swiftui-performance">Apple’s SwiftUI performance guide</a> to compare body updates before and after. If the order panel already costs almost nothing, keep the simpler version.</p>
+<h3>Jetpack Compose — read state where the movement happens</h3>
+<p>This is the important part of the <a href="https://github.com/shabeebhasan/native-ui-fieldnotes/blob/6ae451ea2a3d0816567d22d73b9bccdb9d630f2b/android/app/src/main/java/dev/fieldnotes/Saffron.kt#L36">Android sprite modifier</a>, shortened to the horizontal motion.</p>
+<pre><code class="language-kotlin">.graphicsLayer {
+    val d = elapsed.doubleValue * 155
+    translationX = ((x - d * speed % 780) * scale * density).toFloat()
+}
+</code></pre>
+<p>Reading elapsed time here lets the street translate without the surrounding order details reading that value during composition. <a href="https://developer.android.com/develop/ui/compose/performance/phases">Compose phases</a> explain why the location of a state read matters.</p>
+<p>There’s still wasted work. Even the sky and shadow read the clock before multiplying by zero. I’d give those two static images fixed positions and check whether the number of layer updates falls. If drawing remains expensive, inspect the area covered by the two long strips before changing the clock.</p>
+<h3>React Native — try a busy JavaScript thread</h3>
+<p>The <a href="https://github.com/shabeebhasan/native-ui-fieldnotes/blob/6ae451ea2a3d0816567d22d73b9bccdb9d630f2b/rider/react-native/App.js#L14">React Native version</a> calls setTime from requestAnimationFrame. It looks good in this quiet scene. An order screen also has to handle incoming messages, recalculate prices and respond to taps.</p>
+<p>I’d start by extracting the order panel and separating the bar from the moving sprites. Then I’d compare a native-driven translation and rotation against the current JavaScript loop while replaying the same order updates. As the <a href="https://reactnative.dev/docs/animations">React Native animation guide</a> explains, the native driver supports transforms. Width is a layout property, so the current percentage-width bar needs a separate strategy. A clipped fill translated from the left keeps the same alignment.</p>
+<h3>Flutter — keep layout stable while the shops move</h3>
+<p>In the <a href="https://github.com/shabeebhasan/native-ui-fieldnotes/blob/6ae451ea2a3d0816567d22d73b9bccdb9d630f2b/rider/flutter/lib/main.dart#L31">Flutter build</a>, a Ticker calls setState on Ride. The layer helper changes Positioned coordinates. I’d put the animation listener around the moving stack, keep each image as a reusable child and use Transform.translate for motion within a fixed box. That lets me test a paint change separately from a layout change.</p>
+<p>Follow <a href="https://docs.flutter.dev/perf/best-practices">Flutter’s performance guidance</a> and inspect build and raster times separately. A faster build with the same slow raster frames would send me back to the images.</p>
+<h2>A smaller sprite set with identical source pixels</h2>
+<p>The rider occupied a full scene-sized transparent canvas. Most of the sky was also transparent in the two moving strips. I wrote an exporter that finds the visible bounds, rounds outward to the three-pixel grid and retains one logical unit of padding where possible.</p>
+<table>
+<thead>
+<tr>
+<th>Sprite</th>
+<th>Original logical size</th>
+<th>Trimmed size</th>
+<th>Placement offset</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Town</td>
+<td>780 × 420</td>
+<td>780 × 247</td>
+<td>(0, 118)</td>
+</tr>
+<tr>
+<td>Street</td>
+<td>780 × 420</td>
+<td>780 × 272</td>
+<td>(0, 148)</td>
+</tr>
+<tr>
+<td>Rider</td>
+<td>390 × 420</td>
+<td>235 × 242</td>
+<td>(70, 115)</td>
+</tr>
+</tbody>
+</table>
+<p>The other four images kept their sizes. Across seven unique images, width × height × four bytes dropped from <strong>34.12 MiB to 21.86 MiB</strong>, a <strong>35.95% reduction</strong> in raw RGBA storage. The script pastes each trimmed sprite back onto its original canvas and checks every byte. This assumes one full-resolution RGBA copy per unique image. Device decoding, cache reuse and graphics memory allocation can change actual memory use.</p>
+<p>Run these commands from the repository root with Python 3, Pillow, Node and FFmpeg installed. Pick an output folder that doesn’t exist yet.</p>
+<pre><code class="language-sh">node rider/check.cjs
+python3 rider/audit.py --export /tmp/saffron-sprites
+</code></pre>
+<p>The export includes frames.json. To try the rider, draw the smaller image at (70, 115 + bounce) using a 235 × 242 box. Keep the wheel anchors where they were and apply the scene scale once. The moving strips still wrap at 780. The published apps use the original art so the four recordings remain reproducible. Check seams at fractional scales before shipping the smaller set.</p>
+<h2>How I’d choose for a production delivery app</h2>
+<p>For an existing app, I’d keep its framework and first measure the targeted change above. For a new Android screen I’d start with the Compose layer approach. For an iPhone-only product I’d use SwiftUI with a narrower timeline. For a shared app, a React team can test the native driver first. A Flutter team can keep one ticker and isolate its listeners. Switching stacks on the strength of a screen recording would be a costly guess.</p>
+<p>For an actual efficiency comparison, run SwiftUI, Flutter and React Native on the same iPhone. Run Compose, Flutter and React Native on the same Android phone. Keep the two result tables separate. Use release builds for timing and separate profiling runs to diagnose slow frames.</p>
+<ol>
+<li>Fix brightness and refresh rate. Warm the image cache, let the phone cool and rotate the run order.</li>
+<li>Replay five 60-second rides per build without recording the screen. Include an identical burst of order updates. Record median and p95 frame time, missed deadlines and peak memory.</li>
+<li>Pause for 30 seconds and check whether the animation callbacks stop. Background the app and check again. Measure power separately over longer repeated runs.</li>
+<li>Change one variable at a time. Start with the trimmed sprites, then narrow the clock’s scope. Check the storefront seam and pause position after each change.</li>
+</ol>
+<p>At 60 Hz the display has roughly 16.7 ms between refreshes. At 120 Hz it has 8.3 ms. I’d choose the simplest implementation that consistently meets the target on the slowest supported phone while an order is changing.</p>
+<h2>Run each version</h2>
+<p>The four walkthroughs cover <a href="https://shabeeb.baydot.net/blog/swiftui-delivery-rider-animation/">SwiftUI timing</a>, <a href="https://shabeeb.baydot.net/blog/compose-delivery-rider-parallax/">Compose parallax</a>, <a href="https://shabeeb.baydot.net/blog/react-native-rider-animation/">React Native transforms</a> and <a href="https://shabeeb.baydot.net/blog/flutter-ticker-delivery-rider/">Flutter’s scarf pivot</a>. The <a href="https://github.com/shabeebhasan/native-ui-fieldnotes/blob/6ae451ea2a3d0816567d22d73b9bccdb9d630f2b/rider/README.md">setup notes</a> include the manual pause test.</p><aside><strong>Working on a mobile app?</strong> <a href="/contact/">Tell me where it gets stuck.</a></aside>
+<nav aria-label="More in this series"><a href="/blog/flutter-ticker-delivery-rider/">21 &nbsp; Drive a Flutter delivery rider with one Ticker</a><a href="/blog/swiftui-liquid-glass-compose-mini-player/">01 &nbsp; Liquid Glass in SwiftUI and a sharp mini player in Compose</a></nav></article></main>
+<footer><a href="/blog/">All articles</a> · <a href="https://github.com/shabeebhasan/native-ui-fieldnotes">Native UI Fieldnotes on GitHub</a></footer></body></html>
