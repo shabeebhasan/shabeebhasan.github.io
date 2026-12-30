@@ -1,6 +1,34 @@
 {
  "items": [
   {
+   "title": "Animate a delivery scooter in SwiftUI with TimelineView",
+   "excerpt": "Build a SwiftUI delivery scooter with TimelineView. Sync wheel rotation to street speed and add suspension without lifting the tires off the road.",
+   "image": "/blog/swiftui-delivery-rider-animation/demo.webp",
+   "url": "/blog/swiftui-delivery-rider-animation/",
+   "category": "mobile"
+  },
+  {
+   "title": "Build a looping delivery street with Jetpack Compose",
+   "excerpt": "Use Jetpack Compose graphics layers to loop two shopfronts, scroll a distant skyline and rotate a courier’s wheels from a shared frame clock.",
+   "image": "/blog/compose-delivery-rider-parallax/demo.webp",
+   "url": "/blog/compose-delivery-rider-parallax/",
+   "category": "mobile"
+  },
+  {
+   "title": "Pause a React Native delivery animation without a jump",
+   "excerpt": "Pause and resume a React Native scooter animation with requestAnimationFrame. Keep the tires, storefronts and delivery progress on one clock.",
+   "image": "/blog/react-native-rider-animation/demo.webp",
+   "url": "/blog/react-native-rider-animation/",
+   "category": "mobile"
+  },
+  {
+   "title": "Drive a Flutter delivery rider with one Ticker",
+   "excerpt": "Use a Flutter Ticker and Transform.rotate to animate a delivery rider, anchor a fluttering scarf at the neck and scale a street to different phone widths.",
+   "image": "/blog/flutter-ticker-delivery-rider/demo.webp",
+   "url": "/blog/flutter-ticker-delivery-rider/",
+   "category": "mobile"
+  },
+  {
    "title": "Keep the last SwiftUI row visible with safeAreaInset",
    "excerpt": "Fix a SwiftUI ScrollView whose last row disappears under a bottom button. Compare overlay and safeAreaInset with a compact and an expanded player bar.",
    "image": "/blog/swiftui-safeareainset-bottom-bar/demo.webp",

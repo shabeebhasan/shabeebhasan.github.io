@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pause a React Native delivery animation without a jump | Shabeeb Hasan</title><meta name="description" content="Pause and resume a React Native scooter animation with requestAnimationFrame. Keep the tires, storefronts and delivery progress on one clock.">
+<link rel="canonical" href="https://shabeeb.baydot.net/blog/react-native-rider-animation/"><meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article"><meta property="og:url" content="https://shabeeb.baydot.net/blog/react-native-rider-animation/">
+<meta property="og:title" content="Pause a React Native delivery animation without a jump"><meta property="og:description" content="Pause and resume a React Native scooter animation with requestAnimationFrame. Keep the tires, storefronts and delivery progress on one clock.">
+<meta property="og:image" content="https://shabeeb.baydot.net/blog/react-native-rider-animation/demo.webp"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Pause a React Native delivery animation without a jump", "description": "Pause and resume a React Native scooter animation with requestAnimationFrame. Keep the tires, storefronts and delivery progress on one clock.", "mainEntityOfPage": "https://shabeeb.baydot.net/blog/react-native-rider-animation/", "datePublished": "2026-12-30", "inLanguage": "en", "image": "https://shabeeb.baydot.net/blog/react-native-rider-animation/demo.webp", "author": {"@type": "Person", "name": "Shabeeb Hasan", "url": "https://shabeeb.baydot.net"}, "video": {"@type": "VideoObject", "name": "Pause a React Native delivery animation without a jump", "description": "The React Native app runs in Expo Go on an iPhone simulator. Watch the route bar and spinning wheels.", "thumbnailUrl": "https://shabeeb.baydot.net/blog/react-native-rider-animation/demo.webp", "uploadDate": "2026-12-30T09:00:00+05:00", "contentUrl": "https://shabeeb.baydot.net/blog/react-native-rider-animation/demo.mp4"}}</script>
+<style>*{box-sizing:border-box}body{margin:0;background:#fbfbf7;color:#162138;font:18px/1.75 system-ui,-apple-system,sans-serif;overflow-wrap:anywhere}
+a{color:#175a66;text-underline-offset:.22em;text-decoration-thickness:1px}
+a:hover{color:#944325}
+header,footer,section{width:min(1120px,92%);margin:auto}
+header,footer{display:flex;align-items:center;gap:20px;padding:21px 0;font-size:15px;font-weight:600}
+header a{text-decoration:none}header a:first-child{margin-right:auto;color:#10182a;font-size:18px;letter-spacing:-.5px}
+section{background:#0b1426;color:#fbfbf7;display:grid;grid-template-columns:1.5fr 1fr;align-items:center;gap:4%;padding:clamp(24px,4vw,66px);border-radius:26px}
+small{font:600 13px monospace;letter-spacing:.09em;color:#7dead3}h1,h2{line-height:1.12;letter-spacing:-.04em;text-wrap:balance}
+h1{font-size:clamp(32px,4vw,56px);margin:24px 0}section p{color:#ced9eb;margin:18px 0;line-height:1.55}
+.by,figcaption{font-size:14px}section a{color:inherit}.code{display:inline-block;padding:11px 19px;border-radius:10px;background:#8eeed6;color:#0b1426;text-decoration:none;font-weight:650;font-size:16px}
+figure{margin:0;text-align:center;min-width:0}video{display:block;width:min(230px,95%);margin:auto;border:1px solid #40506a;border-radius:22px;background:#080e1a}
+figcaption{line-height:1.45;color:#c1d0e5;margin:16px auto 0;max-width:330px}
+article{max-width:740px;width:90%;margin:60px auto}article>p:first-child{font-size:1.18em}h2{font-size:1.75em;margin:1.65em 0 .65em}
+pre{overflow:auto;white-space:pre;background:#101b30;color:#d2f6ef;font:15px/1.65 ui-monospace,monospace;border-radius:14px;padding:22px}
+p code,li code{font-size:.9em;background:#e4efed;padding:2px 4px}table{display:block;overflow:auto;border-collapse:collapse;font-size:16px}th,td{text-align:left;border-bottom:1px solid #c1c9ce;padding:10px}
+aside{margin:48px 0 28px;background:#e2f4ee;padding:22px;border-radius:14px}nav{display:grid;gap:16px;border-top:1px solid #cad3d3;padding-top:24px}
+footer{border-top:1px solid #cad3d3;font-size:14px}
+@media(max-width:720px){header{font-size:13px;gap:12px}header a:first-child{font-size:16px}section{grid-template-columns:1fr;gap:28px}body{font-size:17px}article{margin:36px auto}video{width:210px}pre{font-size:13px;padding:16px}h2{font-size:1.55em}}
+</style></head>
+<body><header><a href="/">Shabeeb Hasan</a><a href="/blog/">Blog</a><a href="/contact/">Contact ↗</a></header>
+<main><section><div><small>NATIVE UI FIELDNOTES &nbsp; / &nbsp; 20</small>
+<h1>Pause a React Native delivery animation without a jump</h1><p>Pause and resume a React Native scooter animation with requestAnimationFrame. Keep the tires, storefronts and delivery progress on one clock.</p>
+<p class="by">By <a href="/">Shabeeb Hasan</a> · <time datetime="2026-12-30">2026-12-30</time></p>
+<a class="code" href="https://github.com/shabeebhasan/native-ui-fieldnotes/tree/4309546d75e0249285fa61c145bdecad030a60a6">Get the demo code ↗</a></div>
+<figure><video controls playsinline muted preload="none" poster="demo.webp" aria-label="The React Native app runs in Expo Go on an iPhone simulator. Watch the route bar and spinning wheels." src="demo.mp4"></video>
+<figcaption>The React Native app runs in Expo Go on an iPhone simulator. Watch the route bar and spinning wheels.<br><a href="demo.webp">Full screenshot</a> · <a href="demo.mp4">Open video</a></figcaption></figure></section>
+<article><p>Try pausing a delivery animation just as a shop sign reaches the rider’s helmet. Wait five seconds and resume. If the shop has vanished, the app probably stopped drawing frames while its clock kept advancing.</p>
+<p>In Saffron, the same clock drives the road, two wheels, the rider’s scarf and a simulated order progress bar. Keeping a separate timer for each would give us five different places to get pause and resume wrong.</p>
+<h2>Keep the last visible time</h2>
+<p>The <a href="https://github.com/shabeebhasan/native-ui-fieldnotes/blob/4309546d75e0249285fa61c145bdecad030a60a6/rider/react-native/App.js">React Native example</a> stores the elapsed seconds of the last frame in a ref. A new run uses the first callback timestamp as its local origin.</p>
+<pre><code class="language-js">const base = bank.current;
+function tick(ms) {
+  start ??= ms;
+  bank.current = base + (ms - start) / 1000;
+  setTime(bank.current);
+  id = requestAnimationFrame(tick);
+}
+</code></pre>
+<p>The effect returns a cleanup function that cancels the outstanding frame request. During a pause it schedules nothing. On resume, the first callback contributes zero new seconds, so the sign stays beside the helmet.</p>
+<h2>Turn a distance into a rotation</h2>
+<p>The wheel art is 60 drawing units across. Divide the road distance by 30 to get the angle in radians. React Native accepts the rotation as a string with a unit. Here the translations already include the screen scale.</p>
+<pre><code class="language-js">transform: [
+  {translateX: x * s},
+  {translateY: y * s},
+  {rotate: angle + 'rad'}
+]
+</code></pre>
+<p>The rotation stays the same across phone widths. Doubling both the distance and the radius cancels out in the division. Scaling just the distance would make the wheels turn twice as fast.</p>
+<h2>Where this version costs time</h2>
+<p>This small example uses React state on each frame. That makes the arithmetic easy to inspect but gives the JavaScript thread work on every update. If you add a live order list, keep that list outside the animated component. Profile a release build during scrolling before choosing between this implementation and <a href="https://reactnative.dev/docs/animations">React Native’s animation APIs</a>.</p>
+<p>Watch the storefront and wheels in the clip, then try the pause test in the app. The <a href="https://shabeeb.baydot.net/blog/flutter-ticker-delivery-rider/">Flutter version</a> uses the same artwork with a different clock.</p><aside><strong>Working on a mobile app?</strong> <a href="/contact/">Tell me where it gets stuck.</a></aside>
+<nav aria-label="More in this series"><a href="/blog/compose-delivery-rider-parallax/">19 &nbsp; Build a looping delivery street with Jetpack Compose</a><a href="/blog/flutter-ticker-delivery-rider/">21 &nbsp; Drive a Flutter delivery rider with one Ticker</a></nav></article></main>
+<footer><a href="/blog/">All articles</a> · <a href="https://github.com/shabeebhasan/native-ui-fieldnotes">Native UI Fieldnotes on GitHub</a></footer></body></html>

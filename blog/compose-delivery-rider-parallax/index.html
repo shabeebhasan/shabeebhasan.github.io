@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Build a looping delivery street with Jetpack Compose | Shabeeb Hasan</title><meta name="description" content="Use Jetpack Compose graphics layers to loop two shopfronts, scroll a distant skyline and rotate a courier’s wheels from a shared frame clock.">
+<link rel="canonical" href="https://shabeeb.baydot.net/blog/compose-delivery-rider-parallax/"><meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article"><meta property="og:url" content="https://shabeeb.baydot.net/blog/compose-delivery-rider-parallax/">
+<meta property="og:title" content="Build a looping delivery street with Jetpack Compose"><meta property="og:description" content="Use Jetpack Compose graphics layers to loop two shopfronts, scroll a distant skyline and rotate a courier’s wheels from a shared frame clock.">
+<meta property="og:image" content="https://shabeeb.baydot.net/blog/compose-delivery-rider-parallax/demo.webp"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Build a looping delivery street with Jetpack Compose", "description": "Use Jetpack Compose graphics layers to loop two shopfronts, scroll a distant skyline and rotate a courier’s wheels from a shared frame clock.", "mainEntityOfPage": "https://shabeeb.baydot.net/blog/compose-delivery-rider-parallax/", "datePublished": "2026-12-30", "inLanguage": "en", "image": "https://shabeeb.baydot.net/blog/compose-delivery-rider-parallax/demo.webp", "author": {"@type": "Person", "name": "Shabeeb Hasan", "url": "https://shabeeb.baydot.net"}, "video": {"@type": "VideoObject", "name": "Build a looping delivery street with Jetpack Compose", "description": "The Android emulator shows two storefront strips passing the courier, with a slower skyline behind them.", "thumbnailUrl": "https://shabeeb.baydot.net/blog/compose-delivery-rider-parallax/demo.webp", "uploadDate": "2026-12-30T09:00:00+05:00", "contentUrl": "https://shabeeb.baydot.net/blog/compose-delivery-rider-parallax/demo.mp4"}}</script>
+<style>*{box-sizing:border-box}body{margin:0;background:#fbfbf7;color:#162138;font:18px/1.75 system-ui,-apple-system,sans-serif;overflow-wrap:anywhere}
+a{color:#175a66;text-underline-offset:.22em;text-decoration-thickness:1px}
+a:hover{color:#944325}
+header,footer,section{width:min(1120px,92%);margin:auto}
+header,footer{display:flex;align-items:center;gap:20px;padding:21px 0;font-size:15px;font-weight:600}
+header a{text-decoration:none}header a:first-child{margin-right:auto;color:#10182a;font-size:18px;letter-spacing:-.5px}
+section{background:#0b1426;color:#fbfbf7;display:grid;grid-template-columns:1.5fr 1fr;align-items:center;gap:4%;padding:clamp(24px,4vw,66px);border-radius:26px}
+small{font:600 13px monospace;letter-spacing:.09em;color:#7dead3}h1,h2{line-height:1.12;letter-spacing:-.04em;text-wrap:balance}
+h1{font-size:clamp(32px,4vw,56px);margin:24px 0}section p{color:#ced9eb;margin:18px 0;line-height:1.55}
+.by,figcaption{font-size:14px}section a{color:inherit}.code{display:inline-block;padding:11px 19px;border-radius:10px;background:#8eeed6;color:#0b1426;text-decoration:none;font-weight:650;font-size:16px}
+figure{margin:0;text-align:center;min-width:0}video{display:block;width:min(230px,95%);margin:auto;border:1px solid #40506a;border-radius:22px;background:#080e1a}
+figcaption{line-height:1.45;color:#c1d0e5;margin:16px auto 0;max-width:330px}
+article{max-width:740px;width:90%;margin:60px auto}article>p:first-child{font-size:1.18em}h2{font-size:1.75em;margin:1.65em 0 .65em}
+pre{overflow:auto;white-space:pre;background:#101b30;color:#d2f6ef;font:15px/1.65 ui-monospace,monospace;border-radius:14px;padding:22px}
+p code,li code{font-size:.9em;background:#e4efed;padding:2px 4px}table{display:block;overflow:auto;border-collapse:collapse;font-size:16px}th,td{text-align:left;border-bottom:1px solid #c1c9ce;padding:10px}
+aside{margin:48px 0 28px;background:#e2f4ee;padding:22px;border-radius:14px}nav{display:grid;gap:16px;border-top:1px solid #cad3d3;padding-top:24px}
+footer{border-top:1px solid #cad3d3;font-size:14px}
+@media(max-width:720px){header{font-size:13px;gap:12px}header a:first-child{font-size:16px}section{grid-template-columns:1fr;gap:28px}body{font-size:17px}article{margin:36px auto}video{width:210px}pre{font-size:13px;padding:16px}h2{font-size:1.55em}}
+</style></head>
+<body><header><a href="/">Shabeeb Hasan</a><a href="/blog/">Blog</a><a href="/contact/">Contact ↗</a></header>
+<main><section><div><small>NATIVE UI FIELDNOTES &nbsp; / &nbsp; 19</small>
+<h1>Build a looping delivery street with Jetpack Compose</h1><p>Use Jetpack Compose graphics layers to loop two shopfronts, scroll a distant skyline and rotate a courier’s wheels from a shared frame clock.</p>
+<p class="by">By <a href="/">Shabeeb Hasan</a> · <time datetime="2026-12-30">2026-12-30</time></p>
+<a class="code" href="https://github.com/shabeebhasan/native-ui-fieldnotes/tree/4309546d75e0249285fa61c145bdecad030a60a6">Get the demo code ↗</a></div>
+<figure><video controls playsinline muted preload="none" poster="demo.webp" aria-label="The Android emulator shows two storefront strips passing the courier, with a slower skyline behind them." src="demo.mp4"></video>
+<figcaption>The Android emulator shows two storefront strips passing the courier, with a slower skyline behind them.<br><a href="demo.webp">Full screenshot</a> · <a href="demo.mp4">Open video</a></figcaption></figure></section>
+<article><p>The easiest place to spot a broken parallax loop is the right edge of the screen. One bakery slides off the left, a blank patch appears on the right, and suddenly the whole street snaps back. Saffron avoids that gap with two copies of a single street illustration.</p>
+<h2>Lay out the strip before moving it</h2>
+<p>The scene is 390 units wide. The foreground illustration is twice that width. A child constrained to the viewport can shrink the artwork before it moves. That changes the distance between the bakeries and breaks the loop.</p>
+<p>In the <a href="https://github.com/shabeebhasan/native-ui-fieldnotes/blob/4309546d75e0249285fa61c145bdecad030a60a6/android/app/src/main/java/dev/fieldnotes/Saffron.kt">Compose implementation</a>, an unbounded wrapper lets each image take its specified size. The outer box clips the part beyond the screen.</p>
+<pre><code class="language-kotlin">repeat(2) {
+    sprite(R.drawable.street, 780, 420, 780 * it, speed = 1.0)
+}
+</code></pre>
+<p>The sprite helper places each strip using the same displacement. Inside the <a href="https://developer.android.com/develop/ui/compose/graphics/draw/modifiers">graphics layer</a>, the calculation looks like this.</p>
+<pre><code class="language-kotlin">val d = elapsed.doubleValue * 155
+translationX = ((x - d * speed % 780) * scale * density).toFloat()
+</code></pre>
+<p>At a distance of 779 units, the second copy starts one unit from the left edge. One unit later the first copy returns to zero. Because the two copies are identical, the viewer sees the next shop continue past the rider.</p>
+<h2>Give distant buildings their own speed</h2>
+<p>The skyline moves at 24 percent of street speed. Multiply by that fraction before taking the remainder. Doing it afterwards would reset the skyline whenever the foreground wraps, even though it has only travelled a fraction of its width.</p>
+<p>The tiny shop signs make a useful visual test. Follow one past the helmet and compare its motion with a rooftop behind it. Both layers move left. Only the nearer one should cover the width of the screen in about two and a half seconds.</p>
+<h2>Pause without losing the street</h2>
+<p>The frame loop lives inside a LaunchedEffect keyed by the pause flag. On resume it takes the saved time and adds only the new interval. The Android recording shows the emulator running this loop. Try pausing just before a seam and resuming after several seconds. A jump suggests the paused interval leaked into the calculation.</p>
+<p>Compare <a href="https://shabeeb.baydot.net/blog/swiftui-delivery-rider-animation/">the SwiftUI wheel calculation</a> to see how the same road distance also drives rotation.</p><aside><strong>Working on a mobile app?</strong> <a href="/contact/">Tell me where it gets stuck.</a></aside>
+<nav aria-label="More in this series"><a href="/blog/swiftui-delivery-rider-animation/">18 &nbsp; Animate a delivery scooter in SwiftUI with TimelineView</a><a href="/blog/react-native-rider-animation/">20 &nbsp; Pause a React Native delivery animation without a jump</a></nav></article></main>
+<footer><a href="/blog/">All articles</a> · <a href="https://github.com/shabeebhasan/native-ui-fieldnotes">Native UI Fieldnotes on GitHub</a></footer></body></html>

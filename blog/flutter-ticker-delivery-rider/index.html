@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Drive a Flutter delivery rider with one Ticker | Shabeeb Hasan</title><meta name="description" content="Use a Flutter Ticker and Transform.rotate to animate a delivery rider, anchor a fluttering scarf at the neck and scale a street to different phone widths.">
+<link rel="canonical" href="https://shabeeb.baydot.net/blog/flutter-ticker-delivery-rider/"><meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article"><meta property="og:url" content="https://shabeeb.baydot.net/blog/flutter-ticker-delivery-rider/">
+<meta property="og:title" content="Drive a Flutter delivery rider with one Ticker"><meta property="og:description" content="Use a Flutter Ticker and Transform.rotate to animate a delivery rider, anchor a fluttering scarf at the neck and scale a street to different phone widths.">
+<meta property="og:image" content="https://shabeeb.baydot.net/blog/flutter-ticker-delivery-rider/demo.webp"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Drive a Flutter delivery rider with one Ticker", "description": "Use a Flutter Ticker and Transform.rotate to animate a delivery rider, anchor a fluttering scarf at the neck and scale a street to different phone widths.", "mainEntityOfPage": "https://shabeeb.baydot.net/blog/flutter-ticker-delivery-rider/", "datePublished": "2026-12-30", "inLanguage": "en", "image": "https://shabeeb.baydot.net/blog/flutter-ticker-delivery-rider/demo.webp", "author": {"@type": "Person", "name": "Shabeeb Hasan", "url": "https://shabeeb.baydot.net"}, "video": {"@type": "VideoObject", "name": "Drive a Flutter delivery rider with one Ticker", "description": "The Flutter app runs on an iPhone simulator. The scarf swings around the rider’s collar.", "thumbnailUrl": "https://shabeeb.baydot.net/blog/flutter-ticker-delivery-rider/demo.webp", "uploadDate": "2026-12-30T09:00:00+05:00", "contentUrl": "https://shabeeb.baydot.net/blog/flutter-ticker-delivery-rider/demo.mp4"}}</script>
+<style>*{box-sizing:border-box}body{margin:0;background:#fbfbf7;color:#162138;font:18px/1.75 system-ui,-apple-system,sans-serif;overflow-wrap:anywhere}
+a{color:#175a66;text-underline-offset:.22em;text-decoration-thickness:1px}
+a:hover{color:#944325}
+header,footer,section{width:min(1120px,92%);margin:auto}
+header,footer{display:flex;align-items:center;gap:20px;padding:21px 0;font-size:15px;font-weight:600}
+header a{text-decoration:none}header a:first-child{margin-right:auto;color:#10182a;font-size:18px;letter-spacing:-.5px}
+section{background:#0b1426;color:#fbfbf7;display:grid;grid-template-columns:1.5fr 1fr;align-items:center;gap:4%;padding:clamp(24px,4vw,66px);border-radius:26px}
+small{font:600 13px monospace;letter-spacing:.09em;color:#7dead3}h1,h2{line-height:1.12;letter-spacing:-.04em;text-wrap:balance}
+h1{font-size:clamp(32px,4vw,56px);margin:24px 0}section p{color:#ced9eb;margin:18px 0;line-height:1.55}
+.by,figcaption{font-size:14px}section a{color:inherit}.code{display:inline-block;padding:11px 19px;border-radius:10px;background:#8eeed6;color:#0b1426;text-decoration:none;font-weight:650;font-size:16px}
+figure{margin:0;text-align:center;min-width:0}video{display:block;width:min(230px,95%);margin:auto;border:1px solid #40506a;border-radius:22px;background:#080e1a}
+figcaption{line-height:1.45;color:#c1d0e5;margin:16px auto 0;max-width:330px}
+article{max-width:740px;width:90%;margin:60px auto}article>p:first-child{font-size:1.18em}h2{font-size:1.75em;margin:1.65em 0 .65em}
+pre{overflow:auto;white-space:pre;background:#101b30;color:#d2f6ef;font:15px/1.65 ui-monospace,monospace;border-radius:14px;padding:22px}
+p code,li code{font-size:.9em;background:#e4efed;padding:2px 4px}table{display:block;overflow:auto;border-collapse:collapse;font-size:16px}th,td{text-align:left;border-bottom:1px solid #c1c9ce;padding:10px}
+aside{margin:48px 0 28px;background:#e2f4ee;padding:22px;border-radius:14px}nav{display:grid;gap:16px;border-top:1px solid #cad3d3;padding-top:24px}
+footer{border-top:1px solid #cad3d3;font-size:14px}
+@media(max-width:720px){header{font-size:13px;gap:12px}header a:first-child{font-size:16px}section{grid-template-columns:1fr;gap:28px}body{font-size:17px}article{margin:36px auto}video{width:210px}pre{font-size:13px;padding:16px}h2{font-size:1.55em}}
+</style></head>
+<body><header><a href="/">Shabeeb Hasan</a><a href="/blog/">Blog</a><a href="/contact/">Contact ↗</a></header>
+<main><section><div><small>NATIVE UI FIELDNOTES &nbsp; / &nbsp; 21</small>
+<h1>Drive a Flutter delivery rider with one Ticker</h1><p>Use a Flutter Ticker and Transform.rotate to animate a delivery rider, anchor a fluttering scarf at the neck and scale a street to different phone widths.</p>
+<p class="by">By <a href="/">Shabeeb Hasan</a> · <time datetime="2026-12-30">2026-12-30</time></p>
+<a class="code" href="https://github.com/shabeebhasan/native-ui-fieldnotes/tree/4309546d75e0249285fa61c145bdecad030a60a6">Get the demo code ↗</a></div>
+<figure><video controls playsinline muted preload="none" poster="demo.webp" aria-label="The Flutter app runs on an iPhone simulator. The scarf swings around the rider’s collar." src="demo.mp4"></video>
+<figcaption>The Flutter app runs on an iPhone simulator. The scarf swings around the rider’s collar.<br><a href="demo.webp">Full screenshot</a> · <a href="demo.mp4">Open video</a></figcaption></figure></section>
+<article><p>In the Saffron delivery screen the scooter hardly moves across the phone. Yet it looks like it’s travelling through town. The street moves past the wheels, the skyline drifts more slowly and the scarf flutters behind the helmet.</p>
+<p>The useful part of this trick is that you can stop every moving piece with one tap. Open the <a href="https://github.com/shabeebhasan/native-ui-fieldnotes/blob/4309546d75e0249285fa61c145bdecad030a60a6/rider/flutter/lib/main.dart">Flutter source</a> and follow the seconds value from the ticker to the drawing code.</p>
+<h2>Count elapsed time instead of frames</h2>
+<p>Flutter’s <a href="https://api.flutter.dev/flutter/scheduler/Ticker-class.html">Ticker</a> supplies elapsed time while it runs. This example uses SingleTickerProviderStateMixin and creates the ticker once in initState.</p>
+<pre><code class="language-dart">clock = createTicker((elapsed) {
+  setState(() =&gt; seconds = bank + elapsed.inMicroseconds / 1e6);
+})..start();
+</code></pre>
+<p>When the rider stops, save the current seconds in bank and call stop. The next start begins a fresh interval. The stored value keeps the wheels from snapping to their initial angle. Dispose of the ticker before calling the parent state’s dispose method.</p>
+<h2>Choose where each part pivots</h2>
+<p>The scarf and tires share a small layer helper. A tire rotates around its center. The scarf needs to turn around its attachment point at the rider’s neck. Its drawing extends to the left, so the pivot belongs on the right.</p>
+<pre><code class="language-dart">alignment: name == 'scarf'
+    ? Alignment.centerRight
+    : Alignment.center,
+</code></pre>
+<p>Look at the trailing tip of the red scarf in the clip. It moves farther than the end tucked into the jacket. Switching the pivot to the center makes both ends wave, and the collar can appear to come loose.</p>
+<h2>Test a different width</h2>
+<p>The entire street sits in a fixed 390 by 420 drawing area inside a FittedBox. The order details below it are regular Flutter widgets. Compare two phone widths and check that both wheels still meet the road while the order label remains readable.</p>
+<p>The progress bar loops for demonstration purposes. In a real delivery app, arrival estimates should come from order updates. The <a href="https://shabeeb.baydot.net/blog/react-native-rider-animation/">React Native example</a> shows the equivalent timing calculation with frame callbacks.</p><aside><strong>Working on a mobile app?</strong> <a href="/contact/">Tell me where it gets stuck.</a></aside>
+<nav aria-label="More in this series"><a href="/blog/react-native-rider-animation/">20 &nbsp; Pause a React Native delivery animation without a jump</a><a href="/blog/swiftui-liquid-glass-compose-mini-player/">01 &nbsp; Liquid Glass in SwiftUI and a sharp mini player in Compose</a></nav></article></main>
+<footer><a href="/blog/">All articles</a> · <a href="https://github.com/shabeebhasan/native-ui-fieldnotes">Native UI Fieldnotes on GitHub</a></footer></body></html>
