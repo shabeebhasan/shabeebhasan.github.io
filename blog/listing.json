@@ -1,6 +1,13 @@
 {
  "items": [
   {
+   "title": "Fix Select all in Jetpack Compose when some rows are disabled",
+   "excerpt": "Build a Compose TriStateCheckbox that skips sold-out seats. Keep partial selection, the count and bulk taps in sync even when every row is disabled.",
+   "image": "/blog/compose-select-all-tristate-checkbox/demo.webp",
+   "url": "/blog/compose-select-all-tristate-checkbox/",
+   "category": "mobile"
+  },
+  {
    "title": "Keep a SwiftUI price steady when it gains a digit",
    "excerpt": "Fix a shifting SwiftUI checkout total at the $99 to $110 boundary using monospaced digits, a trailing overlay and an optional numeric text transition.",
    "image": "/blog/swiftui-stable-price-numeric-text/demo.webp",

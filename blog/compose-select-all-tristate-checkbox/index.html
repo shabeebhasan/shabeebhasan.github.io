@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fix Select all in Jetpack Compose when some rows are disabled | Shabeeb Hasan</title><meta name="description" content="Build a Compose TriStateCheckbox that skips sold-out seats. Keep partial selection, the count and bulk taps in sync even when every row is disabled.">
+<link rel="canonical" href="https://shabeeb.baydot.net/blog/compose-select-all-tristate-checkbox/"><meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article"><meta property="og:url" content="https://shabeeb.baydot.net/blog/compose-select-all-tristate-checkbox/">
+<meta property="og:title" content="Fix Select all in Jetpack Compose when some rows are disabled"><meta property="og:description" content="Build a Compose TriStateCheckbox that skips sold-out seats. Keep partial selection, the count and bulk taps in sync even when every row is disabled.">
+<meta property="og:image" content="https://shabeeb.baydot.net/blog/compose-select-all-tristate-checkbox/demo.webp"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Fix Select all in Jetpack Compose when some rows are disabled", "description": "Build a Compose TriStateCheckbox that skips sold-out seats. Keep partial selection, the count and bulk taps in sync even when every row is disabled.", "mainEntityOfPage": "https://shabeeb.baydot.net/blog/compose-select-all-tristate-checkbox/", "datePublished": "2026-12-31", "inLanguage": "en", "image": "https://shabeeb.baydot.net/blog/compose-select-all-tristate-checkbox/demo.webp", "author": {"@type": "Person", "name": "Shabeeb Hasan", "url": "https://shabeeb.baydot.net"}, "video": {"@type": "VideoObject", "name": "Fix Select all in Jetpack Compose when some rows are disabled", "description": "The Android emulator shows partial, full and empty selections. Seat C3 stays sold out as the other three seats change.", "thumbnailUrl": "https://shabeeb.baydot.net/blog/compose-select-all-tristate-checkbox/demo.webp", "uploadDate": "2026-12-31T09:00:00+05:00", "contentUrl": "https://shabeeb.baydot.net/blog/compose-select-all-tristate-checkbox/demo.mp4"}}</script>
+<style>*{box-sizing:border-box}body{margin:0;background:#fbfbf7;color:#162138;font:18px/1.75 system-ui,-apple-system,sans-serif;overflow-wrap:anywhere}
+a{color:#175a66;text-underline-offset:.22em;text-decoration-thickness:1px}
+a:hover{color:#944325}
+header,footer,section{width:min(1120px,92%);margin:auto}
+header,footer{display:flex;align-items:center;gap:20px;padding:21px 0;font-size:15px;font-weight:600}
+header a{text-decoration:none}header a:first-child{margin-right:auto;color:#10182a;font-size:18px;letter-spacing:-.5px}
+section{background:#0b1426;color:#fbfbf7;display:grid;grid-template-columns:1.5fr 1fr;align-items:center;gap:4%;padding:clamp(24px,4vw,66px);border-radius:26px}
+small{font:600 13px monospace;letter-spacing:.09em;color:#7dead3}h1,h2{line-height:1.12;letter-spacing:-.04em;text-wrap:balance}
+h1{font-size:clamp(32px,4vw,56px);margin:24px 0}section p{color:#ced9eb;margin:18px 0;line-height:1.55}
+.by,figcaption{font-size:14px}section a{color:inherit}.code{display:inline-block;padding:11px 19px;border-radius:10px;background:#8eeed6;color:#0b1426;text-decoration:none;font-weight:650;font-size:16px}
+figure{margin:0;text-align:center;min-width:0}video{display:block;width:min(230px,95%);margin:auto;border:1px solid #40506a;border-radius:22px;background:#080e1a}
+figcaption{line-height:1.45;color:#c1d0e5;margin:16px auto 0;max-width:330px}
+article{max-width:740px;width:90%;margin:60px auto}article>p:first-child{font-size:1.18em}h2{font-size:1.75em;margin:1.65em 0 .65em}
+pre{overflow:auto;white-space:pre;background:#101b30;color:#d2f6ef;font:15px/1.65 ui-monospace,monospace;border-radius:14px;padding:22px}
+p code,li code{font-size:.9em;background:#e4efed;padding:2px 4px}table{display:block;overflow:auto;border-collapse:collapse;font-size:16px}th,td{text-align:left;border-bottom:1px solid #c1c9ce;padding:10px}
+aside{margin:48px 0 28px;background:#e2f4ee;padding:22px;border-radius:14px}nav{display:grid;gap:16px;border-top:1px solid #cad3d3;padding-top:24px}
+footer{border-top:1px solid #cad3d3;font-size:14px}
+@media(max-width:720px){header{font-size:13px;gap:12px}header a:first-child{font-size:16px}section{grid-template-columns:1fr;gap:28px}body{font-size:17px}article{margin:36px auto}video{width:210px}pre{font-size:13px;padding:16px}h2{font-size:1.55em}}
+</style></head>
+<body><header><a href="/">Shabeeb Hasan</a><a href="/blog/">Blog</a><a href="/contact/">Contact ↗</a></header>
+<main><section><div><small>NATIVE UI FIELDNOTES &nbsp; / &nbsp; 24</small>
+<h1>Fix Select all in Jetpack Compose when some rows are disabled</h1><p>Build a Compose TriStateCheckbox that skips sold-out seats. Keep partial selection, the count and bulk taps in sync even when every row is disabled.</p>
+<p class="by">By <a href="/">Shabeeb Hasan</a> · <time datetime="2026-12-31">2026-12-31</time></p>
+<a class="code" href="https://github.com/shabeebhasan/native-ui-fieldnotes/tree/0b009be6b1581dbf5c98ae54c219333bc3ca3302">Get the demo code ↗</a></div>
+<figure><video controls playsinline muted preload="none" poster="demo.webp" aria-label="The Android emulator shows partial, full and empty selections. Seat C3 stays sold out as the other three seats change." src="demo.mp4"></video>
+<figcaption>The Android emulator shows partial, full and empty selections. Seat C3 stays sold out as the other three seats change.<br><a href="demo.webp">Full screenshot</a> · <a href="demo.mp4">Open video</a></figcaption></figure></section>
+<article><p>Four seats are visible in row C. Seat C3 has already sold. You tap Select all, three seats light up, and the parent checkbox still shows a dash. What else can you select?</p>
+<p>The bug is in the denominator. A check like <code>selected.size == seats.size</code> expects four selections from three controls. Worse, copying all four IDs into the order would make the check pass while quietly adding a sold seat.</p>
+<h2>Start with the IDs the user can act on</h2>
+<p>In this demo the available set contains C1, C2 and C4. Intersect the requested selection with that set before computing the parent state. The same set defines the result of a bulk tap.</p>
+<pre><code class="language-kotlin">private class SeatSelection(val available: Set&lt;String&gt;, requested: Set&lt;String&gt;) {
+    val selected = requested intersect available
+    val state = when {
+        selected.isEmpty() -&gt; ToggleableState.Off
+        selected == available -&gt; ToggleableState.On
+        else -&gt; ToggleableState.Indeterminate
+    }
+
+    fun toggleAll(): Set&lt;String&gt; =
+        if (state == ToggleableState.On) emptySet() else available
+}
+</code></pre>
+<p>The first branch matters when the entire row sells out. Two empty sets compare equal. Checking equality first would show a tick on a disabled control. With one or two seats picked, the dash means a tap will complete the selection. A tap on a full selection clears it.</p>
+<h2>Make the whole row one control</h2>
+<p>Keep the requested IDs in Compose state and rebuild the small selection model when the screen recomposes. The parent gets its value directly from the model. This leaves no separate Boolean to update after every child tap.</p>
+<pre><code class="language-kotlin">var picked by remember { mutableStateOf(emptySet&lt;String&gt;()) }
+val selection = SeatSelection(available, picked)
+
+Row(
+    Modifier.triStateToggleable(
+        state = selection.state,
+        enabled = available.isNotEmpty(),
+        role = Role.Checkbox,
+        onClick = { picked = selection.toggleAll() }
+    ).heightIn(min = 62.dp)
+) {
+    TriStateCheckbox(
+        state = selection.state,
+        onClick = null,
+        enabled = available.isNotEmpty()
+    )
+    Text(&quot;Select all available&quot;)
+}
+</code></pre>
+<p>The row handles the action and the checkbox draws the state. Each child uses the two-state equivalent, with a null change listener on the visual checkbox. See the <a href="https://developer.android.com/develop/ui/compose/components/checkbox">Material checkbox guide</a> and <a href="https://developer.android.com/develop/ui/compose/accessibility/api-defaults">Compose accessibility defaults</a> for the interaction pattern.</p>
+<h2>Check the dash, the tick and the empty row</h2>
+<p>The emulator recording shows the count move from zero to one, then three, two and back to three. Watch C3 stay orange while the parent changes. I also tested the compiled selection model with all 16 availability patterns crossed with all 16 requested selections. All 256 combinations passed, including stale seat IDs and a fully sold row.</p>
+<p>Open <a href="https://github.com/shabeebhasan/native-ui-fieldnotes/blob/0b009be6b1581dbf5c98ae54c219333bc3ca3302/android/app/src/main/java/dev/fieldnotes/Studies.kt#L321">the seat study</a> and select C1. Tap the parent label to reach three. Clear C2 to bring back the dash. Tap the parent twice to clear everything. C3 should stay sold throughout. With TalkBack enabled, check for a single focus stop per selectable row and listen for the partial state.</p>
+<p>The sample targets Android API 26 and up and keeps selection in memory. A checkout with live inventory needs a policy for seats that disappear and return. Reconcile stored IDs on each inventory update if an expired selection should stay gone. Revalidate the final order on the server before taking payment.</p><aside><strong>Working on a mobile app?</strong> <a href="/contact/">Tell me where it gets stuck.</a></aside>
+<nav aria-label="More in this series"><a href="/blog/swiftui-stable-price-numeric-text/">23 &nbsp; Keep a SwiftUI price steady when it gains a digit</a><a href="/blog/swiftui-liquid-glass-compose-mini-player/">01 &nbsp; Liquid Glass in SwiftUI and a sharp mini player in Compose</a></nav></article></main>
+<footer><a href="/blog/">All articles</a> · <a href="https://github.com/shabeebhasan/native-ui-fieldnotes">Native UI Fieldnotes on GitHub</a></footer></body></html>
