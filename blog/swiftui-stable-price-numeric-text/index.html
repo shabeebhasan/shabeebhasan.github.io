@@ -1,0 +1,66 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Keep a SwiftUI price steady when it gains a digit | Shabeeb Hasan</title><meta name="description" content="Fix a shifting SwiftUI checkout total at the $99 to $110 boundary using monospaced digits, a trailing overlay and an optional numeric text transition.">
+<link rel="canonical" href="https://shabeeb.baydot.net/blog/swiftui-stable-price-numeric-text/"><meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article"><meta property="og:url" content="https://shabeeb.baydot.net/blog/swiftui-stable-price-numeric-text/">
+<meta property="og:title" content="Keep a SwiftUI price steady when it gains a digit"><meta property="og:description" content="Fix a shifting SwiftUI checkout total at the $99 to $110 boundary using monospaced digits, a trailing overlay and an optional numeric text transition.">
+<meta property="og:image" content="https://shabeeb.baydot.net/blog/swiftui-stable-price-numeric-text/demo.webp"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Keep a SwiftUI price steady when it gains a digit", "description": "Fix a shifting SwiftUI checkout total at the $99 to $110 boundary using monospaced digits, a trailing overlay and an optional numeric text transition.", "mainEntityOfPage": "https://shabeeb.baydot.net/blog/swiftui-stable-price-numeric-text/", "datePublished": "2026-12-31", "inLanguage": "en", "image": "https://shabeeb.baydot.net/blog/swiftui-stable-price-numeric-text/demo.webp", "author": {"@type": "Person", "name": "Shabeeb Hasan", "url": "https://shabeeb.baydot.net"}, "video": {"@type": "VideoObject", "name": "Keep a SwiftUI price steady when it gains a digit", "description": "The iPhone simulator shows $99 and $110 in both layouts. The gap beside the orange line changes in Centered mode.", "thumbnailUrl": "https://shabeeb.baydot.net/blog/swiftui-stable-price-numeric-text/demo.webp", "uploadDate": "2026-12-31T09:00:00+05:00", "contentUrl": "https://shabeeb.baydot.net/blog/swiftui-stable-price-numeric-text/demo.mp4"}}</script>
+<style>*{box-sizing:border-box}body{margin:0;background:#fbfbf7;color:#162138;font:18px/1.75 system-ui,-apple-system,sans-serif;overflow-wrap:anywhere}
+a{color:#175a66;text-underline-offset:.22em;text-decoration-thickness:1px}
+a:hover{color:#944325}
+header,footer,section{width:min(1120px,92%);margin:auto}
+header,footer{display:flex;align-items:center;gap:20px;padding:21px 0;font-size:15px;font-weight:600}
+header a{text-decoration:none}header a:first-child{margin-right:auto;color:#10182a;font-size:18px;letter-spacing:-.5px}
+section{background:#0b1426;color:#fbfbf7;display:grid;grid-template-columns:1.5fr 1fr;align-items:center;gap:4%;padding:clamp(24px,4vw,66px);border-radius:26px}
+small{font:600 13px monospace;letter-spacing:.09em;color:#7dead3}h1,h2{line-height:1.12;letter-spacing:-.04em;text-wrap:balance}
+h1{font-size:clamp(32px,4vw,56px);margin:24px 0}section p{color:#ced9eb;margin:18px 0;line-height:1.55}
+.by,figcaption{font-size:14px}section a{color:inherit}.code{display:inline-block;padding:11px 19px;border-radius:10px;background:#8eeed6;color:#0b1426;text-decoration:none;font-weight:650;font-size:16px}
+figure{margin:0;text-align:center;min-width:0}video{display:block;width:min(230px,95%);margin:auto;border:1px solid #40506a;border-radius:22px;background:#080e1a}
+figcaption{line-height:1.45;color:#c1d0e5;margin:16px auto 0;max-width:330px}
+article{max-width:740px;width:90%;margin:60px auto}article>p:first-child{font-size:1.18em}h2{font-size:1.75em;margin:1.65em 0 .65em}
+pre{overflow:auto;white-space:pre;background:#101b30;color:#d2f6ef;font:15px/1.65 ui-monospace,monospace;border-radius:14px;padding:22px}
+p code,li code{font-size:.9em;background:#e4efed;padding:2px 4px}table{display:block;overflow:auto;border-collapse:collapse;font-size:16px}th,td{text-align:left;border-bottom:1px solid #c1c9ce;padding:10px}
+aside{margin:48px 0 28px;background:#e2f4ee;padding:22px;border-radius:14px}nav{display:grid;gap:16px;border-top:1px solid #cad3d3;padding-top:24px}
+footer{border-top:1px solid #cad3d3;font-size:14px}
+@media(max-width:720px){header{font-size:13px;gap:12px}header a:first-child{font-size:16px}section{grid-template-columns:1fr;gap:28px}body{font-size:17px}article{margin:36px auto}video{width:210px}pre{font-size:13px;padding:16px}h2{font-size:1.55em}}
+</style></head>
+<body><header><a href="/">Shabeeb Hasan</a><a href="/blog/">Blog</a><a href="/contact/">Contact ↗</a></header>
+<main><section><div><small>NATIVE UI FIELDNOTES &nbsp; / &nbsp; 23</small>
+<h1>Keep a SwiftUI price steady when it gains a digit</h1><p>Fix a shifting SwiftUI checkout total at the $99 to $110 boundary using monospaced digits, a trailing overlay and an optional numeric text transition.</p>
+<p class="by">By <a href="/">Shabeeb Hasan</a> · <time datetime="2026-12-31">2026-12-31</time></p>
+<a class="code" href="https://github.com/shabeebhasan/native-ui-fieldnotes/tree/49924ee5f9881534523392bc4529559f31949f47">Get the demo code ↗</a></div>
+<figure><video controls playsinline muted preload="none" poster="demo.webp" aria-label="The iPhone simulator shows $99 and $110 in both layouts. The gap beside the orange line changes in Centered mode." src="demo.mp4"></video>
+<figcaption>The iPhone simulator shows $99 and $110 in both layouts. The gap beside the orange line changes in Centered mode.<br><a href="demo.webp">Full screenshot</a> · <a href="demo.mp4">Open video</a></figcaption></figure></section>
+<article><p>Nine cinema tickets cost $99. Add one more and the total reads $110. If the price sits in the middle of a checkout card, its right edge suddenly moves. A customer comparing the two amounts has to find the units column again.</p>
+<p>The orange line in this study gives your eye a reference. Watch the gap between the last digit and the line as the quantity changes. Both versions use the same typeface and the same column width. The difference is where the number sits inside that column.</p>
+<h2>Give the total a predictable width</h2>
+<p><a href="https://developer.apple.com/documentation/swiftui/view/monospaceddigit%28%29">monospacedDigit()</a> gives the digits equal advances. That helps with changes such as $110 to $121. Crossing from two digits to three still adds one digit of width.</p>
+<p>The ticket counter has a useful constraint. Each ticket costs eleven dollars and the stepper stops at twelve. The widest price needs a dollar sign and three digits. Let SwiftUI measure a representative string in the actual font, hide it and place the real value against its trailing edge.</p>
+<pre><code class="language-swift">struct TicketPrice: View {
+    let total: Int
+
+    var body: some View {
+        Text(&quot;$132&quot;).hidden().accessibilityHidden(true)
+            .overlay(alignment: .trailing) {
+                Text(&quot;$\(total)&quot;)
+            }
+            .font(.system(size: 68, weight: .bold, design: .rounded))
+            .monospacedDigit()
+            .lineLimit(1)
+            .minimumScaleFactor(0.6)
+    }
+}
+</code></pre>
+<p>The hidden text determines the space that the parent sees. Its accessibility modifier belongs before the overlay so the live price remains available to VoiceOver. Apply the font after the overlay so both texts inherit the same metrics.</p>
+<h2>Animate the value separately</h2>
+<p>On iOS 17 or later, the reserved version adds these modifiers to the visible text when Reduce Motion is off.</p>
+<pre><code class="language-swift">.contentTransition(.numericText(value: Double(total)))
+.animation(.easeInOut(duration: 0.35), value: total)
+</code></pre>
+<p>SwiftUI uses the change in the <a href="https://developer.apple.com/documentation/swiftui/contenttransition/numerictext%28value%3A%29">numeric value</a> to choose the direction of the transition. The layout also works with an immediate update, which the demo uses on iOS 16 and when Reduce Motion is enabled.</p>
+<h2>Test the boundary in both directions</h2>
+<p>Open <a href="https://github.com/shabeebhasan/native-ui-fieldnotes/blob/49924ee5f9881534523392bc4529559f31949f47/ios/Fieldnotes/FieldnotesApp.swift#L644">the interactive ticket study</a>. Start at nine tickets, tap plus, then minus. Repeat in Reserved mode. Compare the settled frames against the orange line. Check one and twelve tickets as well. The counter should stop at $11 and $132.</p>
+<p>For a real store, generate the sample with the same currency formatter as the visible amount. Include taxes, fractions, grouping and the longest permitted discount. A fixed sample only works while the range stays bounded. On a narrow screen with large text, give the amount its own row before shrinking the type.</p><aside><strong>Working on a mobile app?</strong> <a href="/contact/">Tell me where it gets stuck.</a></aside>
+<nav aria-label="More in this series"><a href="/blog/swiftui-vs-compose-vs-react-native-vs-flutter/">22 &nbsp; SwiftUI vs Compose vs React Native vs Flutter for animation</a><a href="/blog/swiftui-liquid-glass-compose-mini-player/">01 &nbsp; Liquid Glass in SwiftUI and a sharp mini player in Compose</a></nav></article></main>
+<footer><a href="/blog/">All articles</a> · <a href="https://github.com/shabeebhasan/native-ui-fieldnotes">Native UI Fieldnotes on GitHub</a></footer></body></html>

@@ -1,6 +1,13 @@
 {
  "items": [
   {
+   "title": "Keep a SwiftUI price steady when it gains a digit",
+   "excerpt": "Fix a shifting SwiftUI checkout total at the $99 to $110 boundary using monospaced digits, a trailing overlay and an optional numeric text transition.",
+   "image": "/blog/swiftui-stable-price-numeric-text/demo.webp",
+   "url": "/blog/swiftui-stable-price-numeric-text/",
+   "category": "mobile"
+  },
+  {
    "title": "SwiftUI vs Compose vs React Native vs Flutter for animation",
    "excerpt": "Compare the same delivery animation in four mobile frameworks, inspect frame changes and reproduce a 35.95% reduction in raw sprite storage.",
    "image": "/blog/swiftui-vs-compose-vs-react-native-vs-flutter/demo.webp",
