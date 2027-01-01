@@ -1,6 +1,13 @@
 {
  "items": [
   {
+   "title": "Fix a Jetpack Compose progress bar stuck at zero until the last file",
+   "excerpt": "Compare integer and floating-point division in a Kotlin photo import. Fix a Compose progress bar that jumps to 100% and handle an empty queue safely.",
+   "image": "/blog/compose-progress-stuck-at-zero/demo.webp",
+   "url": "/blog/compose-progress-stuck-at-zero/",
+   "category": "mobile"
+  },
+  {
    "title": "Fix the wrong year in SwiftUI dates with yyyy instead of YYYY",
    "excerpt": "Reproduce a SwiftUI receipt that prints 2026 on January 1, 2027. Compare calendar and week years with DateFormatter and test both sides of New Year.",
    "image": "/blog/swiftui-dateformatter-wrong-year/demo.webp",

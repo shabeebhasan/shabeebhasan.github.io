@@ -1,0 +1,66 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fix a Jetpack Compose progress bar stuck at zero until the last file | Shabeeb Hasan</title><meta name="description" content="Compare integer and floating-point division in a Kotlin photo import. Fix a Compose progress bar that jumps to 100% and handle an empty queue safely.">
+<link rel="canonical" href="https://shabeeb.baydot.net/blog/compose-progress-stuck-at-zero/"><meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article"><meta property="og:url" content="https://shabeeb.baydot.net/blog/compose-progress-stuck-at-zero/">
+<meta property="og:title" content="Fix a Jetpack Compose progress bar stuck at zero until the last file"><meta property="og:description" content="Compare integer and floating-point division in a Kotlin photo import. Fix a Compose progress bar that jumps to 100% and handle an empty queue safely.">
+<meta property="og:image" content="https://shabeeb.baydot.net/blog/compose-progress-stuck-at-zero/demo.webp"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Fix a Jetpack Compose progress bar stuck at zero until the last file", "description": "Compare integer and floating-point division in a Kotlin photo import. Fix a Compose progress bar that jumps to 100% and handle an empty queue safely.", "mainEntityOfPage": "https://shabeeb.baydot.net/blog/compose-progress-stuck-at-zero/", "datePublished": "2027-01-01", "inLanguage": "en", "image": "https://shabeeb.baydot.net/blog/compose-progress-stuck-at-zero/demo.webp", "author": {"@type": "Person", "name": "Shabeeb Hasan", "url": "https://shabeeb.baydot.net"}, "video": {"@type": "VideoObject", "name": "Fix a Jetpack Compose progress bar stuck at zero until the last file", "description": "The Android emulator shows the same import count driving two progress bars. At three of five files, only the lower bar reads 60%.", "thumbnailUrl": "https://shabeeb.baydot.net/blog/compose-progress-stuck-at-zero/demo.webp", "uploadDate": "2027-01-01T09:00:00+05:00", "contentUrl": "https://shabeeb.baydot.net/blog/compose-progress-stuck-at-zero/demo.mp4"}}</script>
+<style>*{box-sizing:border-box}body{margin:0;background:#fbfbf7;color:#162138;font:18px/1.75 system-ui,-apple-system,sans-serif;overflow-wrap:anywhere}
+a{color:#175a66;text-underline-offset:.22em;text-decoration-thickness:1px}
+a:hover{color:#944325}
+header,footer,section{width:min(1120px,92%);margin:auto}
+header,footer{display:flex;align-items:center;gap:20px;padding:21px 0;font-size:15px;font-weight:600}
+header a{text-decoration:none}header a:first-child{margin-right:auto;color:#10182a;font-size:18px;letter-spacing:-.5px}
+section{background:#0b1426;color:#fbfbf7;display:grid;grid-template-columns:1.5fr 1fr;align-items:center;gap:4%;padding:clamp(24px,4vw,66px);border-radius:26px}
+small{font:600 13px monospace;letter-spacing:.09em;color:#7dead3}h1,h2{line-height:1.12;letter-spacing:-.04em;text-wrap:balance}
+h1{font-size:clamp(32px,4vw,56px);margin:24px 0}section p{color:#ced9eb;margin:18px 0;line-height:1.55}
+.by,figcaption{font-size:14px}section a{color:inherit}.code{display:inline-block;padding:11px 19px;border-radius:10px;background:#8eeed6;color:#0b1426;text-decoration:none;font-weight:650;font-size:16px}
+figure{margin:0;text-align:center;min-width:0}video{display:block;width:min(230px,95%);margin:auto;border:1px solid #40506a;border-radius:22px;background:#080e1a}
+figcaption{line-height:1.45;color:#c1d0e5;margin:16px auto 0;max-width:330px}
+article{max-width:740px;width:90%;margin:60px auto}article>p:first-child{font-size:1.18em}h2{font-size:1.75em;margin:1.65em 0 .65em}
+pre{overflow:auto;white-space:pre;background:#101b30;color:#d2f6ef;font:15px/1.65 ui-monospace,monospace;border-radius:14px;padding:22px}
+p code,li code{font-size:.9em;background:#e4efed;padding:2px 4px}table{display:block;overflow:auto;border-collapse:collapse;font-size:16px}th,td{text-align:left;border-bottom:1px solid #c1c9ce;padding:10px}
+aside{margin:48px 0 28px;background:#e2f4ee;padding:22px;border-radius:14px}nav{display:grid;gap:16px;border-top:1px solid #cad3d3;padding-top:24px}
+footer{border-top:1px solid #cad3d3;font-size:14px}
+@media(max-width:720px){header{font-size:13px;gap:12px}header a:first-child{font-size:16px}section{grid-template-columns:1fr;gap:28px}body{font-size:17px}article{margin:36px auto}video{width:210px}pre{font-size:13px;padding:16px}h2{font-size:1.55em}}
+</style></head>
+<body><header><a href="/">Shabeeb Hasan</a><a href="/blog/">Blog</a><a href="/contact/">Contact ↗</a></header>
+<main><section><div><small>NATIVE UI FIELDNOTES &nbsp; / &nbsp; 26</small>
+<h1>Fix a Jetpack Compose progress bar stuck at zero until the last file</h1><p>Compare integer and floating-point division in a Kotlin photo import. Fix a Compose progress bar that jumps to 100% and handle an empty queue safely.</p>
+<p class="by">By <a href="/">Shabeeb Hasan</a> · <time datetime="2027-01-01">2027-01-01</time></p>
+<a class="code" href="https://github.com/shabeebhasan/native-ui-fieldnotes/tree/27a7e39ccd74991f6ed287149cec19f5449d8c64">Get the demo code ↗</a></div>
+<figure><video controls playsinline muted preload="none" poster="demo.webp" aria-label="The Android emulator shows the same import count driving two progress bars. At three of five files, only the lower bar reads 60%." src="demo.mp4"></video>
+<figcaption>The Android emulator shows the same import count driving two progress bars. At three of five files, only the lower bar reads 60%.<br><a href="demo.webp">Full screenshot</a> · <a href="demo.mp4">Open video</a></figcaption></figure></section>
+<article><p>Three photos have finished importing. The counter says “3 of 5” and the progress bar still reads 0%. Then the last photo finishes and the bar jumps straight to 100%.</p>
+<p>If the counter is already changing, check the number you pass to the bar before you change how the screen observes state. The emulator demo puts two Material 3 indicators under the same five files. The only difference in their values is where the conversion to <code>Float</code> happens.</p>
+<h2>Inspect the division first</h2>
+<pre><code class="language-kotlin">val done = 3
+val total = 5
+
+val late = (done / total).toFloat() // 0.0
+val fraction = done.toFloat() / total // 0.6
+</code></pre>
+<p>With two integer operands, <a href="https://kotlinlang.org/docs/numbers.html#integer-division">Kotlin discards the fractional part</a>. By the time the first line calls <code>toFloat()</code>, the division has already produced zero. Converting either operand before dividing preserves the fraction.</p>
+<p>The <a href="https://developer.android.com/develop/ui/compose/components/progress">Compose progress indicator</a> takes a value from zero to one. Pass the fraction to the bar. Multiply by 100 only when building the percentage label.</p>
+<h2>Decide what an empty batch means</h2>
+<p>Here an empty queue means there is no import to show. Check that case before division. The following is the working path from the <a href="https://github.com/shabeebhasan/native-ui-fieldnotes/blob/27a7e39ccd74991f6ed287149cec19f5449d8c64/android/app/src/main/java/dev/fieldnotes/Studies.kt#L413">interactive import study</a>, reduced to a single indicator.</p>
+<pre><code class="language-kotlin">@Composable
+fun ImportBar(done: Int, total: Int) {
+    if (total &lt;= 0) {
+        Text(&quot;No files queued&quot;)
+        return
+    }
+    val count = done.coerceIn(0, total)
+    val fraction = count.toFloat() / total
+    LinearProgressIndicator(progress = { fraction })
+}
+</code></pre>
+<p>Clamping protects the display if a late callback arrives after the batch shrinks. Investigate repeated completions in the worker as well. A full bar alone cannot establish that every file was imported exactly once.</p>
+<p>An active transfer with an unknown total needs a different treatment. Use the <a href="https://developer.android.com/develop/ui/compose/quick-guides/content/create-progress-indicator">indeterminate indicator</a> while waiting for the total. If file sizes vary widely, decide whether the label should describe file count or bytes transferred.</p>
+<h2>Test a middle step and the last step</h2>
+<p>The emulator recording simulates file completions. At three files, compare 0% with 60%. At five, both indicators read 100%. A test that checks only the final frame will pass with either calculation.</p>
+<p>Try <strong>Undo</strong> after completion, then <strong>Empty queue</strong> and <strong>Load five files</strong>. The new batch should begin at zero. I checked the compiled calculation against 5,560 input pairs, including negative counts, empty queues and counts above the total.</p>
+<p>The demo app supports Android API 26 and later and uses the Material 3 lambda overload. The file counter is local sample state. For a real import, read completed work from the process that owns it.</p><aside><strong>Working on a mobile app?</strong> <a href="/contact/">Tell me where it gets stuck.</a></aside>
+<nav aria-label="More in this series"><a href="/blog/swiftui-dateformatter-wrong-year/">25 &nbsp; Fix the wrong year in SwiftUI dates with yyyy instead of YYYY</a><a href="/blog/swiftui-liquid-glass-compose-mini-player/">01 &nbsp; Liquid Glass in SwiftUI and a sharp mini player in Compose</a></nav></article></main>
+<footer><a href="/blog/">All articles</a> · <a href="https://github.com/shabeebhasan/native-ui-fieldnotes">Native UI Fieldnotes on GitHub</a></footer></body></html>
