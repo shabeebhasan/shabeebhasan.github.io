@@ -1,0 +1,88 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fix the wrong year in SwiftUI dates with yyyy instead of YYYY | Shabeeb Hasan</title><meta name="description" content="Reproduce a SwiftUI receipt that prints 2026 on January 1, 2027. Compare calendar and week years with DateFormatter and test both sides of New Year.">
+<link rel="canonical" href="https://shabeeb.baydot.net/blog/swiftui-dateformatter-wrong-year/"><meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article"><meta property="og:url" content="https://shabeeb.baydot.net/blog/swiftui-dateformatter-wrong-year/">
+<meta property="og:title" content="Fix the wrong year in SwiftUI dates with yyyy instead of YYYY"><meta property="og:description" content="Reproduce a SwiftUI receipt that prints 2026 on January 1, 2027. Compare calendar and week years with DateFormatter and test both sides of New Year.">
+<meta property="og:image" content="https://shabeeb.baydot.net/blog/swiftui-dateformatter-wrong-year/demo.webp"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Fix the wrong year in SwiftUI dates with yyyy instead of YYYY", "description": "Reproduce a SwiftUI receipt that prints 2026 on January 1, 2027. Compare calendar and week years with DateFormatter and test both sides of New Year.", "mainEntityOfPage": "https://shabeeb.baydot.net/blog/swiftui-dateformatter-wrong-year/", "datePublished": "2027-01-01", "inLanguage": "en", "image": "https://shabeeb.baydot.net/blog/swiftui-dateformatter-wrong-year/demo.webp", "author": {"@type": "Person", "name": "Shabeeb Hasan", "url": "https://shabeeb.baydot.net"}, "video": {"@type": "VideoObject", "name": "Fix the wrong year in SwiftUI dates with yyyy instead of YYYY", "description": "On the iPhone simulator, changing the output pattern corrects the year on January and December receipts.", "thumbnailUrl": "https://shabeeb.baydot.net/blog/swiftui-dateformatter-wrong-year/demo.webp", "uploadDate": "2027-01-01T09:00:00+05:00", "contentUrl": "https://shabeeb.baydot.net/blog/swiftui-dateformatter-wrong-year/demo.mp4"}}</script>
+<style>*{box-sizing:border-box}body{margin:0;background:#fbfbf7;color:#162138;font:18px/1.75 system-ui,-apple-system,sans-serif;overflow-wrap:anywhere}
+a{color:#175a66;text-underline-offset:.22em;text-decoration-thickness:1px}
+a:hover{color:#944325}
+header,footer,section{width:min(1120px,92%);margin:auto}
+header,footer{display:flex;align-items:center;gap:20px;padding:21px 0;font-size:15px;font-weight:600}
+header a{text-decoration:none}header a:first-child{margin-right:auto;color:#10182a;font-size:18px;letter-spacing:-.5px}
+section{background:#0b1426;color:#fbfbf7;display:grid;grid-template-columns:1.5fr 1fr;align-items:center;gap:4%;padding:clamp(24px,4vw,66px);border-radius:26px}
+small{font:600 13px monospace;letter-spacing:.09em;color:#7dead3}h1,h2{line-height:1.12;letter-spacing:-.04em;text-wrap:balance}
+h1{font-size:clamp(32px,4vw,56px);margin:24px 0}section p{color:#ced9eb;margin:18px 0;line-height:1.55}
+.by,figcaption{font-size:14px}section a{color:inherit}.code{display:inline-block;padding:11px 19px;border-radius:10px;background:#8eeed6;color:#0b1426;text-decoration:none;font-weight:650;font-size:16px}
+figure{margin:0;text-align:center;min-width:0}video{display:block;width:min(230px,95%);margin:auto;border:1px solid #40506a;border-radius:22px;background:#080e1a}
+figcaption{line-height:1.45;color:#c1d0e5;margin:16px auto 0;max-width:330px}
+article{max-width:740px;width:90%;margin:60px auto}article>p:first-child{font-size:1.18em}h2{font-size:1.75em;margin:1.65em 0 .65em}
+pre{overflow:auto;white-space:pre;background:#101b30;color:#d2f6ef;font:15px/1.65 ui-monospace,monospace;border-radius:14px;padding:22px}
+p code,li code{font-size:.9em;background:#e4efed;padding:2px 4px}table{display:block;overflow:auto;border-collapse:collapse;font-size:16px}th,td{text-align:left;border-bottom:1px solid #c1c9ce;padding:10px}
+aside{margin:48px 0 28px;background:#e2f4ee;padding:22px;border-radius:14px}nav{display:grid;gap:16px;border-top:1px solid #cad3d3;padding-top:24px}
+footer{border-top:1px solid #cad3d3;font-size:14px}
+@media(max-width:720px){header{font-size:13px;gap:12px}header a:first-child{font-size:16px}section{grid-template-columns:1fr;gap:28px}body{font-size:17px}article{margin:36px auto}video{width:210px}pre{font-size:13px;padding:16px}h2{font-size:1.55em}}
+</style></head>
+<body><header><a href="/">Shabeeb Hasan</a><a href="/blog/">Blog</a><a href="/contact/">Contact ↗</a></header>
+<main><section><div><small>NATIVE UI FIELDNOTES &nbsp; / &nbsp; 25</small>
+<h1>Fix the wrong year in SwiftUI dates with yyyy instead of YYYY</h1><p>Reproduce a SwiftUI receipt that prints 2026 on January 1, 2027. Compare calendar and week years with DateFormatter and test both sides of New Year.</p>
+<p class="by">By <a href="/">Shabeeb Hasan</a> · <time datetime="2027-01-01">2027-01-01</time></p>
+<a class="code" href="https://github.com/shabeebhasan/native-ui-fieldnotes/tree/457b17f3a55da44bdb62b038302a5965e29afd9e">Get the demo code ↗</a></div>
+<figure><video controls playsinline muted preload="none" poster="demo.webp" aria-label="On the iPhone simulator, changing the output pattern corrects the year on January and December receipts." src="demo.mp4"></video>
+<figcaption>On the iPhone simulator, changing the output pattern corrects the year on January and December receipts.<br><a href="demo.webp">Full screenshot</a> · <a href="demo.mp4">Open video</a></figcaption></figure></section>
+<article><p>A receipt dated January 1, 2027 turns into <code>2026-01-01</code> in the export. The month and day look right. The database holds the correct date. Before changing how the app stores timestamps, print the same value with two different year patterns.</p>
+<p>In the simulator recording, the purchase date stays visible above the exported date. Switch from Week year to Calendar year and the two agree. The December example shows the same mistake moving a receipt a year <em>forward</em>.</p>
+<h2>Reproduce the failure with one date</h2>
+<p>The <a href="https://github.com/shabeebhasan/native-ui-fieldnotes/blob/457b17f3a55da44bdb62b038302a5965e29afd9e/ios/Fieldnotes/FieldnotesApp.swift#L738">SwiftUI receipt study</a> accepts a fixed date from the picker. This smaller example uses the same settings. Run it in a Swift playground.</p>
+<pre><code class="language-swift">import Foundation
+
+let formatter = DateFormatter()
+formatter.locale = Locale(identifier: &quot;en_US_POSIX&quot;)
+formatter.calendar = Calendar(identifier: .iso8601)
+formatter.timeZone = TimeZone(secondsFromGMT: 0)
+formatter.dateFormat = &quot;yyyy-MM-dd&quot;
+
+if let purchase = formatter.date(from: &quot;2027-01-01&quot;) {
+    formatter.dateFormat = &quot;YYYY-MM-dd&quot;
+    print(formatter.string(from: purchase)) // 2026-01-01
+    formatter.dateFormat = &quot;yyyy-MM-dd&quot;
+    print(formatter.string(from: purchase)) // 2027-01-01
+}
+</code></pre>
+<p>Parse the input once. Changing the parser at the same time as the output pattern would make it harder to tell which step caused the error.</p>
+<h2>Why the two years disagree</h2>
+<p>Apple’s <a href="https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/DataFormatting/Articles/dfDateFormatting10_4.html">date formatting guide</a> distinguishes the calendar year, lowercase <code>y</code>, from the <a href="https://developer.apple.com/documentation/foundation/date/formatstyle/symbol/yearforweekofyear">year that owns a week</a>, uppercase <code>Y</code>.</p>
+<p>An ISO week begins on Monday and belongs to the year containing its Thursday. Friday, January 1, 2027 shares a week with Thursday, December 31, 2026. Combining the week year with the calendar month and day creates a plausible but incorrect date. Keep the week year for reports grouped by ISO week number.</p>
+<h2>Add two boundary cases and a control</h2>
+<table>
+<thead>
+<tr>
+<th>Purchase date</th>
+<th>YYYY-MM-dd</th>
+<th>yyyy-MM-dd</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2027-01-01</td>
+<td>2026-01-01</td>
+<td>2027-01-01</td>
+</tr>
+<tr>
+<td>2024-12-30</td>
+<td>2025-12-30</td>
+<td>2024-12-30</td>
+</tr>
+<tr>
+<td>2027-01-04</td>
+<td>2027-01-04</td>
+<td>2027-01-04</td>
+</tr>
+</tbody>
+</table>
+<p>All three cases passed against the sample’s formatter. Try January 4 manually. Both outputs match, which explains how a test using an ordinary date can miss this bug.</p>
+<p>The demo targets iOS 16 and later. It fixes the calendar and time zone to make the test repeatable. In production, choose the time zone that defines the transaction day for the business. Use a localized date style for a customer-facing label and reserve a fixed <a href="https://developer.apple.com/documentation/foundation/DateFormatter">DateFormatter</a> pattern for an agreed export format.</p><aside><strong>Working on a mobile app?</strong> <a href="/contact/">Tell me where it gets stuck.</a></aside>
+<nav aria-label="More in this series"><a href="/blog/compose-select-all-tristate-checkbox/">24 &nbsp; Fix Select all in Jetpack Compose when some rows are disabled</a><a href="/blog/swiftui-liquid-glass-compose-mini-player/">01 &nbsp; Liquid Glass in SwiftUI and a sharp mini player in Compose</a></nav></article></main>
+<footer><a href="/blog/">All articles</a> · <a href="https://github.com/shabeebhasan/native-ui-fieldnotes">Native UI Fieldnotes on GitHub</a></footer></body></html>

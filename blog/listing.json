@@ -1,6 +1,13 @@
 {
  "items": [
   {
+   "title": "Fix the wrong year in SwiftUI dates with yyyy instead of YYYY",
+   "excerpt": "Reproduce a SwiftUI receipt that prints 2026 on January 1, 2027. Compare calendar and week years with DateFormatter and test both sides of New Year.",
+   "image": "/blog/swiftui-dateformatter-wrong-year/demo.webp",
+   "url": "/blog/swiftui-dateformatter-wrong-year/",
+   "category": "mobile"
+  },
+  {
    "title": "Fix Select all in Jetpack Compose when some rows are disabled",
    "excerpt": "Build a Compose TriStateCheckbox that skips sold-out seats. Keep partial selection, the count and bulk taps in sync even when every row is disabled.",
    "image": "/blog/compose-select-all-tristate-checkbox/demo.webp",
