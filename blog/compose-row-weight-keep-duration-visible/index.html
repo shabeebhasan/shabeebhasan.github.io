@@ -1,0 +1,74 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Keep the last Text visible in a Jetpack Compose Row with weight | Shabeeb Hasan</title><meta name="description" content="Fix a long title that hides the duration in a Compose Row. Compare the same track with and without Modifier.weight and test a filename without spaces.">
+<link rel="canonical" href="https://shabeeb.baydot.net/blog/compose-row-weight-keep-duration-visible/"><meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article"><meta property="og:url" content="https://shabeeb.baydot.net/blog/compose-row-weight-keep-duration-visible/">
+<meta property="og:title" content="Keep the last Text visible in a Jetpack Compose Row with weight"><meta property="og:description" content="Fix a long title that hides the duration in a Compose Row. Compare the same track with and without Modifier.weight and test a filename without spaces.">
+<meta property="og:image" content="https://shabeeb.baydot.net/blog/compose-row-weight-keep-duration-visible/demo.webp"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Keep the last Text visible in a Jetpack Compose Row with weight", "description": "Fix a long title that hides the duration in a Compose Row. Compare the same track with and without Modifier.weight and test a filename without spaces.", "mainEntityOfPage": "https://shabeeb.baydot.net/blog/compose-row-weight-keep-duration-visible/", "datePublished": "2027-01-02", "inLanguage": "en", "image": "https://shabeeb.baydot.net/blog/compose-row-weight-keep-duration-visible/demo.webp", "author": {"@type": "Person", "name": "Shabeeb Hasan", "url": "https://shabeeb.baydot.net"}, "video": {"@type": "VideoObject", "name": "Keep the last Text visible in a Jetpack Compose Row with weight", "description": "Two Compose rows on the Android emulator share the same track. The lower row gives the duration room before measuring the title.", "thumbnailUrl": "https://shabeeb.baydot.net/blog/compose-row-weight-keep-duration-visible/demo.webp", "uploadDate": "2027-01-02T09:00:00+05:00", "contentUrl": "https://shabeeb.baydot.net/blog/compose-row-weight-keep-duration-visible/demo.mp4"}}</script>
+<style>*{box-sizing:border-box}body{margin:0;background:#fbfbf7;color:#162138;font:18px/1.75 system-ui,-apple-system,sans-serif;overflow-wrap:anywhere}
+a{color:#175a66;text-underline-offset:.22em;text-decoration-thickness:1px}
+a:hover{color:#944325}
+header,footer,section{width:min(1120px,92%);margin:auto}
+header,footer{display:flex;align-items:center;gap:20px;padding:21px 0;font-size:15px;font-weight:600}
+header a{text-decoration:none}header a:first-child{margin-right:auto;color:#10182a;font-size:18px;letter-spacing:-.5px}
+section{background:#0b1426;color:#fbfbf7;display:grid;grid-template-columns:1.5fr 1fr;align-items:center;gap:4%;padding:clamp(24px,4vw,66px);border-radius:26px}
+small{font:600 13px monospace;letter-spacing:.09em;color:#7dead3}h1,h2{line-height:1.12;letter-spacing:-.04em;text-wrap:balance}
+h1{font-size:clamp(32px,4vw,56px);margin:24px 0}section p{color:#ced9eb;margin:18px 0;line-height:1.55}
+.by,figcaption{font-size:14px}section a{color:inherit}.code{display:inline-block;padding:11px 19px;border-radius:10px;background:#8eeed6;color:#0b1426;text-decoration:none;font-weight:650;font-size:16px}
+figure{margin:0;text-align:center;min-width:0}video{display:block;width:min(230px,95%);margin:auto;border:1px solid #40506a;border-radius:22px;background:#080e1a}
+figcaption{line-height:1.45;color:#c1d0e5;margin:16px auto 0;max-width:330px}
+article{max-width:740px;width:90%;margin:60px auto}article>p:first-child{font-size:1.18em}h2{font-size:1.75em;margin:1.65em 0 .65em}
+pre{overflow:auto;white-space:pre;background:#101b30;color:#d2f6ef;font:15px/1.65 ui-monospace,monospace;border-radius:14px;padding:22px}
+p code,li code{font-size:.9em;background:#e4efed;padding:2px 4px}table{display:block;overflow:auto;border-collapse:collapse;font-size:16px}th,td{text-align:left;border-bottom:1px solid #c1c9ce;padding:10px}
+aside{margin:48px 0 28px;background:#e2f4ee;padding:22px;border-radius:14px}nav{display:grid;gap:16px;border-top:1px solid #cad3d3;padding-top:24px}
+footer{border-top:1px solid #cad3d3;font-size:14px}
+@media(max-width:720px){header{font-size:13px;gap:12px}header a:first-child{font-size:16px}section{grid-template-columns:1fr;gap:28px}body{font-size:17px}article{margin:36px auto}video{width:210px}pre{font-size:13px;padding:16px}h2{font-size:1.55em}}
+</style></head>
+<body><header><a href="/">Shabeeb Hasan</a><a href="/blog/">Blog</a><a href="/contact/">Contact ↗</a></header>
+<main><section><div><small>NATIVE UI FIELDNOTES &nbsp; / &nbsp; 28</small>
+<h1>Keep the last Text visible in a Jetpack Compose Row with weight</h1><p>Fix a long title that hides the duration in a Compose Row. Compare the same track with and without Modifier.weight and test a filename without spaces.</p>
+<p class="by">By <a href="/">Shabeeb Hasan</a> · <time datetime="2027-01-02">2027-01-02</time></p>
+<a class="code" href="https://github.com/shabeebhasan/native-ui-fieldnotes/tree/08c3681b3b9b16e9223a389eff61de9ee9912eff">Get the demo code ↗</a></div>
+<figure><video controls playsinline muted preload="none" poster="demo.webp" aria-label="Two Compose rows on the Android emulator share the same track. The lower row gives the duration room before measuring the title." src="demo.mp4"></video>
+<figcaption>Two Compose rows on the Android emulator share the same track. The lower row gives the duration room before measuring the title.<br><a href="demo.webp">Full screenshot</a> · <a href="demo.mp4">Open video</a></figcaption></figure></section>
+<article><p>A four-minute song looks fine in the queue until someone gives it a longer name. The title ends with an ellipsis as expected. The duration disappears.</p>
+<p>Try changing the title back to <strong>Dawn</strong>. If <code>4:08</code> reappears beside it, check how much space the title can take before you start debugging the timestamp formatter.</p>
+<h2>Reproduce it with two Text calls</h2>
+<p>Put this composable in a phone-width preview. Use a title long enough to fill the row, then try the short title. The duration argument can stay exactly the same.</p>
+<pre><code class="language-kotlin">@Composable
+fun TrackLine(title: String, duration: String) {
+    Row(
+        Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(10.dp)
+    ) {
+        Text(title, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(duration, maxLines = 1)
+    }
+}
+</code></pre>
+<p>The first child can use the available width before the second child gets a turn. The <a href="https://developer.android.com/develop/ui/compose/text/configure-layout">text overflow policy</a> decides what to show inside the space allocated to the title. It has no information about the length of the timestamp.</p>
+<h2>Give the title the remaining width</h2>
+<p>Replace just the first <code>Text</code> inside the row.</p>
+<pre><code class="language-kotlin">Text(
+    text = title,
+    modifier = Modifier.weight(1f),
+    maxLines = 1,
+    overflow = TextOverflow.Ellipsis
+)
+</code></pre>
+<p>Now the duration gets measured first. In the <a href="https://github.com/shabeebhasan/native-ui-fieldnotes/blob/08c3681b3b9b16e9223a389eff61de9ee9912eff/android/app/src/main/java/dev/fieldnotes/Studies.kt#L535-L555">compiled comparison</a>, the 48 dp cover is also unweighted. The title gets the width left after the cover, the duration and the two gaps. With just one weighted child, <code>1f</code> gives that child the entire remainder.</p>
+<p>Notice where the time lands with a short title. By default, <a href="https://developer.android.com/reference/kotlin/androidx/compose/foundation/layout/RowScope">RowScope.weight</a> fills the allocated space, so the duration sits at the trailing edge even for Dawn. If you want the time tucked next to a short title, try <code>weight(1f, fill = false)</code> instead.</p>
+<h2>Test with a filename and an hour-long track</h2>
+<p>Open study 28. The <a href="https://github.com/shabeebhasan/native-ui-fieldnotes/blob/08c3681b3b9b16e9223a389eff61de9ee9912eff/android/app/src/main/java/dev/fieldnotes/Studies.kt#L493-L519">three sample tracks</a> drive both cards together.</p>
+<ul>
+<li><strong>Short</strong> checks that both cards can display <code>4:08</code>.</li>
+<li><strong>Long</strong> keeps the same duration. Look for the ellipsis in both titles and the missing time in the upper card.</li>
+<li><strong>File</strong> tries a filename without spaces and a wider <code>1:12:36</code> timestamp. You can see exactly how much title text the lower row gives up to keep the time.</li>
+</ul>
+<h2>Check the parent before shipping</h2>
+<p>This example uses a bounded width. The <a href="https://developer.android.com/reference/kotlin/androidx/compose/foundation/layout/Row.composable">Row documentation</a> explains why horizontal scrolling changes that assumption. Give a horizontally scrolling item a finite width before relying on weights.</p>
+<p>The demo targets Android 8.0 and later and uses the May 2025 Compose BOM. Test your narrowest window and largest supported font setting. If the cover and duration alone take up the row, move the time below the title. There is no spare width left to distribute.</p>
+<p>For queues that also let people move tracks around, <a href="https://shabeeb.baydot.net/blog/compose-lazycolumn-stable-keys/">stable keys</a> keep local state attached to the right track.</p><aside><strong>Working on a mobile app?</strong> <a href="/contact/">Tell me where it gets stuck.</a></aside>
+<nav aria-label="More in this series"><a href="/blog/swiftui-scaledtofill-clip-thumbnail/">27 &nbsp; Stop a SwiftUI image from overflowing its frame with clipped()</a><a href="/blog/swiftui-liquid-glass-compose-mini-player/">01 &nbsp; Liquid Glass in SwiftUI and a sharp mini player in Compose</a></nav></article></main>
+<footer><a href="/blog/">All articles</a> · <a href="https://github.com/shabeebhasan/native-ui-fieldnotes">Native UI Fieldnotes on GitHub</a></footer></body></html>

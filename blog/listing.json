@@ -1,6 +1,13 @@
 {
  "items": [
   {
+   "title": "Keep the last Text visible in a Jetpack Compose Row with weight",
+   "excerpt": "Fix a long title that hides the duration in a Compose Row. Compare the same track with and without Modifier.weight and test a filename without spaces.",
+   "image": "/blog/compose-row-weight-keep-duration-visible/demo.webp",
+   "url": "/blog/compose-row-weight-keep-duration-visible/",
+   "category": "mobile"
+  },
+  {
    "title": "Stop a SwiftUI image from overflowing its frame with clipped()",
    "excerpt": "See why scaledToFill draws beyond a SwiftUI thumbnail. Compare clipping after the frame with scaledToFit using a landscape cover and a square border.",
    "image": "/blog/swiftui-scaledtofill-clip-thumbnail/demo.webp",
