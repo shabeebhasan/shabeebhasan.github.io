@@ -1,6 +1,13 @@
 {
  "items": [
   {
+   "title": "Stop a SwiftUI image from overflowing its frame with clipped()",
+   "excerpt": "See why scaledToFill draws beyond a SwiftUI thumbnail. Compare clipping after the frame with scaledToFit using a landscape cover and a square border.",
+   "image": "/blog/swiftui-scaledtofill-clip-thumbnail/demo.webp",
+   "url": "/blog/swiftui-scaledtofill-clip-thumbnail/",
+   "category": "mobile"
+  },
+  {
    "title": "Fix a Jetpack Compose progress bar stuck at zero until the last file",
    "excerpt": "Compare integer and floating-point division in a Kotlin photo import. Fix a Compose progress bar that jumps to 100% and handle an empty queue safely.",
    "image": "/blog/compose-progress-stuck-at-zero/demo.webp",

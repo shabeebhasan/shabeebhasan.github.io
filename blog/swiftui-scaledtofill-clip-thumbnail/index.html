@@ -1,0 +1,65 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stop a SwiftUI image from overflowing its frame with clipped() | Shabeeb Hasan</title><meta name="description" content="See why scaledToFill draws beyond a SwiftUI thumbnail. Compare clipping after the frame with scaledToFit using a landscape cover and a square border.">
+<link rel="canonical" href="https://shabeeb.baydot.net/blog/swiftui-scaledtofill-clip-thumbnail/"><meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article"><meta property="og:url" content="https://shabeeb.baydot.net/blog/swiftui-scaledtofill-clip-thumbnail/">
+<meta property="og:title" content="Stop a SwiftUI image from overflowing its frame with clipped()"><meta property="og:description" content="See why scaledToFill draws beyond a SwiftUI thumbnail. Compare clipping after the frame with scaledToFit using a landscape cover and a square border.">
+<meta property="og:image" content="https://shabeeb.baydot.net/blog/swiftui-scaledtofill-clip-thumbnail/demo.webp"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Stop a SwiftUI image from overflowing its frame with clipped()", "description": "See why scaledToFill draws beyond a SwiftUI thumbnail. Compare clipping after the frame with scaledToFit using a landscape cover and a square border.", "mainEntityOfPage": "https://shabeeb.baydot.net/blog/swiftui-scaledtofill-clip-thumbnail/", "datePublished": "2027-01-02", "inLanguage": "en", "image": "https://shabeeb.baydot.net/blog/swiftui-scaledtofill-clip-thumbnail/demo.webp", "author": {"@type": "Person", "name": "Shabeeb Hasan", "url": "https://shabeeb.baydot.net"}, "video": {"@type": "VideoObject", "name": "Stop a SwiftUI image from overflowing its frame with clipped()", "description": "The white border marks the thumbnail on an iPhone simulator. Follow the sun and sail as the image switches between cropping, fitting and overflowing.", "thumbnailUrl": "https://shabeeb.baydot.net/blog/swiftui-scaledtofill-clip-thumbnail/demo.webp", "uploadDate": "2027-01-02T09:00:00+05:00", "contentUrl": "https://shabeeb.baydot.net/blog/swiftui-scaledtofill-clip-thumbnail/demo.mp4"}}</script>
+<style>*{box-sizing:border-box}body{margin:0;background:#fbfbf7;color:#162138;font:18px/1.75 system-ui,-apple-system,sans-serif;overflow-wrap:anywhere}
+a{color:#175a66;text-underline-offset:.22em;text-decoration-thickness:1px}
+a:hover{color:#944325}
+header,footer,section{width:min(1120px,92%);margin:auto}
+header,footer{display:flex;align-items:center;gap:20px;padding:21px 0;font-size:15px;font-weight:600}
+header a{text-decoration:none}header a:first-child{margin-right:auto;color:#10182a;font-size:18px;letter-spacing:-.5px}
+section{background:#0b1426;color:#fbfbf7;display:grid;grid-template-columns:1.5fr 1fr;align-items:center;gap:4%;padding:clamp(24px,4vw,66px);border-radius:26px}
+small{font:600 13px monospace;letter-spacing:.09em;color:#7dead3}h1,h2{line-height:1.12;letter-spacing:-.04em;text-wrap:balance}
+h1{font-size:clamp(32px,4vw,56px);margin:24px 0}section p{color:#ced9eb;margin:18px 0;line-height:1.55}
+.by,figcaption{font-size:14px}section a{color:inherit}.code{display:inline-block;padding:11px 19px;border-radius:10px;background:#8eeed6;color:#0b1426;text-decoration:none;font-weight:650;font-size:16px}
+figure{margin:0;text-align:center;min-width:0}video{display:block;width:min(230px,95%);margin:auto;border:1px solid #40506a;border-radius:22px;background:#080e1a}
+figcaption{line-height:1.45;color:#c1d0e5;margin:16px auto 0;max-width:330px}
+article{max-width:740px;width:90%;margin:60px auto}article>p:first-child{font-size:1.18em}h2{font-size:1.75em;margin:1.65em 0 .65em}
+pre{overflow:auto;white-space:pre;background:#101b30;color:#d2f6ef;font:15px/1.65 ui-monospace,monospace;border-radius:14px;padding:22px}
+p code,li code{font-size:.9em;background:#e4efed;padding:2px 4px}table{display:block;overflow:auto;border-collapse:collapse;font-size:16px}th,td{text-align:left;border-bottom:1px solid #c1c9ce;padding:10px}
+aside{margin:48px 0 28px;background:#e2f4ee;padding:22px;border-radius:14px}nav{display:grid;gap:16px;border-top:1px solid #cad3d3;padding-top:24px}
+footer{border-top:1px solid #cad3d3;font-size:14px}
+@media(max-width:720px){header{font-size:13px;gap:12px}header a:first-child{font-size:16px}section{grid-template-columns:1fr;gap:28px}body{font-size:17px}article{margin:36px auto}video{width:210px}pre{font-size:13px;padding:16px}h2{font-size:1.55em}}
+</style></head>
+<body><header><a href="/">Shabeeb Hasan</a><a href="/blog/">Blog</a><a href="/contact/">Contact ↗</a></header>
+<main><section><div><small>NATIVE UI FIELDNOTES &nbsp; / &nbsp; 27</small>
+<h1>Stop a SwiftUI image from overflowing its frame with clipped()</h1><p>See why scaledToFill draws beyond a SwiftUI thumbnail. Compare clipping after the frame with scaledToFit using a landscape cover and a square border.</p>
+<p class="by">By <a href="/">Shabeeb Hasan</a> · <time datetime="2027-01-02">2027-01-02</time></p>
+<a class="code" href="https://github.com/shabeebhasan/native-ui-fieldnotes/tree/b13f2f672e6729c56c4167780273c369b9f72637">Get the demo code ↗</a></div>
+<figure><video controls playsinline muted preload="none" poster="demo.webp" aria-label="The white border marks the thumbnail on an iPhone simulator. Follow the sun and sail as the image switches between cropping, fitting and overflowing." src="demo.mp4"></video>
+<figcaption>The white border marks the thumbnail on an iPhone simulator. Follow the sun and sail as the image switches between cropping, fitting and overflowing.<br><a href="demo.webp">Full screenshot</a> · <a href="demo.mp4">Open video</a></figcaption></figure></section>
+<article><p>Your album grid has square cells, but the sunset from one cover spills onto the next. Set a border on the image after its frame. If the border is square and the sunset still reaches past it, the size you gave the cell is probably fine.</p>
+<p>In <strong>Cover crop</strong>, a white outline marks the thumbnail. Watch the sun on the left and the sail on the right. They make it easy to tell what changed even when the mountain in the center looks exactly the same.</p>
+<h2>Reproduce the overflow with one landscape image</h2>
+<p>The <a href="https://github.com/shabeebhasan/native-ui-fieldnotes/blob/b13f2f672e6729c56c4167780273c369b9f72637/ios/Fieldnotes/FieldnotesApp.swift#L823-L879">SwiftUI demo</a> draws a 480 by 240 point landscape once. To try this in your own view, pass any wide image as the argument.</p>
+<pre><code class="language-swift">func leakingCover(_ image: Image) -&gt; some View {
+    image.resizable()
+        .scaledToFill()
+        .frame(width: 150, height: 150)
+        .border(.white, width: 2)
+}
+</code></pre>
+<p>With a 2:1 source, filling a 150 point square takes a 300 by 150 point image. The frame centers that image. You get 75 extra points on each side. SwiftUI can draw those points even though the frame reports a square to the parent.</p>
+<h2>Clip after the frame</h2>
+<pre><code class="language-swift">func croppedCover(_ image: Image) -&gt; some View {
+    image.resizable()
+        .scaledToFill()
+        .frame(width: 150, height: 150)
+        .clipped()
+        .border(.white, width: 2)
+}
+</code></pre>
+<p>The order determines which rectangle <a href="https://developer.apple.com/documentation/swiftui/view/clipped%28antialiased%3A%29">clipped</a> uses. Put it on the finished square. Clipping before the frame can leave you clipping the full, wide image. Put a shadow after the clip if you want the shadow to extend beyond the thumbnail.</p>
+<p>The crop keeps the mountain at the same scale and cuts away both landmarks. That works for this cover. It would be a poor choice for a scan with text near the edges.</p>
+<h2>Keep the entire image when the edges matter</h2>
+<p>Change the scaling line to <code>scaledToFit()</code>. The same artwork now occupies 150 by 75 points. The square has 37.5 points of spare height above and below the image. A background applied after the frame can fill those bands. Apple's <a href="https://developer.apple.com/documentation/swiftui/fitting-images-into-available-space">image fitting guide</a> illustrates both sizing policies.</p>
+<h2>Test the shape as well as the modifier</h2>
+<p>Open study 27 on the iOS 16 or later demo target. With the ratio switch off, compare Fill, Crop and Fit. The <a href="https://github.com/shabeebhasan/native-ui-fieldnotes/blob/b13f2f672e6729c56c4167780273c369b9f72637/ios/Fieldnotes/FieldnotesApp.swift#L900-L908">frame and outline</a> stay fixed. The landmarks should move from outside the border to hidden to inside it.</p>
+<p>Turn on <strong>Match the artwork’s ratio</strong>. Both landmarks now fit without bands. If the image still looks stretched at this point, check the source aspect ratio and any earlier resizing.</p>
+<p>This test checks drawing. It doesn't measure memory use or touch targets. For large photo files, handle decoding separately as in the <a href="https://shabeeb.baydot.net/blog/swiftui-android-photo-picker-thumbnail/">photo picker thumbnail study</a>.</p><aside><strong>Working on a mobile app?</strong> <a href="/contact/">Tell me where it gets stuck.</a></aside>
+<nav aria-label="More in this series"><a href="/blog/compose-progress-stuck-at-zero/">26 &nbsp; Fix a Jetpack Compose progress bar stuck at zero until the last file</a><a href="/blog/swiftui-liquid-glass-compose-mini-player/">01 &nbsp; Liquid Glass in SwiftUI and a sharp mini player in Compose</a></nav></article></main>
+<footer><a href="/blog/">All articles</a> · <a href="https://github.com/shabeebhasan/native-ui-fieldnotes">Native UI Fieldnotes on GitHub</a></footer></body></html>
